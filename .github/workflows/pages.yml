@@ -1,9 +1,13 @@
-# Publishes the site/ folder to GitHub Pages on every push to main.
+# Builds and publishes the site to GitHub Pages:
+# on every push to main, and every morning after NRK opens the day's Christmas calendar door
+# (so episode availability and embed rights stay fresh).
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "15 4 * * *" # 05:15 Norwegian winter time
   workflow_dispatch:
 
 permissions:
@@ -23,6 +27,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Refresh data from NRK. If NRK is unreachable, keep the committed data.
+      - run: node scripts/fetch-data.mjs || echo "NRK fetch failed, using committed data"
+      - run: node scripts/build-pages.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

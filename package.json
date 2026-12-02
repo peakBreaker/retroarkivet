@@ -1,10 +1,12 @@
 {
-  "name": "fleksnes-arkivet",
+  "name": "retroarkivet",
   "private": true,
   "type": "module",
-  "description": "Fan archive for Fleksnes fataliteter, with episodes embedded from NRK TV.",
+  "description": "Fan archive for classic Norwegian TV, with episodes embedded from NRK TV.",
   "scripts": {
-    "fetch": "node scripts/fetch-episodes.mjs",
+    "fetch": "node scripts/fetch-data.mjs",
+    "pages": "node scripts/build-pages.mjs",
+    "build": "node scripts/fetch-data.mjs && node scripts/build-pages.mjs",
     "dev": "node scripts/serve.mjs"
   }
 }

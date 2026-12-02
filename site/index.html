@@ -1,87 +1,30 @@
 <!doctype html>
-<html lang="nb">
+<html lang="nb" data-root="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fleksnes-arkivet – alle episodene av Fleksnes fataliteter</title>
-  <meta name="description" content="Et fanarkiv for Fleksnes fataliteter: alle episodene, rollefigurene og historien om Marve Fleksnes.">
+  <title>Retroarkivet – norske TV-klassikere fra NRK</title>
+  <meta name="description" content="Fleksnes, Brødrene Dal, Portveien 2, Lille Lørdag og julekalenderne du husker. Gamle norske TV-serier samlet på ett sted, rett fra NRK.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Retroarkivet">
+  <meta property="og:title" content="Retroarkivet – norske TV-klassikere">
+  <meta property="og:description" content="Fleksnes, Brødrene Dal, Portveien 2, Lille Lørdag og julekalenderne du husker – samlet på ett sted.">
+  <meta property="og:url" content="https://retroarkivet.no/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,100,1;1,9..144,400..900,100,1&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <nav class="nav wrap">
-      <a class="logo" href="index.html"><span class="logo-mark">F</span>Fleksnes<em>-arkivet</em></a>
-      <div class="nav-links">
-        <a href="index.html#episoder" aria-current="page">Episoder</a>
-        <a href="om.html">Om Fleksnes</a>
-      </div>
-    </nav>
-  </header>
+<body data-page="front">
+  <header id="site-header"></header>
+  <main id="app"></main>
+  <footer id="site-footer"></footer>
 
-  <main>
-    <section class="hero">
-      <img class="hero-img" id="hero-img" alt="Rolv Wesenlund som Marve Fleksnes">
-      <div class="hero-shade"></div>
-      <div class="hero-content wrap">
-        <p class="eyebrow">NRK · 1972–2002 · Uoffisielt fanarkiv</p>
-        <h1>Alt om <em>Marve Fleksnes</em></h1>
-        <p class="lead">Selvgod, stakkarslig og evig ungkar. Hele <i>Fleksnes fataliteter</i> samlet på ett sted, med episodene rett fra NRK TV.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#episoder">Bla i episodene</a>
-          <a class="btn btn-light" id="random-episode" href="#">🎲 Tilfeldig episode</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="stats-band">
-      <dl class="stats wrap" id="stats"></dl>
-    </div>
-
-    <section class="featured wrap" id="featured" aria-label="Ukens episode"></section>
-
-    <section class="episodes" id="episoder">
-      <div class="wrap section-head">
-        <p class="eyebrow">Episodeguide</p>
-        <h2>Alle episodene</h2>
-      </div>
-      <div class="toolbar">
-        <div class="wrap toolbar-inner">
-          <div class="season-pills" id="season-pills" aria-label="Hopp til sesong"></div>
-          <label class="search">
-            <span class="sr-only">Søk i episodene</span>
-            <input id="search" type="search" placeholder="Søk: «heisen», «Moder'n», 1981 …" autocomplete="off">
-          </label>
-        </div>
-      </div>
-      <div class="wrap" id="seasons"></div>
-    </section>
-
-    <section class="teaser">
-      <img class="teaser-img" id="teaser-img" alt="">
-      <div class="teaser-shade"></div>
-      <div class="wrap teaser-content">
-        <p class="eyebrow">Om serien</p>
-        <h2>Fra Hancock til Norges mest kjente ungkar</h2>
-        <p>Hvordan en britisk radiokomedie ble til NRKs store suksess, og hvem som egentlig hadde nøkkel til Marves leilighet.</p>
-        <a class="btn" href="om.html">Les historien</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="tie" aria-hidden="true"></div>
-    <div class="wrap footer-inner">
-      <a class="logo" href="index.html"><span class="logo-mark">F</span>Fleksnes<em>-arkivet</em></a>
-      <p>Et uoffisielt fanprosjekt uten tilknytning til NRK. Video, bilder og episodebeskrivelser kommer fra <a href="https://tv.nrk.no/serie/fleksnes">NRK TV</a>, og episodene spilles av i NRKs egen avspiller.</p>
-    </div>
-  </footer>
-
-  <script src="data/episodes.js"></script>
-  <script src="js/archive.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="data/shows.js"></script>
+  <script src="js/front.js"></script>
 </body>
 </html>

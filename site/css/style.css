@@ -113,52 +113,16 @@ code { background: var(--paper-2); padding: .1em .35em; border-radius: 5px; }
 .stats dt { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--mustard); line-height: 1.1; }
 .stats dd { margin: 0; color: var(--paper-2); font-size: .9rem; }
 
-/* ---------- Featured: episode of the week in a TV set ---------- */
-.featured {
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem;
-  align-items: center; padding: 4.5rem 0 3.5rem;
-}
-.tv {
-  display: block; padding: 22px 22px 0; border-radius: 28px; text-decoration: none;
-  background: linear-gradient(160deg, #7a5538, #4a3427 55%, #3a281d);
-  box-shadow: var(--shadow), inset 0 2px 0 rgb(255 255 255 / 12%);
-  transform: rotate(-1.2deg); transition: transform .25s;
-}
-.tv:hover { transform: rotate(0deg) scale(1.01); }
-.tv-screen {
-  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
-  border-radius: 38px / 30px; background: #111; border: 10px solid #d9d2c0;
-  box-shadow: inset 0 0 40px rgb(0 0 0 / 70%);
-}
-.tv-screen img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1) contrast(1.05); }
-.tv-screen::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background:
-    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0%) 0 2px, rgb(0 0 0 / 14%) 3px),
-    radial-gradient(ellipse at center, rgb(0 0 0 / 0%) 55%, rgb(0 0 0 / 45%) 100%);
-}
-.tv-play, .card-play {
+/* ---------- Play button ---------- */
+.card-play {
   position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%;
   width: 76px; height: 76px; border-radius: 50%; background: rgb(179 67 44 / 92%);
   box-shadow: 0 6px 24px rgb(0 0 0 / 40%); transition: scale .2s;
 }
-.tv-play::before, .card-play::before {
+.card-play::before {
   content: ""; position: absolute; left: 54%; top: 50%; translate: -50% -50%;
   border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff8ea;
 }
-.tv:hover .tv-play { scale: 1.1; }
-.tv-panel { display: flex; align-items: center; gap: 14px; padding: 14px 6px 16px; }
-.knob {
-  width: 22px; height: 22px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #efe6cf, #9b8e72); box-shadow: 0 2px 3px rgb(0 0 0 / 40%);
-}
-.grille {
-  flex: 1; height: 16px; border-radius: 4px;
-  background: repeating-linear-gradient(to right, #2c1e15 0 3px, #5a4130 3px 7px);
-}
-.featured-text h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
-.featured-meta { color: var(--ink-soft); font-weight: 600; margin-top: -.3rem; }
-.featured-synopsis { font-size: 1.15rem; max-width: 34rem; }
 
 /* ---------- Episode guide ---------- */
 .episodes { padding: 2rem 0 3rem; }
@@ -225,12 +189,6 @@ code { background: var(--paper-2); padding: .1em .35em; border-radius: 5px; }
 }
 
 /* ---------- Teaser band ---------- */
-.teaser { position: relative; overflow: hidden; margin-top: 2rem; background: #2a2a2a; color: #fbf3e2; }
-.teaser-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; }
-.teaser-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 22 34 / 0%) 20%, rgb(20 22 34 / 88%) 62%); }
-.teaser-content { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 6rem 0; padding-left: 52%; }
-.teaser-content .eyebrow { color: var(--mustard); }
-.teaser-content p { color: #e7dcc3; max-width: 30rem; }
 
 /* ---------- Episode page ---------- */
 .stage { background: var(--navy) var(--grain); color: #fbf3e2; padding: 2rem 0 2.6rem; }
@@ -350,11 +308,8 @@ code { background: var(--paper-2); padding: .1em .35em; border-radius: 5px; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
-  .featured { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; }
   .episode-body, .about { grid-template-columns: 1fr; gap: 2rem; }
   .sticky { position: static; }
-  .teaser-content { padding: 4rem 0; }
-  .teaser-shade { background: rgb(20 22 34 / 78%); }
   .stats { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
@@ -367,4 +322,151 @@ code { background: var(--paper-2); padding: .1em .35em; border-radius: 5px; }
   .timeline::before { left: 3.8rem; }
   .timeline li { grid-template-columns: 3.8rem 1fr; gap: 1.2rem; }
   .timeline li::after { left: calc(3.8rem - 6px); }
+}
+
+/* =====================================================================
+   Retroarkivet: front page, show cards, Christmas calendar
+   ===================================================================== */
+.section-head.row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: space-between; }
+.credit-line { color: var(--ink-soft); font-size: .9rem; margin: 2rem auto 0; }
+.about-page { padding: 3rem 0 2rem; }
+
+/* Front hero: a mosaic of show images */
+.hero-front { min-height: min(72vh, 640px); background: var(--navy); }
+.mosaic {
+  position: absolute; inset: -4%; display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 6px; transform: rotate(-3deg) scale(1.08); opacity: .75;
+}
+.mosaic img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; filter: sepia(.25) saturate(.9); }
+.hero-front h1 { font-size: clamp(3rem, 9vw, 6.5rem); }
+
+/* Advent banner */
+.advent-banner {
+  display: flex; align-items: center; gap: 1.4rem; margin-top: 2.5rem; padding: 1.2rem 1.4rem;
+  border-radius: var(--radius); text-decoration: none; color: #fbf3e2;
+  background: radial-gradient(circle at 10% 20%, #2a3a6e, #141a33 70%); box-shadow: var(--shadow);
+  border: 2px solid rgb(217 164 65 / 50%);
+}
+.advent-day {
+  flex: none; display: grid; place-items: center; width: 4.2rem; height: 4.2rem; border-radius: 14px;
+  background: var(--rust); font-family: var(--display); font-weight: 900; font-size: 2rem;
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 25%);
+}
+.advent-text { flex: 1; display: flex; flex-direction: column; }
+.advent-text strong { font-family: var(--display); font-size: 1.45rem; }
+.advent-text span { color: #d8cfb8; }
+
+/* Show grid */
+.shows { padding: 3rem 0 1rem; }
+.category { margin-top: 2.4rem; }
+.category-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--paper-2); margin-bottom: 1.2rem; }
+.category-head h3 { font-size: 1.6rem; margin: 0 0 .4rem; }
+.section-link { font-weight: 700; text-decoration: none; }
+.show-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.3rem; }
+.show-card {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius);
+  background: var(--card); color: inherit; text-decoration: none; box-shadow: var(--shadow);
+  transition: transform .18s, box-shadow .18s;
+}
+.show-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 34px rgb(34 26 20 / 22%); }
+.show-card-img { aspect-ratio: 16 / 9; background: var(--navy); overflow: hidden; }
+.show-card-img img { width: 100%; height: 100%; object-fit: cover; transition: scale .35s; }
+.show-card:hover .show-card-img img { scale: 1.05; }
+.show-card-body { padding: .9rem 1rem 1.1rem; }
+.show-card h3 { margin: 0 0 .25rem; font-size: 1.25rem; }
+.show-card-meta { margin: 0; color: var(--ink-soft); font-size: .88rem; }
+
+/* ---------- Christmas calendar ---------- */
+body.xmas {
+  background:
+    radial-gradient(2px 2px at 20% 30%, #fff8 50%, transparent 51%),
+    radial-gradient(2px 2px at 70% 10%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 70%, #fff7 50%, transparent 51%),
+    radial-gradient(2px 2px at 85% 55%, #fff5 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 10% 85%, #fff6 50%, transparent 51%),
+    linear-gradient(#10152b, #1b2448 60%, #24305c);
+  background-size: 220px 220px, 260px 260px, 180px 180px, 300px 300px, 240px 240px, 100% 100%;
+  background-attachment: fixed;
+  color: #f3ead6;
+}
+body.xmas .credit-line { color: #c9c0a8; }
+body.xmas .credit-line a { color: var(--mustard); }
+.xmas-hero { padding: 3rem 0 1.5rem; }
+.xmas-hero .eyebrow { color: var(--mustard); }
+.xmas-hero h1 em { color: var(--mustard); }
+.xmas-hero .lead { color: #d8cfb8; }
+
+.cal-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+.cal-pick {
+  display: flex; align-items: center; gap: .7rem; padding: .5rem; border-radius: 14px;
+  background: rgb(255 255 255 / 6%); border: 2px solid transparent; color: inherit; text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.cal-pick:hover { background: rgb(255 255 255 / 12%); }
+.cal-pick.active { border-color: var(--mustard); background: rgb(217 164 65 / 15%); }
+.cal-pick img { width: 64px; height: 44px; border-radius: 8px; object-fit: cover; flex: none; }
+.cal-pick span { display: flex; flex-direction: column; line-height: 1.25; }
+.cal-pick strong { font-size: .9rem; }
+.cal-pick small { color: #b9b09a; font-size: .75rem; }
+
+.board {
+  position: relative; overflow: hidden; padding: 1.6rem; border-radius: 22px;
+  background: #3a1d17; border: 6px solid #6b2a1e;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 45%), inset 0 0 0 2px rgb(217 164 65 / 40%);
+}
+.board-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(6px) brightness(.45) saturate(1.2); scale: 1.1; }
+.board-head { position: relative; margin-bottom: 1.2rem; max-width: 46rem; }
+.board-head h2 { margin-bottom: .2rem; color: #fff6e0; }
+.board-head p { margin: 0; color: #e2d8bf; }
+.doors { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: .8rem; }
+.door {
+  position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 12px; border: 0; padding: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+  font: inherit; color: #fff6e0; cursor: default;
+  background: linear-gradient(145deg, #a8402b, #7a2a1c);
+  box-shadow: inset 0 0 0 2px rgb(217 164 65 / 55%), 0 4px 10px rgb(0 0 0 / 35%);
+}
+.door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .2s, scale .3s; }
+.door-num { position: relative; font-family: var(--display); font-weight: 900; font-size: clamp(1.4rem, 3.4vw, 2.4rem); text-shadow: 0 2px 6px rgb(0 0 0 / 60%); }
+.door small { position: relative; font-size: .72rem; font-weight: 700; text-shadow: 0 1px 4px rgb(0 0 0 / 70%); }
+button.door { cursor: pointer; }
+button.door:hover img { opacity: .85; scale: 1.06; }
+.door-open { background: #1c120a; }
+.door-locked { background: linear-gradient(145deg, #5b2a20, #3e1c15); color: #cdb9a0; }
+.door-locked .door-num { opacity: .7; }
+.door-today { background: var(--mustard); box-shadow: 0 0 0 3px #fff3c4, 0 0 26px 6px rgb(217 164 65 / 70%); animation: glow 1.8s ease-in-out infinite; }
+.door-today img { opacity: .35; }
+.door-soon { background: #2b2f4a; }
+.door-missing { opacity: .3; }
+@keyframes glow { 50% { box-shadow: 0 0 0 3px #fff3c4, 0 0 40px 12px rgb(217 164 65 / 85%); } }
+
+/* Modal with the NRK player */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; }
+.modal[hidden] { display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgb(8 10 20 / 80%); backdrop-filter: blur(4px); }
+.modal-box {
+  position: relative; width: min(920px, 100%); max-height: 94vh; overflow: auto; padding: 1.6rem;
+  border-radius: 20px; background: #1b2140; color: #f3ead6; box-shadow: 0 30px 80px rgb(0 0 0 / 60%);
+  border: 2px solid rgb(217 164 65 / 45%);
+}
+.modal-box .eyebrow { color: var(--mustard); }
+.modal-close {
+  position: absolute; top: .8rem; right: .8rem; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 0; background: rgb(255 255 255 / 10%); color: #fff; font-size: 1.1rem; cursor: pointer;
+}
+.modal-player { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; margin: 1rem 0; }
+.modal-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.modal-player .player-off { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 2rem; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+body.modal-open { overflow: hidden; }
+
+@media (max-width: 900px) {
+  .doors { grid-template-columns: repeat(4, 1fr); }
+  .mosaic { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .doors { grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+  .board { padding: 1rem; }
+  .advent-banner { flex-wrap: wrap; }
+  .advent-banner .btn { width: 100%; justify-content: center; }
 }
