@@ -1,0 +1,10 @@
+{
+  "name": "fleksnes-arkivet",
+  "private": true,
+  "type": "module",
+  "description": "Fan archive for Fleksnes fataliteter, with episodes embedded from NRK TV.",
+  "scripts": {
+    "fetch": "node scripts/fetch-episodes.mjs",
+    "dev": "node scripts/serve.mjs"
+  }
+}
