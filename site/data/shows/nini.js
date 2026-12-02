@@ -54,7 +54,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP13000197",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e1-macho"
     },
     {
      "id": "FDRP13000297",
@@ -93,7 +94,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP13000297",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e2-den-kalkulerte-risiko"
     },
     {
      "id": "FDRP13000397",
@@ -136,7 +138,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP13000397",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e3-e"
     },
     {
      "id": "FDRP13000497",
@@ -167,7 +170,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP13000497",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e4-familiens-aere"
     }
    ],
    "label": null
@@ -224,7 +228,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP21000299",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e1-nini-den-stille-uke"
     },
     {
      "id": "FDRP21000399",
@@ -278,7 +283,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP21000399",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e2-nini-den-stille-uke"
     },
     {
      "id": "FDRP21000499",
@@ -333,7 +339,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP21000499",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e3-nini-den-stille-uke"
     },
     {
      "id": "FDRP21000599",
@@ -381,7 +388,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP21000599",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e4-nini-den-stille-uke"
     },
     {
      "id": "FDRP21000699",
@@ -434,7 +442,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP21000699",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e5-nini-den-stille-uke"
     }
    ],
    "label": null

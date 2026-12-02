@@ -46,7 +46,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03015079",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e1-serum-serum"
     },
     {
      "id": "FBUA03025079",
@@ -77,7 +78,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03025079",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e2-serum-serum"
     },
     {
      "id": "FBUA03035079",
@@ -108,7 +110,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03035079",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e3-serum-serum"
     },
     {
      "id": "FBUA03045079",
@@ -139,7 +142,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03045079",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e4-serum-serum"
     },
     {
      "id": "FBUA03055079",
@@ -170,7 +174,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03055079",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e5-serum-serum"
     },
     {
      "id": "FBUA03065079",
@@ -201,7 +206,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03065079",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e6-serum-serum"
     }
    ],
    "label": null
@@ -240,7 +246,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53000106",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e1-pelle-parafins-boljeband-og-automatspokelsene"
     },
     {
      "id": "OBUI53000206",
@@ -272,7 +279,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53000206",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e2-pelle-parafins-boljeband-og-automatspokelsene"
     },
     {
      "id": "OBUI53000306",
@@ -304,7 +312,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53000306",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e3-pelle-parafins-boljeband-og-automatspokelsene"
     },
     {
      "id": "OBUI53000406",
@@ -336,7 +345,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53000406",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e4-pelle-parafins-boljeband-og-automatspokelsene"
     },
     {
      "id": "OBUI53000506",
@@ -368,7 +378,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53000506",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e5-pelle-parafins-boljeband-og-automatspokelsene"
     },
     {
      "id": "OBUI53000606",
@@ -400,7 +411,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53000606",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e6-pelle-parafins-boljeband-og-automatspokelsene"
     },
     {
      "id": "OBUI53000706",
@@ -432,7 +444,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53000706",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e7-pelle-parafins-boljeband-og-automatspokelsene"
     },
     {
      "id": "OBUI53000806",
@@ -464,7 +477,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53000806",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e8-pelle-parafins-boljeband-og-automatspokelsene"
     },
     {
      "id": "OBUI53000906",
@@ -496,7 +510,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53000906",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e9-pelle-parafins-boljeband-og-automatspokelsene"
     },
     {
      "id": "OBUI53001006",
@@ -528,7 +543,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUI53001006",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e10-pelle-parafins-boljeband-og-automatspokelsene"
     }
    ],
    "label": null
@@ -567,7 +583,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03000785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e1-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03000885",
@@ -598,7 +615,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03000885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e2-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03000985",
@@ -629,7 +647,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03000985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e3-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001085",
@@ -667,7 +686,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001085",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e4-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001185",
@@ -700,7 +720,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001185",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e5-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001285",
@@ -731,7 +752,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001285",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e6-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001385",
@@ -764,7 +786,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001385",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e7-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001485",
@@ -797,7 +820,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001485",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e8-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001585",
@@ -831,7 +855,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001585",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e9-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001685",
@@ -864,7 +889,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e10-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001785",
@@ -897,7 +923,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e11-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001885",
@@ -930,7 +957,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e12-randi-og-ronnys-restaurant"
     },
     {
      "id": "FBUA03001985",
@@ -964,7 +992,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA03001985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e13-randi-og-ronnys-restaurant"
     }
    ],
    "label": null

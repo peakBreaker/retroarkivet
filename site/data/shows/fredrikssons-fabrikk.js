@@ -41,7 +41,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02001290",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-1-inspektoren"
     },
     {
      "id": "FUHA02001390",
@@ -67,7 +68,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02001390",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-2-brudekjolen"
     },
     {
      "id": "FUHA02001490",
@@ -94,7 +96,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02001490",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-3-hoyt-blodtrykk"
     },
     {
      "id": "FUHA02001590",
@@ -120,7 +123,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02001590",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-4-en-vanskelig-alder"
     },
     {
      "id": "FUHA02001690",
@@ -145,7 +149,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02001690",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-5-haute-couture"
     },
     {
      "id": "FUHA02001790",
@@ -170,7 +175,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02001790",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-6-nymalt"
     },
     {
      "id": "FUHA02001890",
@@ -195,7 +201,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02001890",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-7-o-jul-med-din-glede"
     },
     {
      "id": "FDRP12000391",
@@ -223,7 +230,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP12000391",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-8-full-servering"
     },
     {
      "id": "FDRP12000591",
@@ -256,7 +264,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP12000591",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-9-aerlighet-varer-lengst"
     },
     {
      "id": "FDRP12000291",
@@ -286,7 +295,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP12000291",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-10-sta-pa-krava"
     },
     {
      "id": "FDRP12000191",
@@ -313,7 +323,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP12000191",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-11-tid-er-penger"
     },
     {
      "id": "FDRP12000491",
@@ -340,7 +351,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP12000491",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-12-hoyt-spill"
     },
     {
      "id": "FDRP29006192",
@@ -370,7 +382,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP29006192",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-13-selvforsvar"
     },
     {
      "id": "FDRP29006392",
@@ -399,7 +412,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP29006392",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-14-rent-og-pent"
     },
     {
      "id": "FDRP29006492",
@@ -427,7 +441,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP29006492",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-15-seier-n-er-var"
     },
     {
      "id": "FDRP29006692",
@@ -456,7 +471,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP29006692",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-16-jackpot"
     },
     {
      "id": "FDRP29006592",
@@ -483,7 +499,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP29006592",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-17-barnevakten"
     },
     {
      "id": "FDRP29006292",
@@ -511,7 +528,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP29006292",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-18-ilden-er-los"
     }
    ],
    "label": null

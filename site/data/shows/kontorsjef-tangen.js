@@ -47,7 +47,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA64000366",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-1-far-spiser-ute"
     },
     {
      "id": "FUHA66005566",
@@ -73,7 +74,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA66005566",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-2-far-ordner-selskap"
     },
     {
      "id": "FUHA66005366",
@@ -99,7 +101,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA66005366",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-3-far-i-julestemning"
     },
     {
      "id": "FUHA67003767",
@@ -122,7 +125,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA67003767",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-4-far-gar-i-vannet"
     },
     {
      "id": "FUHA67003067",
@@ -144,7 +148,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA67003067",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-5-tines-venner"
     }
    ],
    "label": null

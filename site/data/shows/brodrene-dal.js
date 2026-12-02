@@ -37,7 +37,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02005102",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e1-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02005202",
@@ -59,7 +60,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02005202",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e2-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02005302",
@@ -81,7 +83,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02005302",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e3-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02005402",
@@ -103,7 +106,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02005402",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e4-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02005502",
@@ -125,7 +129,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02005502",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e5-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02005602",
@@ -147,7 +152,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02005602",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e6-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02005702",
@@ -169,7 +175,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02005702",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e7-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02005802",
@@ -191,7 +198,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02005802",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e8-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02005902",
@@ -213,7 +221,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02005902",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e9-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02006002",
@@ -235,7 +244,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02006002",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e10-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02006102",
@@ -257,7 +267,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02006102",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e11-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02006202",
@@ -279,7 +290,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02006202",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e12-brodrene-dal-og-professor-drovels-hemmelighet"
     },
     {
      "id": "OBUB02006302",
@@ -301,7 +313,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB02006302",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e13-brodrene-dal-og-professor-drovels-hemmelighet"
     }
    ],
    "label": null
@@ -330,7 +343,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50000103",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e1-brodrene-dal-og-spektralsteinene-utgraving"
     },
     {
      "id": "OBUB50000203",
@@ -351,7 +365,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50000203",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e2-brodrene-dal-og-spektralsteinene-tidsmaskin"
     },
     {
      "id": "OBUB50000303",
@@ -373,7 +388,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50000303",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e3-brodrene-dal-og-spektralsteinene-vikingtida"
     },
     {
      "id": "OBUB50000403",
@@ -403,7 +419,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50000403",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e4-brodrene-dal-og-spektralsteinene-majestuten-og-dronningen"
     },
     {
      "id": "OBUB50000503",
@@ -424,7 +441,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50000503",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e5-brodrene-dal-og-spektralsteinene-ode-oy"
     },
     {
      "id": "OBUB50000603",
@@ -450,7 +468,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50000603",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e6-brodrene-dal-og-spektralsteinene-faraos-tid"
     },
     {
      "id": "OBUB50000703",
@@ -475,7 +494,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50000703",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e7-brodrene-dal-og-spektralsteinene-amerika-i-cowboytida"
     },
     {
      "id": "OBUB50000803",
@@ -498,7 +518,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50000803",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e8-brodrene-dal-og-spektralsteinene-det-hjemsokte-huset"
     },
     {
      "id": "OBUB50000903",
@@ -520,7 +541,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50000903",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e9-brodrene-dal-og-spektralsteinene-hood-robin"
     },
     {
      "id": "OBUB50001003",
@@ -544,7 +566,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50001003",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e10-brodrene-dal-og-spektralsteinene-ali-babu"
     },
     {
      "id": "OBUB50001103",
@@ -569,7 +592,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50001103",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e11-brodrene-dal-og-spektralsteinene-2-verdenskrig"
     },
     {
      "id": "OBUB50001203",
@@ -594,7 +618,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50001203",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e12-brodrene-dal-og-spektralsteinene-romskipet"
     },
     {
      "id": "OBUB50001303",
@@ -616,7 +641,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUB50001303",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e13-brodrene-dal-og-spektralsteinene-tilbake-til-natida"
     }
    ],
    "label": null
@@ -652,7 +678,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15000192",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e1-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15000292",
@@ -678,7 +705,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15000292",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e2-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15000392",
@@ -702,7 +730,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15000392",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e3-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15000492",
@@ -726,7 +755,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15000492",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e4-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15000592",
@@ -749,7 +779,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15000592",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e5-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15000692",
@@ -773,7 +804,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15000692",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e6-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15000792",
@@ -796,7 +828,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15000792",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e7-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15000892",
@@ -818,7 +851,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15000892",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e8-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15000992",
@@ -847,7 +881,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15000992",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e9-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15001092",
@@ -871,7 +906,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15001092",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e10-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15001192",
@@ -893,7 +929,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15001192",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e11-brodrene-dal-og-legenden-om-atlant-is"
     },
     {
      "id": "FALB15001292",
@@ -925,7 +962,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FALB15001292",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e12-brodrene-dal-og-legenden-om-atlant-is"
     }
    ],
    "label": null

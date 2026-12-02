@@ -87,7 +87,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60000199",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-1"
     },
     {
      "id": "FDRP60000299",
@@ -125,7 +126,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60000299",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-2"
     },
     {
      "id": "FDRP60000399",
@@ -161,7 +163,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60000399",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-3"
     },
     {
      "id": "FDRP60000499",
@@ -197,7 +200,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60000499",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-4"
     },
     {
      "id": "FDRP60000599",
@@ -231,7 +235,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60000599",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-5"
     },
     {
      "id": "FDRP60000699",
@@ -270,7 +275,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60000699",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-6"
     },
     {
      "id": "FDRP60000799",
@@ -316,7 +322,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60000799",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-7"
     },
     {
      "id": "FDRP60000899",
@@ -396,7 +403,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60000899",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-8"
     },
     {
      "id": "FDRP60000999",
@@ -437,7 +445,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60000999",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-9"
     },
     {
      "id": "FDRP60001099",
@@ -481,7 +490,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60001099",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-10"
     },
     {
      "id": "FDRP60001199",
@@ -550,7 +560,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60001199",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-11"
     },
     {
      "id": "FDRP60001299",
@@ -621,7 +632,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60001299",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-12"
     },
     {
      "id": "FDRP60001399",
@@ -691,7 +703,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60001399",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-13"
     },
     {
      "id": "FDRP60001499",
@@ -760,7 +773,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60001499",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-14"
     },
     {
      "id": "FDRP60001599",
@@ -834,7 +848,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60001599",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-15"
     },
     {
      "id": "FDRP60001699",
@@ -908,7 +923,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60001699",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-16"
     },
     {
      "id": "FDRP60001799",
@@ -958,7 +974,8 @@
      "availableTo": "2100-01-01T22:45:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FDRP60001799",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-17"
     }
    ],
    "label": null

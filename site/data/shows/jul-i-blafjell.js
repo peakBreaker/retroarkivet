@@ -52,7 +52,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000199",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-1-blanisser-og-bygdefolk"
     },
     {
      "id": "FBUS24000299",
@@ -89,7 +90,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000299",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-2-dronning-fjellrose-vakner"
     },
     {
      "id": "FBUS24000399",
@@ -126,7 +128,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000399",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-3-ryps-raps"
     },
     {
      "id": "FBUS24000499",
@@ -163,7 +166,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000499",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-4-strompehull-og-strompeull"
     },
     {
      "id": "FBUS24000599",
@@ -200,7 +204,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000599",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-5-sa-flisa-fyker"
     },
     {
      "id": "FBUS24000699",
@@ -237,7 +242,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000699",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-6-hvor-blir-alle-nokler-av"
     },
     {
      "id": "FBUS24000799",
@@ -274,7 +280,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000799",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-7-vente-vente-vente"
     },
     {
      "id": "FBUS24000899",
@@ -311,7 +318,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000899",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-8-blagutten-krekling"
     },
     {
      "id": "FBUS24000999",
@@ -348,7 +356,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000999",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-9-vesle-rare-bygdeunge"
     },
     {
      "id": "FBUS24001099",
@@ -385,7 +394,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001099",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-10-bo"
     },
     {
      "id": "FBUS24001199",
@@ -422,7 +432,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001199",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-11-er-alle-redde-for-noe"
     },
     {
      "id": "FBUS24001299",
@@ -459,7 +470,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001299",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-12-pa-lanetur"
     },
     {
      "id": "FBUS24001399",
@@ -496,7 +508,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001399",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-13-med-lys-og-lykte-i-fjell-og-bygd"
     },
     {
      "id": "FBUS24001499",
@@ -533,7 +546,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001499",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-14-hjerte-og-smerte"
     },
     {
      "id": "FBUS24001599",
@@ -570,7 +584,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001599",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-15-den-urgamle-blanisseregelen"
     },
     {
      "id": "FBUS24001699",
@@ -607,7 +622,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001699",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-16-gamle-ord-kan-vere-farlege-i-ny-vind"
     },
     {
      "id": "FBUS24001799",
@@ -644,7 +660,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001799",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-17-mystiske-spor"
     },
     {
      "id": "FBUS24001899",
@@ -681,7 +698,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001899",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-18-noen-stenges-inne-og-noen-stenges-ute"
     },
     {
      "id": "FBUS24001999",
@@ -718,7 +736,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24001999",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-19-det-koker"
     },
     {
      "id": "FBUS24002099",
@@ -755,7 +774,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24002099",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-20-den-nye-fargen"
     },
     {
      "id": "FBUS24002199",
@@ -792,7 +812,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24002199",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-21-solsnu"
     },
     {
      "id": "FBUS24002299",
@@ -829,7 +850,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24002299",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-22-julegaver-og-hulegaver"
     },
     {
      "id": "FBUS24002399",
@@ -866,7 +888,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24002399",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-23-lille-julaften"
     },
     {
      "id": "FBUS24002499",
@@ -903,7 +926,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24002499",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-24-julaften"
     }
    ],
    "label": null

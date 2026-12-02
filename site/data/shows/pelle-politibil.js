@@ -32,7 +32,8 @@
      "availableTo": "2027-03-31T00:00:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FTRO06000191",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e1-pelle-politibil-far-en-venn"
     },
     {
      "id": "FTRO06000291",
@@ -49,7 +50,8 @@
      "availableTo": "2027-03-31T00:00:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FTRO06000291",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e2-pa-besok-i-barnehagen"
     },
     {
      "id": "FTRO06000391",
@@ -66,7 +68,8 @@
      "availableTo": "2027-03-31T00:00:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FTRO06000391",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e3-pelle-blir-syk"
     },
     {
      "id": "FTRO06000491",
@@ -83,7 +86,8 @@
      "availableTo": "2027-03-31T00:00:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FTRO06000491",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e4-tyven"
     },
     {
      "id": "FTRO06000591",
@@ -100,7 +104,8 @@
      "availableTo": "2027-03-31T00:00:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FTRO06000591",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e5-festen"
     }
    ],
    "label": null
@@ -124,7 +129,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF06000194",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e1-krangel-og-spetakkel"
     },
     {
      "id": "DTRF06000294",
@@ -141,7 +147,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF06000294",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e2-tyvjakta"
     },
     {
      "id": "DTRF06000394",
@@ -158,7 +165,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF06000394",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e3-pelle-rommer"
     },
     {
      "id": "DTRF06000494",
@@ -175,7 +183,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF06000494",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e4-pelle-far-en-ide"
     },
     {
      "id": "DTRF06000594",
@@ -192,7 +201,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF06000594",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e5-belonninga"
     }
    ],
    "label": null
@@ -216,7 +226,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF73005196",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e1-den-store-bolgen"
     },
     {
      "id": "DTRF73005296",
@@ -233,7 +244,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF73005296",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e2-skurkene-kommer"
     },
     {
      "id": "DTRF73005396",
@@ -250,7 +262,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF73005396",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e3-leteaksjonen"
     },
     {
      "id": "DTRF73005496",
@@ -267,7 +280,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF73005496",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e4-tyven"
     },
     {
      "id": "DTRF73005596",
@@ -284,7 +298,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/DTRF73005596",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e5-arrestasjonen"
     }
    ],
    "label": null

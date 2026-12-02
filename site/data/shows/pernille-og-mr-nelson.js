@@ -32,7 +32,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA64006264",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-1-pernille-og-stjernen"
     },
     {
      "id": "FBUA64006364",
@@ -49,7 +50,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA64006364",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-2-pernille-og-stjernen"
     },
     {
      "id": "FBUA64005864",
@@ -66,7 +68,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA64005864",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-3-pernille-og-stjernen"
     },
     {
      "id": "FBUA64005964",
@@ -83,7 +86,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA64005964",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-4-pernille-og-stjernen"
     },
     {
      "id": "FBUA65007065",
@@ -100,7 +104,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA65007065",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-5-pernille-og-stjernen"
     },
     {
      "id": "FBUA65007165",
@@ -117,7 +122,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA65007165",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-6-pernille-og-stjernen"
     },
     {
      "id": "FBUA65000065",
@@ -134,7 +140,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA65000065",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-7-pernille-og-trollfroene"
     },
     {
      "id": "FBUA65000365",
@@ -151,7 +158,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA65000365",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-8-pernille-og-trollfroene"
     },
     {
      "id": "FBUA65000465",
@@ -168,7 +176,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA65000465",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-9-pernille-og-trollfroene"
     },
     {
      "id": "FBUA65000565",
@@ -185,7 +194,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA65000565",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-10-pernille-og-trollfroene"
     },
     {
      "id": "FBUA66001466",
@@ -202,7 +212,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA66001466",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-11-hjemme-hos-pernille"
     },
     {
      "id": "FBUA66001566",
@@ -219,7 +230,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA66001566",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-12-pernille-i-skogen"
     },
     {
      "id": "FBUA66001666",
@@ -236,7 +248,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA66001666",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-13-pernille-i-trollhulen"
     },
     {
      "id": "FBUA66001766",
@@ -253,7 +266,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA66001766",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-14-pernille-pa-hjemtur"
     },
     {
      "id": "FBUA19001068",
@@ -270,7 +284,8 @@
      "availableTo": "2100-03-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA19001068",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-15-pernille-pa-tivoli"
     },
     {
      "id": "FBUA19001168",
@@ -287,7 +302,8 @@
      "availableTo": "2100-03-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA19001168",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-16-pernille-og-den-store-tryllekunstneren"
     },
     {
      "id": "FBUA19001268",
@@ -304,7 +320,8 @@
      "availableTo": "2100-03-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA19001268",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-17-pernille-og-den-syngende-bjorn"
     },
     {
      "id": "FBUA01009087",
@@ -321,7 +338,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01009087",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-18-et-spokelse-kommer-pa-besok"
     },
     {
      "id": "FBUA01009187",
@@ -338,7 +356,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01009187",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-19-ingen-ma-stjele-stjernen"
     },
     {
      "id": "FBUA01009287",
@@ -355,7 +374,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01009287",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-20-pernille-er-forkjolet"
     },
     {
      "id": "FBUA01009387",
@@ -372,7 +392,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01009387",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-21-den-fine-lua"
     },
     {
      "id": "FBUA01009487",
@@ -389,7 +410,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01009487",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-22-snomannen"
     },
     {
      "id": "FBUA01009587",
@@ -406,7 +428,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01009587",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-23-selskap-med-overraskelser"
     }
    ],
    "label": null

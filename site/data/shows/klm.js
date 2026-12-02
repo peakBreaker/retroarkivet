@@ -32,7 +32,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31000101",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-1-helt-absurd"
     },
     {
      "id": "FUHA31000201",
@@ -49,7 +50,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31000201",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-2-klm-morer-seg-kongelig"
     },
     {
      "id": "FUHA31000301",
@@ -66,7 +68,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31000301",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-3-klm-tar-eldrebolgen"
     },
     {
      "id": "FUHA31000401",
@@ -83,7 +86,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31000401",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-4-klm-gir-deg-vaeret"
     },
     {
      "id": "FUHA31000501",
@@ -100,7 +104,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31000501",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-5-handel-og-vandel"
     },
     {
      "id": "FUHA31000601",
@@ -117,7 +122,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31000601",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-6-klm-og-troen"
     },
     {
      "id": "FUHA31000701",
@@ -134,7 +140,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31000701",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-7-og-na-sport"
     },
     {
      "id": "FUHA31000801",
@@ -151,7 +158,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31000801",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-8-klm-er-redde"
     },
     {
      "id": "FUHA31000901",
@@ -168,7 +176,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31000901",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-9-pa-legebesok"
     },
     {
      "id": "FUHA31001001",
@@ -185,7 +194,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31001001",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-10-klm-er-kriminelle"
     },
     {
      "id": "FUHA31001101",
@@ -202,7 +212,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31001101",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-11-klms-talkshow"
     },
     {
      "id": "FUHA31001201",
@@ -219,7 +230,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31001201",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-12-klm-slanker-seg"
     },
     {
      "id": "FUHA31001301",
@@ -236,7 +248,8 @@
      "availableTo": "2100-01-01T00:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA31001301",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-13-klm-tar-kulturen-pa-alvor"
     }
    ],
    "label": null

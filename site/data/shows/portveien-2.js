@@ -41,7 +41,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004087",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e1-oktober-1987"
     },
     {
      "id": "FBUA00003987",
@@ -66,7 +67,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003987",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e2-oktober-1987"
     },
     {
      "id": "FBUA00003887",
@@ -90,7 +92,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003887",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e3-oktober-1987"
     },
     {
      "id": "FBUA00003787",
@@ -115,7 +118,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003787",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e4-oktober-1987"
     },
     {
      "id": "FBUA00003687",
@@ -132,7 +136,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003687",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e5-oktober-1987"
     },
     {
      "id": "FBUA00003587",
@@ -149,7 +154,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003587",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e6-oktober-1987"
     },
     {
      "id": "FBUA00003487",
@@ -166,7 +172,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003487",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e7-oktober-1987"
     },
     {
      "id": "FBUA00003387",
@@ -183,7 +190,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003387",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e8-oktober-1987"
     },
     {
      "id": "FBUA00003287",
@@ -208,7 +216,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003287",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e9-september-1987"
     },
     {
      "id": "FBUA00003187",
@@ -232,7 +241,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003187",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e10-september-1987"
     },
     {
      "id": "FBUA00003087",
@@ -256,7 +266,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003087",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e11-september-1987"
     },
     {
      "id": "FBUA00002987",
@@ -281,7 +292,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002987",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e12-september-1987"
     },
     {
      "id": "FBUA00002887",
@@ -298,7 +310,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002887",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e13-september-1987"
     },
     {
      "id": "FBUA00002787",
@@ -315,7 +328,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002787",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e14-september-1987"
     },
     {
      "id": "FBUA00002687",
@@ -332,7 +346,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002687",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e15-september-1987"
     },
     {
      "id": "FBUA00002587",
@@ -349,7 +364,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002587",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e16-september-1987"
     },
     {
      "id": "FBUA00002487",
@@ -374,7 +390,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002487",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e17-juni-1987"
     },
     {
      "id": "FBUA00002387",
@@ -398,7 +415,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002387",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e18-juni-1987"
     },
     {
      "id": "FBUA00002287",
@@ -422,7 +440,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002287",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e19-juni-1987"
     },
     {
      "id": "FBUA00002187",
@@ -447,7 +466,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002187",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e20-juni-1987"
     },
     {
      "id": "FBUA00002087",
@@ -464,7 +484,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002087",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e21-mai-1987"
     },
     {
      "id": "FBUA00001987",
@@ -481,7 +502,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001987",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e22-mai-1987"
     },
     {
      "id": "FBUA00001887",
@@ -498,7 +520,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001887",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e23-mai-1987"
     },
     {
      "id": "FBUA00001787",
@@ -515,7 +538,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001787",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e24-mai-1987"
     },
     {
      "id": "FBUA00001687",
@@ -532,7 +556,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001687",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e25-mai-1987"
     },
     {
      "id": "FBUA00001587",
@@ -549,7 +574,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001587",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e26-mai-1987"
     },
     {
      "id": "FBUA00001487",
@@ -566,7 +592,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001487",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e27-mai-1987"
     },
     {
      "id": "FBUA00001387",
@@ -583,7 +610,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001387",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e28-mai-1987"
     },
     {
      "id": "FBUA00001287",
@@ -600,7 +628,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001287",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e29-mai-1987"
     },
     {
      "id": "FBUA00001187",
@@ -617,7 +646,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001187",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e30-april-1987"
     },
     {
      "id": "FBUA00001087",
@@ -634,7 +664,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001087",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e31-april-1987"
     },
     {
      "id": "FBUA00000987",
@@ -651,7 +682,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000987",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e32-april-1987"
     },
     {
      "id": "FBUA00000887",
@@ -668,7 +700,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000887",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e33-april-1987"
     },
     {
      "id": "FBUA00000787",
@@ -685,7 +718,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000787",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e34-april-1987"
     },
     {
      "id": "FBUA00000687",
@@ -702,7 +736,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000687",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e35-april-1987"
     },
     {
      "id": "FBUA00000587",
@@ -719,7 +754,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000587",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e36-april-1987"
     },
     {
      "id": "FBUA00000487",
@@ -736,7 +772,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000487",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e37-april-1987"
     },
     {
      "id": "FBUA00000387",
@@ -753,7 +790,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000387",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e38-april-1987"
     },
     {
      "id": "FBUA00000287",
@@ -770,7 +808,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000287",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e39-april-1987"
     },
     {
      "id": "FBUA00000187",
@@ -787,7 +826,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000187",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e40-mars-1987"
     }
    ],
    "label": null
@@ -816,7 +856,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01009685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e1-romjul-i-portveien-2"
     },
     {
      "id": "FBUA01003885",
@@ -833,7 +874,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01003885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e2-november-1985"
     },
     {
      "id": "FBUA01003785",
@@ -850,7 +892,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01003785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e3-november-1985"
     },
     {
      "id": "FBUA01003685",
@@ -867,7 +910,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01003685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e4-november-1985"
     },
     {
      "id": "FBUA01003585",
@@ -884,7 +928,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01003585",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e5-november-1985"
     },
     {
      "id": "FBUA01003485",
@@ -901,7 +946,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01003485",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e6-november-1985"
     },
     {
      "id": "FBUA01003385",
@@ -918,7 +964,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01003385",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e7-november-1985"
     },
     {
      "id": "FBUA01003285",
@@ -935,7 +982,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01003285",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e8-november-1985"
     },
     {
      "id": "FBUA01003185",
@@ -952,7 +1000,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01003185",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e9-november-1985"
     },
     {
      "id": "FBUA01003085",
@@ -969,7 +1018,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01003085",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e10-november-1985"
     },
     {
      "id": "FBUA01002985",
@@ -986,7 +1036,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e11-oktober-1985"
     },
     {
      "id": "FBUA01002885",
@@ -1003,7 +1054,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e12-oktober-1985"
     },
     {
      "id": "FBUA01002785",
@@ -1020,7 +1072,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e13-oktober-1985"
     },
     {
      "id": "FBUA01002685",
@@ -1037,7 +1090,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e14-oktober-1985"
     },
     {
      "id": "FBUA01002585",
@@ -1054,7 +1108,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002585",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e15-oktober-1985"
     },
     {
      "id": "FBUA01002485",
@@ -1071,7 +1126,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002485",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e16-oktober-1985"
     },
     {
      "id": "FBUA01002385",
@@ -1088,7 +1144,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002385",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e17-oktober-1985"
     },
     {
      "id": "FBUA01002285",
@@ -1105,7 +1162,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002285",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e18-oktober-1985"
     },
     {
      "id": "FBUA01002185",
@@ -1122,7 +1180,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002185",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e19-oktober-1985"
     },
     {
      "id": "FBUA01002085",
@@ -1139,7 +1198,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01002085",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e20-oktober-1985"
     },
     {
      "id": "FBUA01001985",
@@ -1156,7 +1216,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e21-oktober-1985"
     },
     {
      "id": "FBUA01001885",
@@ -1173,7 +1234,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e22-oktober-1985"
     },
     {
      "id": "FBUA01001785",
@@ -1190,7 +1252,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e23-oktober-1985"
     },
     {
      "id": "FBUA01001685",
@@ -1207,7 +1270,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e24-oktober-1985"
     },
     {
      "id": "FBUA01001585",
@@ -1224,7 +1288,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001585",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e25-oktober-1985"
     },
     {
      "id": "FBUA01001485",
@@ -1241,7 +1306,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001485",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e26-september-1985"
     },
     {
      "id": "FBUA01001385",
@@ -1258,7 +1324,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001385",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e27-september-1985"
     },
     {
      "id": "FBUA01001285",
@@ -1275,7 +1342,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001285",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e28-september-1985"
     },
     {
      "id": "FBUA01001185",
@@ -1292,7 +1360,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001185",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e29-september-1985"
     },
     {
      "id": "FBUA01001085",
@@ -1309,7 +1378,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01001085",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e30-september-1985"
     },
     {
      "id": "FBUA01000985",
@@ -1333,7 +1403,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e31-september-1985"
     },
     {
      "id": "FBUA01000885",
@@ -1359,7 +1430,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e32-september-1985"
     },
     {
      "id": "FBUA01000785",
@@ -1384,7 +1456,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e33-september-1985"
     },
     {
      "id": "FBUA01000685",
@@ -1407,7 +1480,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e34-august-1985"
     },
     {
      "id": "FBUA01000585",
@@ -1431,7 +1505,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000585",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e35-august-1985"
     },
     {
      "id": "FBUA01000485",
@@ -1454,7 +1529,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000485",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e36-august-1985"
     },
     {
      "id": "FBUA01000385",
@@ -1477,7 +1553,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000385",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e37-august-1985"
     },
     {
      "id": "FBUA01000285",
@@ -1502,7 +1579,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000285",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e38-august-1985"
     },
     {
      "id": "FBUA01000185",
@@ -1526,7 +1604,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000185",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e39-august-1985"
     },
     {
      "id": "FBUA01000085",
@@ -1549,7 +1628,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000085",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e40-august-1985"
     },
     {
      "id": "FBUA00009985",
@@ -1573,7 +1653,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00009985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e41-august-1985"
     },
     {
      "id": "FBUA00004385",
@@ -1595,7 +1676,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004385",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e42-juni-1985"
     },
     {
      "id": "FBUA00004285",
@@ -1615,7 +1697,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004285",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e43-juni-1985"
     },
     {
      "id": "FBUA00004185",
@@ -1635,7 +1718,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004185",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e44-juni-1985"
     },
     {
      "id": "FBUA00004085",
@@ -1655,7 +1739,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004085",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e45-juni-1985"
     },
     {
      "id": "FBUA00003985",
@@ -1680,7 +1765,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e46-juni-1985"
     },
     {
      "id": "FBUA00003885",
@@ -1701,7 +1787,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e47-juni-1985"
     },
     {
      "id": "FBUA00003785",
@@ -1721,7 +1808,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e48-juni-1985"
     },
     {
      "id": "FBUA00003685",
@@ -1741,7 +1829,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e49-juni-1985"
     },
     {
      "id": "FBUA00003485",
@@ -1762,7 +1851,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003485",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e50-juni-1985"
     },
     {
      "id": "FBUA00003385",
@@ -1782,7 +1872,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003385",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e51-juni-1985"
     },
     {
      "id": "FBUA00003285",
@@ -1801,7 +1892,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003285",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e52-juni-1985"
     },
     {
      "id": "FBUA00003185",
@@ -1821,7 +1913,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003185",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e53-juni-1985"
     },
     {
      "id": "FBUA00003085",
@@ -1845,7 +1938,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003085",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e54-mai-1985"
     },
     {
      "id": "FBUA00002985",
@@ -1866,7 +1960,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e55-mai-1985"
     },
     {
      "id": "FBUA00002885",
@@ -1887,7 +1982,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e56-mai-1985"
     },
     {
      "id": "FBUA00002785",
@@ -1911,7 +2007,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e57-mai-1985"
     },
     {
      "id": "FBUA00002685",
@@ -1931,7 +2028,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e58-mai-1985"
     },
     {
      "id": "FBUA00002585",
@@ -1951,7 +2049,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002585",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e59-mai-1985"
     },
     {
      "id": "FBUA00002485",
@@ -1973,7 +2072,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002485",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e60-mai-1985"
     },
     {
      "id": "FBUA00002385",
@@ -1993,7 +2093,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002385",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e61-mai-1985"
     },
     {
      "id": "FBUA00002285",
@@ -2013,7 +2114,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002285",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e62-mai-1985"
     },
     {
      "id": "FBUA00002185",
@@ -2033,7 +2135,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002185",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e63-mai-1985"
     },
     {
      "id": "FBUA00002085",
@@ -2054,7 +2157,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00002085",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e64-april-1985"
     },
     {
      "id": "FBUA00001985",
@@ -2078,7 +2182,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e65-april-1985"
     },
     {
      "id": "FBUA00001885",
@@ -2098,7 +2203,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e66-april-1985"
     },
     {
      "id": "FBUA00001785",
@@ -2118,7 +2224,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e67-april-1985"
     },
     {
      "id": "FBUA00001685",
@@ -2139,7 +2246,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e68-april-1985"
     },
     {
      "id": "FBUA00001585",
@@ -2159,7 +2267,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001585",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e69-april-1985"
     },
     {
      "id": "FBUA00001485",
@@ -2180,7 +2289,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001485",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e70-april-1985"
     },
     {
      "id": "FBUA00001385",
@@ -2201,7 +2311,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001385",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e71-april-1985"
     },
     {
      "id": "FBUA00001285",
@@ -2222,7 +2333,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001285",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e72-mars-1985"
     },
     {
      "id": "FBUA00001185",
@@ -2242,7 +2354,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001185",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e73-mars-1985"
     },
     {
      "id": "FBUA00001085",
@@ -2262,7 +2375,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00001085",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e74-mars-1985"
     },
     {
      "id": "FBUA00000985",
@@ -2283,7 +2397,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000985",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e75-mars-1985"
     },
     {
      "id": "FBUA00000885",
@@ -2305,7 +2420,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000885",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e76-mars-1985"
     },
     {
      "id": "FBUA00000785",
@@ -2326,7 +2442,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000785",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e77-mars-1985"
     },
     {
      "id": "FBUA00000685",
@@ -2347,7 +2464,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000685",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e78-mars-1985"
     },
     {
      "id": "FBUA00000585",
@@ -2368,7 +2486,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00000585",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e79-mars-1985"
     }
    ],
    "label": null

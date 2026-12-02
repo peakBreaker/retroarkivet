@@ -35,7 +35,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01004872",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-1-per-lekang"
     },
     {
      "id": "FUHA00005572",
@@ -55,7 +56,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00005572",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-2-arne-lorang-andersen"
     },
     {
      "id": "FUHA01003972",
@@ -75,7 +77,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01003972",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-3-jens-book-jenssen"
     },
     {
      "id": "FUHA01003872",
@@ -95,7 +98,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01003872",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-4-per-asplin"
     },
     {
      "id": "FUHA01004572",
@@ -115,7 +119,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01004572",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-5-vidar-sandbeck"
     },
     {
      "id": "FUHA00005172",
@@ -135,7 +140,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00005172",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-6-gunnar-eide"
     },
     {
      "id": "FUHA00005972",
@@ -155,7 +161,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00005972",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-7-toralv-maurstad"
     },
     {
      "id": "FUHA01004772",
@@ -175,7 +182,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01004772",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-8-arne-hestenes"
     },
     {
      "id": "FUHA01003772",
@@ -195,7 +203,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01003772",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-9-ingeborg-cook"
     },
     {
      "id": "FUHA01003672",
@@ -215,7 +224,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01003672",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-10-arthur-arntzen"
     },
     {
      "id": "FUHA00006472",
@@ -235,7 +245,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00006472",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-11-leif-juster"
     },
     {
      "id": "FUHA00006972",
@@ -255,7 +266,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00006972",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-12-aud-schonemann"
     }
    ],
    "label": null

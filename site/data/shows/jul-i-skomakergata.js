@@ -36,7 +36,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004579",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-1"
     },
     {
      "id": "FBUA00004679",
@@ -58,7 +59,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004679",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-2"
     },
     {
      "id": "FBUA00004779",
@@ -80,7 +82,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004779",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-3"
     },
     {
      "id": "FBUA00004879",
@@ -103,7 +106,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004879",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-4"
     },
     {
      "id": "FBUA00004979",
@@ -126,7 +130,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004979",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-5"
     },
     {
      "id": "FBUA00005079",
@@ -152,7 +157,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005079",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-6"
     },
     {
      "id": "FBUA00005179",
@@ -179,7 +185,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005179",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-7"
     },
     {
      "id": "FBUA00005279",
@@ -209,7 +216,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005279",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-8"
     },
     {
      "id": "FBUA00005379",
@@ -232,7 +240,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005379",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-9"
     },
     {
      "id": "FBUA00005479",
@@ -257,7 +266,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005479",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-10"
     },
     {
      "id": "FBUA00005579",
@@ -281,7 +291,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005579",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-11"
     },
     {
      "id": "FBUA00005679",
@@ -306,7 +317,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005679",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-12"
     },
     {
      "id": "FBUA00005779",
@@ -329,7 +341,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005779",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-13"
     },
     {
      "id": "FBUA00005879",
@@ -352,7 +365,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005879",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-14"
     },
     {
      "id": "FBUA00005979",
@@ -376,7 +390,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005979",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-15"
     },
     {
      "id": "FBUA00006079",
@@ -400,7 +415,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00006079",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-16"
     },
     {
      "id": "FBUA00006179",
@@ -423,7 +439,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00006179",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-17"
     },
     {
      "id": "FBUA00006279",
@@ -445,7 +462,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00006279",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-18"
     },
     {
      "id": "FBUA00006379",
@@ -469,7 +487,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00006379",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-19"
     },
     {
      "id": "FBUA00006479",
@@ -492,7 +511,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00006479",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-20"
     },
     {
      "id": "FBUA00006579",
@@ -518,7 +538,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00006579",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-21"
     },
     {
      "id": "FBUA00006679",
@@ -547,7 +568,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00006679",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-22"
     },
     {
      "id": "FBUA00006779",
@@ -575,7 +597,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00006779",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-23"
     },
     {
      "id": "FBUA00006879",
@@ -599,7 +622,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00006879",
      "embeddable": true,
-     "geoBlocked": true
+     "geoBlocked": true,
+     "path": "luke-24"
     }
    ],
    "label": null

@@ -1,0 +1,140 @@
+// One static page per episode: /<show>/<episode-path>/
+// Rendered at build time so search engines see the full content.
+
+import { SITE_URL, esc, head, shell, formatDate } from "./page.mjs";
+
+const ROOT = "../../";
+const nrkEmbedUrl = (id) => `https://static.nrk.no/ludo/latest/video-embed.html#id=${encodeURIComponent(id)}`;
+
+function seasonName(season) {
+  if (season.label) return season.label;
+  const y = [...new Set(season.episodes.map((e) => e.year).filter(Boolean))].sort().join("–");
+  return y && y !== season.title ? `${season.title} · ${y}` : season.title;
+}
+
+function card(show, ep, code) {
+  return `
+      <a class="card" href="../${ep.path}/">
+        <div class="card-screen">
+          ${ep.image ? `<img src="${esc(ep.image)}" alt="" loading="lazy">` : `<span class="card-noimg">▶</span>`}
+          <span class="card-play" aria-hidden="true"></span>
+          ${ep.durationMin ? `<span class="card-time">${ep.durationMin} min</span>` : ""}
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="code">${esc(code)}</span>${ep.year ? `<span>${ep.year}</span>` : ""}</div>
+          <h3>${esc(ep.title)}</h3>
+          <p>${esc(ep.synopsis)}</p>
+        </div>
+      </a>`;
+}
+
+/**
+ * @param {{ show: any, season: any, ep: any, prev?: {ep:any, season:any}, next?: {ep:any, season:any}, now: Date }} p
+ */
+export function renderEpisodePage({ show, season, ep, prev, next, now }) {
+  const multiSeason = show.seasons.length > 1;
+  const isCalendar = show.category === "julekalender";
+  const code = (s, e) => (multiSeason ? `S${s.number} · E${e.number}` : isCalendar ? `Luke ${e.number}` : `Episode ${e.number}`);
+  const url = `${SITE_URL}/${show.slug}/${ep.path}/`;
+  const genericTitle = /^(episode|del)\s*\d*$/i.test(ep.title);
+  const heading = genericTitle ? `${show.title} – ${code(season, ep).replace(" · ", ", ")}` : ep.title;
+  const playable = ep.embeddable || (ep.availableFrom && new Date(ep.availableFrom) <= now);
+
+  const title = `${heading}${genericTitle ? "" : ` – ${show.title}`}${ep.year ? ` (${ep.year})` : ""} | Retroarkivet`;
+  const description = ep.synopsis
+    ? `${ep.synopsis.slice(0, 150)}${ep.synopsis.length > 150 ? "…" : ""} Se episoden fra NRK.`
+    : `Se ${show.title}, ${code(season, ep).toLowerCase()}, fra NRK-arkivet.`;
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TVEpisode",
+      name: heading,
+      episodeNumber: ep.number,
+      ...(ep.synopsis && { description: ep.synopsis }),
+      ...(ep.firstAired && { datePublished: ep.firstAired }),
+      ...(ep.image && { image: ep.imageLarge || ep.image }),
+      ...(ep.durationMin && { timeRequired: `PT${ep.durationMin}M` }),
+      ...(ep.cast.length && { actor: ep.cast.map((name) => ({ "@type": "Person", name })) }),
+      inLanguage: "nb",
+      url,
+      partOfSeries: { "@type": "TVSeries", name: show.title, url: `${SITE_URL}/${show.slug}/` },
+      ...(multiSeason && { partOfSeason: { "@type": "TVSeason", seasonNumber: season.number, name: seasonName(season) } }),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Retroarkivet", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: show.title, item: `${SITE_URL}/${show.slug}/` },
+        { "@type": "ListItem", position: 3, name: heading, item: url },
+      ],
+    },
+  ];
+
+  const player = playable
+    ? `<iframe src="${esc(nrkEmbedUrl(ep.id))}" title="${esc(heading)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+    : `<div class="player-off"><p>${ep.availableFrom && new Date(ep.availableFrom) > now
+        ? `Episoden kommer på NRK ${esc(formatDate(ep.availableFrom))}.`
+        : "NRK tillater ikke innbygging av denne episoden."}</p><a class="btn" href="${esc(ep.nrkUrl)}">Se på NRK TV</a></div>`;
+
+  const fact = (label, value) => (value ? `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>` : "");
+  const neighbour = (x, label, cls) =>
+    x ? `<a class="neighbour ${cls}" href="../${x.ep.path}/"><small>${label} · ${esc(code(x.season, x.ep))}</small><span>${esc(x.ep.title)}</span></a>` : "<span></span>";
+  const more = season.episodes.filter((e) => e.id !== ep.id).slice(0, 4);
+
+  const body = `
+  <main>
+    <section class="stage">
+      <div class="wrap stage-inner">
+        <nav class="crumbs"><a href="${ROOT}">Retroarkivet</a> › <a href="../">${esc(show.title)}</a>${multiSeason ? ` › <a href="../#sesong-${season.number}">${esc(seasonName(season))}</a>` : ""}</nav>
+        <p class="eyebrow">${esc(code(season, ep))}${ep.year ? ` · ${ep.year}` : ""}</p>
+        <h1>${esc(heading)}</h1>
+        <div class="cabinet">
+          <div class="cabinet-screen">${player}</div>
+          <div class="cabinet-panel" aria-hidden="true">
+            <span class="brand">${esc(show.title)}</span><span class="knob"></span><span class="knob"></span>
+          </div>
+        </div>
+        <p class="credit">Video: NRK${ep.geoBlocked ? " · kan bare ses i Norge" : ""} · <a href="${esc(ep.nrkUrl)}">Åpne på NRK TV ↗</a></p>
+      </div>
+    </section>
+
+    <section class="wrap episode-body">
+      <div class="episode-text">
+        ${ep.synopsis ? `<p class="synopsis">${esc(ep.synopsis)}</p>` : ""}
+        ${ep.cast.length ? `<h2>Medvirkende</h2><ul class="cast">${ep.cast.map((c, i) => `<li${i === 0 ? ' class="lead-actor"' : ""}>${esc(c)}</li>`).join("")}</ul>` : ""}
+        <p class="show-blurb"><strong>Om ${esc(show.title)}:</strong> ${esc(show.description)} <a href="../">Se alle episodene →</a></p>
+      </div>
+      <aside class="factbox">
+        <h2>Fakta</h2>
+        <dl>
+          ${fact("Serie", show.title)}
+          ${multiSeason ? fact("Sesong", seasonName(season)) : ""}
+          ${fact(isCalendar ? "Luke" : "Episode", String(ep.number))}
+          ${fact("Produsert", ep.year && String(ep.year))}
+          ${fact("Først vist", formatDate(ep.firstAired))}
+          ${fact("Lengde", ep.durationMin ? `${ep.durationMin} minutter` : null)}
+          ${fact("Kanal", "NRK")}
+        </dl>
+        <a class="btn btn-block" href="../">Alle episodene</a>
+      </aside>
+    </section>
+
+    <nav class="wrap neighbours">${neighbour(prev, "← Forrige", "prev")}${neighbour(next, "Neste →", "next")}</nav>
+
+    ${more.length ? `
+    <section class="wrap more">
+      <p class="eyebrow">Flere episoder</p>
+      <h2>${esc(multiSeason ? seasonName(season) : show.title)}</h2>
+      <div class="grid">${more.map((e) => card(show, e, code(season, e))).join("")}</div>
+    </section>` : ""}
+  </main>`;
+
+  return `<!doctype html>
+<html lang="nb" data-root="${ROOT}">
+${head({ title, description, image: ep.imageLarge || ep.image || show.image, url, root: ROOT, type: "video.episode", jsonLd })}
+${shell(ROOT, "episode", body)}
+</html>
+`;
+}

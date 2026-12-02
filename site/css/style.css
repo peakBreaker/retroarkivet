@@ -327,6 +327,10 @@ code { background: var(--paper-2); padding: .1em .35em; border-radius: 5px; }
 /* =====================================================================
    Retroarkivet: front page, show cards, Christmas calendar
    ===================================================================== */
+.crumbs { font-size: .9rem; color: var(--paper-2); }
+.crumbs a { color: var(--paper-2); text-decoration: none; font-weight: 600; }
+.crumbs a:hover { color: #fff; }
+.show-blurb { margin-top: 2rem; padding: 1rem 1.2rem; border-radius: var(--radius); background: var(--card); border-left: 4px solid var(--mustard); font-size: .95rem; }
 .section-head.row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: space-between; }
 .credit-line { color: var(--ink-soft); font-size: .9rem; margin: 2rem auto 0; }
 .about-page { padding: 3rem 0 2rem; }

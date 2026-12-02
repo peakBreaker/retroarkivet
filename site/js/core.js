@@ -38,7 +38,7 @@
   const episodesOf = (show) => (show.seasons || []).flatMap((s) => s.episodes);
 
   const showUrl = (slug) => `${root}${slug}/`;
-  const episodeUrl = (slug, ep) => `${root}${slug}/episode.html?id=${encodeURIComponent(ep.id)}`;
+  const episodeUrl = (slug, ep) => `${root}${slug}/${ep.path}/`;
   const nrkEmbedUrl = (id) => `https://static.nrk.no/ludo/latest/video-embed.html#id=${encodeURIComponent(id)}`;
   const years = (show) => (show.years ? [...new Set(show.years)].join("–") : "");
 

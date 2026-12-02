@@ -56,7 +56,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000104",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-1-julegrantenning"
     },
     {
      "id": "OBUS01000204",
@@ -88,7 +89,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000204",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-2-spor-i-snoen"
     },
     {
      "id": "OBUS01000304",
@@ -119,7 +121,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000304",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-3-den-nye-familien"
     },
     {
      "id": "OBUS01000404",
@@ -150,7 +153,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000404",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-4-hytteturen"
     },
     {
      "id": "OBUS01000504",
@@ -181,7 +185,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000504",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-5-hvem-er-toffest"
     },
     {
      "id": "OBUS01000604",
@@ -209,7 +214,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000604",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-6-klara-klegg-og-morten-mygg-flytter-hjemmefra"
     },
     {
      "id": "OBUS01000704",
@@ -253,7 +259,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000704",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-7-teater-i-svingen"
     },
     {
      "id": "OBUS01000804",
@@ -285,7 +292,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000804",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-8-en-rev-i-svingen"
     },
     {
      "id": "OBUS01000904",
@@ -322,7 +330,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000904",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-9-klara-klegg-drar-til-japan"
     },
     {
      "id": "OBUS01001004",
@@ -366,7 +375,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001004",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-10-stafetten"
     },
     {
      "id": "OBUS01001104",
@@ -400,7 +410,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001104",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-11-radio-svingen"
     },
     {
      "id": "OBUS01001204",
@@ -431,7 +442,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001204",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-12-bestemor-og-bestefar"
     },
     {
      "id": "OBUS01001304",
@@ -469,7 +481,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001304",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-13-sankta-lucia"
     },
     {
      "id": "OBUS01001404",
@@ -501,7 +514,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001404",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-14-fredlos"
     },
     {
      "id": "OBUS01001504",
@@ -534,7 +548,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001504",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-15-biggen-blues-og-bensin"
     },
     {
      "id": "OBUS01001604",
@@ -566,7 +581,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001604",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-16-spillegalskap"
     },
     {
      "id": "OBUS01001704",
@@ -604,7 +620,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001704",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-17-julebukk"
     },
     {
      "id": "OBUS01001804",
@@ -636,7 +653,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001804",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-18-nure-i-bakken"
     },
     {
      "id": "OBUS01001904",
@@ -680,7 +698,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01001904",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-19-sirkusdronningen"
     },
     {
      "id": "OBUS01002004",
@@ -719,7 +738,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01002004",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-20-vinterkrigen"
     },
     {
      "id": "OBUS01002104",
@@ -752,7 +772,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01002104",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-21-farvel-til-vapnene"
     },
     {
      "id": "OBUS01002204",
@@ -784,7 +805,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01002204",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-22-reisen-til-juletreet"
     },
     {
      "id": "OBUS01002304",
@@ -833,7 +855,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01002304",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-23-panikk-i-kulissene"
     },
     {
      "id": "OBUS01002404",
@@ -879,7 +902,8 @@
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01002404",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-24-julaften"
     }
    ],
    "label": null

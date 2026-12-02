@@ -32,7 +32,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA62000162",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-1-kanutten-fra-kanuttenland"
     },
     {
      "id": "FBUA62001262",
@@ -49,7 +50,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA62001262",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-2-kanutten-i-kanuttenland-1-2"
     },
     {
      "id": "FBUA62001362",
@@ -66,7 +68,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA62001362",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-3-kanutten-i-kanuttenland-2-2"
     },
     {
      "id": "FBUA63000163",
@@ -83,7 +86,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA63000163",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-4-kanutten-og-menneskeland"
     },
     {
      "id": "FBUA63000263",
@@ -105,7 +109,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA63000263",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-5-kanutten-kommer-tilbake"
     },
     {
      "id": "FBUA02000173",
@@ -127,7 +132,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02000173",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-6-kanutten-og-romeo-clive"
     },
     {
      "id": "FBUA02000273",
@@ -149,7 +155,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02000273",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-7-kanutten-pa-byen"
     },
     {
      "id": "FBUA02000373",
@@ -171,7 +178,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02000373",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-8-kanutten-det-kommer-en-bat"
     },
     {
      "id": "FBUA02000473",
@@ -193,7 +201,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02000473",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-9-kanutten-tine-i-pine"
     },
     {
      "id": "FBUA02000573",
@@ -214,7 +223,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02000573",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-10-kanutten-hvor-er-romeo"
     },
     {
      "id": "FBUA02000673",
@@ -237,7 +247,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02000673",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-11-kanutten-villaen-ruller"
     },
     {
      "id": "FBUA02000773",
@@ -258,7 +269,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02000773",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-12-kanutten-med-bortepippen"
     },
     {
      "id": "FBUA02000873",
@@ -278,7 +290,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02000873",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-13-kanutten-og-romeo-gjor-juleinnkjop"
     },
     {
      "id": "FBUA02000973",
@@ -299,7 +312,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02000973",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-14-kanutten-og-odelsgutten"
     },
     {
      "id": "FBUA02001073",
@@ -321,7 +335,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA02001073",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-15-kanutten-og-romeo-rommer"
     }
    ],
    "label": null

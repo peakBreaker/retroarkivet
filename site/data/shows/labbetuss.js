@@ -38,7 +38,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003582",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e1-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00003682",
@@ -61,7 +62,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003682",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e2-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00003782",
@@ -84,7 +86,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003782",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e3-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00003882",
@@ -107,7 +110,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003882",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e4-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00003982",
@@ -130,7 +134,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00003982",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e5-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004082",
@@ -153,7 +158,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004082",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e6-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004182",
@@ -176,7 +182,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004182",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e7-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004282",
@@ -199,7 +206,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004282",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e8-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004382",
@@ -221,7 +229,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004382",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e9-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004482",
@@ -242,7 +251,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004482",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e10-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004582",
@@ -263,7 +273,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004582",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e11-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004682",
@@ -284,7 +295,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004682",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e12-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004782",
@@ -307,7 +319,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004782",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e13-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004882",
@@ -330,7 +343,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004882",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e14-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00004982",
@@ -353,7 +367,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00004982",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e15-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA00005082",
@@ -376,7 +391,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FBUA00005082",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e16-tre-fire-fem-labbetuss"
     }
    ],
    "label": null
@@ -404,7 +420,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01004283",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e1-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA01014583",
@@ -426,7 +443,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01014583",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e2-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA01004383",
@@ -447,7 +465,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01004383",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e3-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA01004183",
@@ -468,7 +487,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01004183",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e4-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA01004683",
@@ -489,7 +509,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01004683",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e5-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA01004783",
@@ -511,7 +532,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01004783",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e6-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA01004883",
@@ -534,7 +556,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01004883",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e7-tre-fire-fem-labbetuss"
     },
     {
      "id": "FBUA01004983",
@@ -557,7 +580,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01004983",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e8-tre-fire-fem-labbetuss"
     }
    ],
    "label": null

@@ -40,7 +40,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09000195",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-1-ingen-hus-ma-sta-tomme-i-jula"
     },
     {
      "id": "FBUS09000295",
@@ -65,7 +66,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09000295",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-2-ingen-ma-fyre-for-feieren-har-feiet"
     },
     {
      "id": "FBUS09000395",
@@ -90,7 +92,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09000395",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-3-nisser-og-katter-kan-ikke-bo-i-samme-hus"
     },
     {
      "id": "FBUS09000495",
@@ -116,7 +119,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09000495",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-4-hvem-kan-redde-balder"
     },
     {
      "id": "FBUS09000595",
@@ -139,7 +143,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09000595",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-5-blomsterrovere-og-nissegleder"
     },
     {
      "id": "FBUS09000695",
@@ -164,7 +169,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09000695",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-6-sinterklaas-kapoentje"
     },
     {
      "id": "FBUS09000795",
@@ -189,7 +195,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09000795",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-7-den-lua-du-har-fatt-den-har-du-fatt-for-godt"
     },
     {
      "id": "FBUS09000895",
@@ -214,7 +221,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09000895",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-8-krakesolv-og-fetterkroll"
     },
     {
      "id": "FBUS09000995",
@@ -238,7 +246,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09000995",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-9-et-mystifistisk-mirakel"
     },
     {
      "id": "FBUS09001095",
@@ -266,7 +275,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001095",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-10-en-nisse-er-en-nisse-og-sann-er-det-med-det"
     },
     {
      "id": "FBUS09001195",
@@ -291,7 +301,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001195",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-11-politimesterens-aerlighetsmedalje-i-gull"
     },
     {
      "id": "FBUS09001295",
@@ -324,7 +335,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001295",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-12-hvis-jeg-plukker-en-blomst-vil-du-ha-den"
     },
     {
      "id": "FBUS09001395",
@@ -360,7 +372,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001395",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-13-doble-nissestreker"
     },
     {
      "id": "FBUS09001495",
@@ -383,7 +396,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001495",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-14-doven-verandadag"
     },
     {
      "id": "FBUS09001595",
@@ -416,7 +430,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001595",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-15-sla-en-kroll-pa-halen-din-sa-slar-jeg-kroll-pa-halen-min"
     },
     {
      "id": "FBUS09001695",
@@ -442,7 +457,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001695",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-16-her-kommer-nissemor-med-juleskrubben"
     },
     {
      "id": "FBUS09001795",
@@ -479,7 +495,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001795",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-17-hadderi-haddera-det-er-marked-i-dag"
     },
     {
      "id": "FBUS09001895",
@@ -514,7 +531,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001895",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-18-sma-nisser-kan-tenke-store-tanker"
     },
     {
      "id": "FBUS09001995",
@@ -544,7 +562,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09001995",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-19-niss-deg-glad"
     },
     {
      "id": "FBUS09002095",
@@ -574,7 +593,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09002095",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-20-den-som-gar-i-fella-ma-feire-jul-i-cella"
     },
     {
      "id": "FBUS09002195",
@@ -605,7 +625,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09002195",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-21-nar-sola-snur-kommer-dagen-pa-vrangen"
     },
     {
      "id": "FBUS09002295",
@@ -632,7 +653,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09002295",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-22-venner-pa-ville-veier"
     },
     {
      "id": "FBUS09002395",
@@ -670,7 +692,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09002395",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-23-i-nisseloven-star-det-noen-ord-som-jeg-ma-kunne-hvis-jeg-vil"
     },
     {
      "id": "FBUS09002495",
@@ -701,7 +724,8 @@
      "availableTo": "2100-01-01T22:30:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS09002495",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-24-fortell-til-dyr-og-blomster-det-du-sa-na-i-natt-i-natt-er-fo"
     }
    ],
    "label": null

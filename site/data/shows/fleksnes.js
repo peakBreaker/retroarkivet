@@ -40,7 +40,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01005272",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e1-fysiske-fordeler"
     },
     {
      "id": "FUHA01009072",
@@ -68,7 +69,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01009072",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e2-blodgiveren"
     },
     {
      "id": "FUHA01009172",
@@ -94,7 +96,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01009172",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e3-i-heisen"
     },
     {
      "id": "FUHA01009272",
@@ -121,7 +124,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01009272",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e4-visittid"
     },
     {
      "id": "FUHA01009372",
@@ -142,7 +146,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA01009372",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e5-evig-din-for-alltid"
     }
    ],
    "label": null
@@ -181,7 +186,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00003774",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e1-beklager-teknisk-feil"
     },
     {
      "id": "FUHA00004074",
@@ -206,7 +212,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FUHA00004074",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e2-trafikk-og-panikk"
     },
     {
      "id": "FUHA00004374",
@@ -228,7 +235,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00004374",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e3-nar-hver-tar-sin"
     },
     {
      "id": "FUHA00004674",
@@ -251,7 +259,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00004674",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e4-biovita-helsesenter"
     },
     {
      "id": "FUHA00004874",
@@ -272,7 +281,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00004874",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e5-det-gar-alltid-et-tog"
     },
     {
      "id": "FUHA00008074",
@@ -291,7 +301,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00008074",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e6-ensom"
     }
    ],
    "label": null
@@ -319,7 +330,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00004776",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e1-en-ulykke-hender-sa-lett"
     },
     {
      "id": "FUHA00004876",
@@ -340,7 +352,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FUHA00004876",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e2-penger-er-alt"
     },
     {
      "id": "FUHA00004976",
@@ -368,7 +381,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00004976",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e3-seier-n-er-var"
     },
     {
      "id": "FUHA00005076",
@@ -391,7 +405,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00005076",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e4-visittkortet"
     },
     {
      "id": "FUHA00005276",
@@ -415,7 +430,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00005276",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e5-radioten"
     },
     {
      "id": "FUHA00005176",
@@ -438,7 +454,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FUHA00005176",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e6-ta-plass-lukk-dorene"
     }
    ],
    "label": null
@@ -469,7 +486,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03003981",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e1-hjem-kjaere-hjem"
     },
     {
      "id": "FUHA03004081",
@@ -492,7 +510,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03004081",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e2-fjernkontroll-og-alt-fritt"
     },
     {
      "id": "FUHA03004181",
@@ -515,7 +534,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03004181",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e3-det-er-noe-som-gar"
     },
     {
      "id": "FUHA03004281",
@@ -540,7 +560,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03004281",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e4-med-liv-som-innsats"
     },
     {
      "id": "FUHA03004381",
@@ -567,7 +588,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03004381",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e5-pa-topp-planet"
     },
     {
      "id": "FUHA03004481",
@@ -595,7 +617,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03004481",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e6-dobbeltgjengeren"
     }
    ],
    "label": null
@@ -628,7 +651,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00008582",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s5e1-rotbloyte"
     },
     {
      "id": "FUHA00008682",
@@ -652,7 +676,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00008682",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s5e2-hoyt-henger-vi"
     },
     {
      "id": "FUHA00008781",
@@ -675,7 +700,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00008781",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s5e3-villmarkens-sonn"
     },
     {
      "id": "FUHA00008882",
@@ -701,7 +727,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FUHA00008882",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s5e4-tryggere-kan-ingen-vaere"
     },
     {
      "id": "FUHA00008982",
@@ -721,7 +748,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA00008982",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s5e5-bare-vi-to"
     }
    ],
    "label": null
@@ -745,7 +773,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02009988",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e1-jada-vi-elsker"
     },
     {
      "id": "FUHA03000088",
@@ -762,7 +791,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03000088",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e2-her-har-jeg-mitt-liv"
     },
     {
      "id": "FUHA03000188",
@@ -779,7 +809,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03000188",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e3-blodgiveren-88"
     },
     {
      "id": "FUHA03000288",
@@ -796,7 +827,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03000288",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e4-ensom-88"
     },
     {
      "id": "FUHA03000388",
@@ -813,7 +845,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03000388",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e5-pa-topp-planet-88"
     },
     {
      "id": "FUHA03000488",
@@ -830,7 +863,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03000488",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e6-rotbloyte-88"
     },
     {
      "id": "FUHA03000588",
@@ -847,7 +881,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03000588",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e7-radioten-88"
     },
     {
      "id": "FUHA03000688",
@@ -864,7 +899,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03000688",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e8-det-gar-alltid-et-tog-88"
     },
     {
      "id": "FUHA03000788",
@@ -881,7 +917,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03000788",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e9-hoyt-henger-vi-88"
     },
     {
      "id": "FUHA03000888",
@@ -898,7 +935,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA03000888",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s6e10-en-siste-sjanse"
     }
    ],
    "label": "1988: Jada, vi elsker og reprisene"
@@ -926,7 +964,8 @@
      "availableTo": null,
      "nrkUrl": "https://tv.nrk.no/program/FKUN89000295",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s7e1-morderen-som-forsvant"
     },
     {
      "id": "ODRP10000101",
@@ -962,7 +1001,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/ODRP10000101",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s7e2-himmelen-kan-vente"
     },
     {
      "id": "MUHH49005022",
@@ -982,7 +1022,8 @@
      "availableTo": "2100-01-01T23:59:59+01:00",
      "nrkUrl": "https://tv.nrk.no/program/MUHH49005022",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s7e3-vi-som-elsker-fleksnes-linn-og-yousef"
     },
     {
      "id": "MUHH49007022",
@@ -999,7 +1040,8 @@
      "availableTo": "2100-01-01T20:10:29+01:00",
      "nrkUrl": "https://tv.nrk.no/program/MUHH49007022",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s7e4-trafikk-og-panikk"
     },
     {
      "id": "MUHH49000022",
@@ -1016,7 +1058,8 @@
      "availableTo": "2100-01-01T20:51:23+01:00",
      "nrkUrl": "https://tv.nrk.no/program/MUHH49000022",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s7e5-en-herre-med-hatt-fleksnes-50-ars-jubileum"
     }
    ],
    "label": "Spesialer og ekstra"

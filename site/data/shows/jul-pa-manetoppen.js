@@ -32,7 +32,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000102",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-1-nisseunger-og-grisunger"
     },
     {
      "id": "OBUS24000202",
@@ -49,7 +50,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000202",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-2-alle-gode-ting-er-tre"
     },
     {
      "id": "OBUS24000302",
@@ -66,7 +68,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000302",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-3-julepolsa"
     },
     {
      "id": "OBUS24000402",
@@ -83,7 +86,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000402",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-4-strompestrikk-teppevev-og-polsevev"
     },
     {
      "id": "OBUS24000502",
@@ -100,7 +104,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000502",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-5-nissekusine-og-nissebror"
     },
     {
      "id": "OBUS24000602",
@@ -117,7 +122,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000602",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-6-sotgrotdagen"
     },
     {
      "id": "OBUS24000702",
@@ -134,7 +140,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000702",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-7-reisenisser-og-hjemmenisser"
     },
     {
      "id": "OBUS24000802",
@@ -151,7 +158,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000802",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-8-vi-kan-miste-stort-og-smatt-men-aldri-lue-eller-vott"
     },
     {
      "id": "OBUS24000902",
@@ -168,7 +176,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000902",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-9-rodnisser-blanisser-og-bisnisser"
     },
     {
      "id": "OBUS24001002",
@@ -185,7 +194,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001002",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-10-ut-pa-tur"
     },
     {
      "id": "OBUS24001102",
@@ -202,7 +212,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001102",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-11-familie-og-frender"
     },
     {
      "id": "OBUS24001202",
@@ -219,7 +230,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001202",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-12-kongsgardsnissens-forste-sendebud"
     },
     {
      "id": "OBUS24001302",
@@ -236,7 +248,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001302",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-13-lys-og-lykte-i-fjos-og-fjell"
     },
     {
      "id": "OBUS24001402",
@@ -253,7 +266,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001402",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-14-reisehesten"
     },
     {
      "id": "OBUS24001502",
@@ -270,7 +284,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001502",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-15-manetoppen-er-var"
     },
     {
      "id": "OBUS24001602",
@@ -287,7 +302,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001602",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-16-hva-gjor-blabekken-bla"
     },
     {
      "id": "OBUS24001702",
@@ -304,7 +320,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001702",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-17-nattbudet"
     },
     {
      "id": "OBUS24001802",
@@ -321,7 +338,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001802",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-18-verdens-storste-nissestrek"
     },
     {
      "id": "OBUS24001902",
@@ -338,7 +356,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24001902",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-19-to-sma-nisser-og-et-stort-hav"
     },
     {
      "id": "OBUS24002002",
@@ -355,7 +374,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24002002",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-20-det-beste-av-alt"
     },
     {
      "id": "OBUS24002102",
@@ -372,7 +392,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24002102",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-21-guttungen-storm"
     },
     {
      "id": "OBUS24002202",
@@ -389,7 +410,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24002202",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-22-fire-foreldre-og-en-nisseferd"
     },
     {
      "id": "OBUS24002302",
@@ -406,7 +428,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24002302",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-23-manetoppmote-og-langluefest"
     },
     {
      "id": "OBUS24002402",
@@ -423,7 +446,8 @@
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24002402",
      "embeddable": false,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "luke-24-julekvelden"
     }
    ],
    "label": null

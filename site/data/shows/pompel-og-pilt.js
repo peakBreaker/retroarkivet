@@ -35,7 +35,8 @@
      "availableTo": "2100-01-01T22:50:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000169",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-1-reparatorene-kommer"
     },
     {
      "id": "FBUA01000269",
@@ -55,7 +56,8 @@
      "availableTo": "2100-01-01T22:50:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000269",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-2-reparatorene-kommer-og-kommer"
     },
     {
      "id": "FBUA01000369",
@@ -75,7 +77,8 @@
      "availableTo": "2100-01-01T22:50:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000369",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-3-reparatorene-kommer-igjen"
     },
     {
      "id": "FBUA01000469",
@@ -95,7 +98,8 @@
      "availableTo": "2100-01-01T22:50:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000469",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-4-reparatorene-kommer-tilbake"
     },
     {
      "id": "FBUA01000569",
@@ -115,7 +119,8 @@
      "availableTo": "2100-01-01T22:50:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUA01000569",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "episode-5-reparatorene-kommer-tilbake-igjen"
     }
    ],
    "label": null

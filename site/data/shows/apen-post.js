@@ -43,7 +43,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08000198",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e1"
     },
     {
      "id": "FUHA08000298",
@@ -68,7 +69,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08000298",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e2"
     },
     {
      "id": "FUHA08000398",
@@ -96,7 +98,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08000398",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e3"
     },
     {
      "id": "FUHA08000498",
@@ -122,7 +125,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08000498",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e4"
     },
     {
      "id": "FUHA08000598",
@@ -149,7 +153,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08000598",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e5"
     },
     {
      "id": "FUHA08000698",
@@ -185,7 +190,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08000698",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e6"
     },
     {
      "id": "FUHA08000798",
@@ -213,7 +219,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08000798",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e7"
     },
     {
      "id": "FUHA08000898",
@@ -243,7 +250,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08000898",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e8"
     },
     {
      "id": "FUHA08000998",
@@ -273,7 +281,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08000998",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e9"
     },
     {
      "id": "FUHA08001098",
@@ -303,7 +312,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001098",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e10"
     },
     {
      "id": "FUHA08001198",
@@ -335,7 +345,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001198",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e11"
     },
     {
      "id": "FUHA08001298",
@@ -366,7 +377,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001298",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e12"
     },
     {
      "id": "FUHA08001398",
@@ -394,7 +406,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001398",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e13"
     },
     {
      "id": "FUHA08001498",
@@ -424,7 +437,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001498",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e14"
     },
     {
      "id": "FUHA08001598",
@@ -454,7 +468,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001598",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e15"
     },
     {
      "id": "FUHA08001698",
@@ -480,7 +495,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001698",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e16"
     },
     {
      "id": "FUHA08001798",
@@ -507,7 +523,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001798",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e17"
     },
     {
      "id": "FUHA08001898",
@@ -534,7 +551,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001898",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e18"
     },
     {
      "id": "FUHA08001998",
@@ -562,7 +580,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08001998",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e19"
     },
     {
      "id": "FUHA08002098",
@@ -592,7 +611,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002098",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e20"
     },
     {
      "id": "FUHA08002198",
@@ -618,7 +638,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002198",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e21"
     },
     {
      "id": "FUHA08002298",
@@ -646,7 +667,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002298",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e22"
     },
     {
      "id": "FUHA08002398",
@@ -674,7 +696,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002398",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e23"
     },
     {
      "id": "FUHA08002498",
@@ -701,7 +724,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002498",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e24"
     },
     {
      "id": "FUHA08002598",
@@ -726,7 +750,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002598",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e25"
     },
     {
      "id": "FUHA08002698",
@@ -755,7 +780,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002698",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e26"
     },
     {
      "id": "FUHA08002798",
@@ -783,7 +809,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002798",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e27"
     },
     {
      "id": "FUHA08002898",
@@ -812,7 +839,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002898",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e28"
     },
     {
      "id": "FUHA08002998",
@@ -837,7 +865,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08002998",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e29"
     },
     {
      "id": "FUHA08003098",
@@ -867,7 +896,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA08003098",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s1e30"
     }
    ],
    "label": null
@@ -909,7 +939,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22000199",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e1"
     },
     {
      "id": "FUHA22000299",
@@ -941,7 +972,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22000299",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e2"
     },
     {
      "id": "FUHA22000399",
@@ -969,7 +1001,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22000399",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e3"
     },
     {
      "id": "FUHA22000499",
@@ -1000,7 +1033,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22000499",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e4"
     },
     {
      "id": "FUHA22000599",
@@ -1030,7 +1064,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22000599",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e5"
     },
     {
      "id": "FUHA22000699",
@@ -1061,7 +1096,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22000699",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e6"
     },
     {
      "id": "FUHA22000799",
@@ -1091,7 +1127,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22000799",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e7"
     },
     {
      "id": "FUHA22000999",
@@ -1122,7 +1159,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22000999",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e8"
     },
     {
      "id": "FUHA22001099",
@@ -1153,7 +1191,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001099",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e9"
     },
     {
      "id": "FUHA22001199",
@@ -1186,7 +1225,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001199",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e10"
     },
     {
      "id": "FUHA22001299",
@@ -1215,7 +1255,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001299",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e11"
     },
     {
      "id": "FUHA22001399",
@@ -1244,7 +1285,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001399",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e12"
     },
     {
      "id": "FUHA22001499",
@@ -1272,7 +1314,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001499",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e13"
     },
     {
      "id": "FUHA22001599",
@@ -1302,7 +1345,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001599",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e14"
     },
     {
      "id": "FUHA22001699",
@@ -1333,7 +1377,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001699",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e15"
     },
     {
      "id": "FUHA22001799",
@@ -1366,7 +1411,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001799",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e16"
     },
     {
      "id": "FUHA22001899",
@@ -1400,7 +1446,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001899",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e17"
     },
     {
      "id": "FUHA22001999",
@@ -1432,7 +1479,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22001999",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e18"
     },
     {
      "id": "FUHA22002099",
@@ -1459,7 +1507,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA22002099",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s2e19"
     }
    ],
    "label": null
@@ -1494,7 +1543,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02000101",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e1"
     },
     {
      "id": "FUHA02000201",
@@ -1520,7 +1570,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02000201",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e2"
     },
     {
      "id": "FUHA02000301",
@@ -1547,7 +1598,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02000301",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e3"
     },
     {
      "id": "FUHA02000401",
@@ -1572,7 +1624,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02000401",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e4"
     },
     {
      "id": "FUHA02000501",
@@ -1596,7 +1649,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02000501",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e5"
     },
     {
      "id": "FUHA02000601",
@@ -1623,7 +1677,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02000601",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e6"
     },
     {
      "id": "FUHA02000701",
@@ -1652,7 +1707,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02000701",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e7"
     },
     {
      "id": "FUHA02000801",
@@ -1688,7 +1744,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02000801",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e8"
     },
     {
      "id": "FUHA02000901",
@@ -1719,7 +1776,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02000901",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s3e9"
     }
    ],
    "label": null
@@ -1752,7 +1810,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02003101",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e1"
     },
     {
      "id": "FUHA02003201",
@@ -1780,7 +1839,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02003201",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e2"
     },
     {
      "id": "FUHA02003301",
@@ -1809,7 +1869,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02003301",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e3"
     },
     {
      "id": "FUHA02003401",
@@ -1836,7 +1897,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02003401",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e4"
     },
     {
      "id": "FUHA02003501",
@@ -1862,7 +1924,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02003501",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e5"
     },
     {
      "id": "FUHA02003601",
@@ -1887,7 +1950,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02003601",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e6"
     },
     {
      "id": "FUHA02003701",
@@ -1913,7 +1977,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02003701",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e7"
     },
     {
      "id": "FUHA02003801",
@@ -1941,7 +2006,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02003801",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e8"
     },
     {
      "id": "FUHA02003901",
@@ -1965,7 +2031,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02003901",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e9"
     },
     {
      "id": "FUHA02004001",
@@ -1996,7 +2063,8 @@
      "availableTo": "2099-12-31T23:00:00+01:00",
      "nrkUrl": "https://tv.nrk.no/program/FUHA02004001",
      "embeddable": true,
-     "geoBlocked": false
+     "geoBlocked": false,
+     "path": "s4e10"
     }
    ],
    "label": null
