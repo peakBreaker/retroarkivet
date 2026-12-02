@@ -20,7 +20,7 @@ One-time setup: repo → Settings → Pages → Source: **GitHub Actions**.
 
 Custom domain:
 1. At the registrar's DNS settings, add a CNAME record: `fleksnes` → `<github-user>.github.io`.
-2. Repo → Settings → Pages → Custom domain: `fleksnes.retroarktivet.no`, then tick **Enforce HTTPS**.
+2. Repo → Settings → Pages → Custom domain: `fleksnes.retroarkivet.no`, then tick **Enforce HTTPS**.
 
 ## Layout
 
