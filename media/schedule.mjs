@@ -22,12 +22,29 @@ for (const file of (await readdir(here("reels/"))).filter((f) => f.endsWith(".js
 }
 if (!specs.length) throw new Error("No reel specs with a caption in media/reels/.");
 
-const rows = specs.map((s, i) => {
+// A spec with "date": "YYYY-MM-DD" is pinned to that day (e.g. a calendar door); the rest fill free slots in order.
+const slotAt = (n) => {
   const day = new Date(start);
-  day.setDate(day.getDate() + Math.floor(i / SLOTS.length));
-  const text = `${s.caption}\n\n${s.link}\n\n${s.hashtags.map((t) => `#${t}`).join(" ")}`;
-  return { date: day.toLocaleDateString("sv-SE"), time: SLOTS[i % SLOTS.length], name: s.name, video: s.video, text };
-});
+  day.setDate(day.getDate() + Math.floor(n / SLOTS.length));
+  return { date: day.toLocaleDateString("sv-SE"), time: SLOTS[n % SLOTS.length] };
+};
+const taken = new Set();
+function place(spec) {
+  for (let n = 0; n < 1000; n++) {
+    const slot = slotAt(n);
+    if (taken.has(slot.date + slot.time) || (spec.date && slot.date !== spec.date)) continue;
+    taken.add(slot.date + slot.time);
+    return slot;
+  }
+  throw new Error(`No free slot for ${spec.name} (date ${spec.date} before the start date?)`);
+}
+const ordered = [...specs.filter((s) => s.date), ...specs.filter((s) => !s.date)];
+const rows = ordered
+  .map((s) => {
+    const text = `${s.caption}\n\n${s.link}\n\n${s.hashtags.map((t) => `#${t}`).join(" ")}`;
+    return { ...place(s), name: s.name, video: s.video, text };
+  })
+  .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 
 const csvCell = (v) => `"${String(v).replace(/"/g, '""')}"`;
 await writeFile(
