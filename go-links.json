@@ -1,0 +1,11 @@
+[
+  { "path": "tiktok", "to": "/", "source": "tiktok", "medium": "social" },
+  { "path": "insta", "to": "/", "source": "instagram", "medium": "social" },
+  { "path": "fb", "to": "/", "source": "facebook", "medium": "social" },
+  { "path": "yt", "to": "/", "source": "youtube", "medium": "social" },
+  { "path": "jul", "to": "/julekalender/", "source": "social", "medium": "social", "campaign": "julekalender" },
+  { "path": "fleksnes", "to": "/fleksnes/", "source": "social", "medium": "social", "campaign": "fleksnes" },
+  { "path": "annonse-meta", "to": "/", "source": "meta", "medium": "paid", "campaign": "test-desember" },
+  { "path": "annonse-tiktok", "to": "/", "source": "tiktok", "medium": "paid", "campaign": "test-desember" },
+  { "path": "nyhetsbrev", "to": "/", "source": "newsletter", "medium": "email" }
+]

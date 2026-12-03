@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nb" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Støtt Retroarkivet</title>
+  <meta name="description" content="Retroarkivet er gratis. Liker du det vi gjør? Bli støttemedlem og hjelp oss å samle flere klassikere.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Støtt Retroarkivet">
+  <meta property="og:description" content="Hjelp oss å samle flere norske TV-klassikere.">
+  <meta property="og:url" content="https://retroarkivet.no/stott/">
+  <meta property="og:image" content="https://retroarkivet.no/og/retroarkivet.jpg">
+  <link rel="canonical" href="https://retroarkivet.no/stott/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,100,1;1,9..144,400..900,100,1&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="stott">
+  <header id="site-header"></header>
+
+  <main class="wrap support">
+    <p class="eyebrow">Støtt arkivet</p>
+    <h1>Hold klassikerne i live</h1>
+    <p class="lead">Retroarkivet er gratis, og episodene vil alltid være gratis: de spilles av hos NRK. Liker du det vi gjør, kan du bli støttemedlem og hjelpe oss å finne, sortere og fortelle om flere gamle perler.</p>
+
+    <div class="tiers">
+      <article class="tier">
+        <h2>Kaffekopp</h2>
+        <p class="price">49 kr <small>én gang</small></p>
+        <p>En liten takk for en god kveld med Fleksnes.</p>
+        <button class="btn btn-block" type="button" data-pay="once">Spander en kaffe</button>
+      </article>
+      <article class="tier featured-tier">
+        <p class="badge">Mest populær</p>
+        <h2>Venn av arkivet</h2>
+        <p class="price">39 kr <small>i måneden</small></p>
+        <ul>
+          <li>Ukens klassiker på e-post</li>
+          <li>Quiz og «visste du?» om seriene</li>
+          <li>Navnet ditt på støtteveggen</li>
+        </ul>
+        <button class="btn btn-block" type="button" data-pay="monthly">Bli venn av arkivet</button>
+      </article>
+      <article class="tier">
+        <h2>Arkivar</h2>
+        <p class="price">399 kr <small>i året</small></p>
+        <ul>
+          <li>Alt i «Venn av arkivet»</li>
+          <li>Tidlig tilgang til nye samlinger</li>
+          <li>Være med å bestemme neste serie</li>
+        </ul>
+        <button class="btn btn-block" type="button" data-pay="yearly">Bli arkivar</button>
+      </article>
+    </div>
+
+    <p class="pay-note" id="pay-note" hidden>Takk! Betaling med Vipps og kort kommer snart. Vi har notert at du er interessert.</p>
+
+    <section class="support-faq">
+      <h2>Vanlige spørsmål</h2>
+      <details><summary>Må jeg betale for å se episodene?</summary><p>Nei. Alle episodene er gratis og spilles av i NRKs egen avspiller. Støtten går til arbeidet med arkivet, ikke til selve episodene.</p></details>
+      <details><summary>Hvordan betaler jeg?</summary><p>Med Vipps eller kort. Det kommer snart.</p></details>
+      <details><summary>Kan jeg avslutte?</summary><p>Ja, når som helst. Du har også 14 dagers angrerett.</p></details>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    // Real payment links when set in config.js; otherwise record interest and say "coming soon".
+    var links = (window.RETRO_CONFIG && window.RETRO_CONFIG.paymentLinks) || {};
+    document.querySelectorAll("[data-pay]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var plan = btn.dataset.pay;
+        Retro.track(links[plan] ? "support_checkout" : "support_interest", { plan: plan });
+        if (links[plan]) { location.href = links[plan]; return; }
+        var note = document.getElementById("pay-note");
+        note.hidden = false;
+        note.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  </script>
+</body>
+</html>

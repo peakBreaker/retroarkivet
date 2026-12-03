@@ -24,7 +24,7 @@ const attr = (text) =>
 
 const showTemplate = await readFile(new URL("templates/show.html", root), "utf8");
 const { shows } = (await loadData("data/shows.js")).RETRO_SHOWS;
-const sitemap = [`${SITE_URL}/`, `${SITE_URL}/julekalender/`, `${SITE_URL}/om.html`];
+const sitemap = [`${SITE_URL}/`, `${SITE_URL}/julekalender/`, `${SITE_URL}/stott/`, `${SITE_URL}/om.html`];
 let episodePages = 0;
 
 for (const summary of shows) {
@@ -66,4 +66,23 @@ await writeFile(
 );
 await writeFile(new URL("robots.txt", site), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-console.log(`${shows.length} show pages, ${episodePages} episode pages, sitemap with ${sitemap.length} URLs.`);
+// Short tracking links from go-links.json: /go/<path>/ forwards to a page with UTM tags,
+// so PostHog shows which platform, post or ad brought the visitor.
+const goLinks = JSON.parse(await readFile(new URL("go-links.json", root), "utf8"));
+await rm(new URL("go/", site), { recursive: true, force: true });
+for (const link of goLinks) {
+  const params = new URLSearchParams({ utm_source: link.source, utm_medium: link.medium });
+  if (link.campaign) params.set("utm_campaign", link.campaign);
+  const target = `${link.to}?${params}`;
+  const dir = new URL(`go/${link.path}/`, site);
+  await mkdir(dir, { recursive: true });
+  await writeFile(
+    new URL("index.html", dir),
+    `<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="robots" content="noindex">` +
+      `<title>Retroarkivet</title><meta http-equiv="refresh" content="0; url=${target}">` +
+      `<link rel="canonical" href="${SITE_URL}${link.to}"></head>` +
+      `<body><script>location.replace(${JSON.stringify(target)})</script><a href="${target}">Til Retroarkivet</a></body></html>\n`
+  );
+}
+
+console.log(`${shows.length} show pages, ${episodePages} episode pages, ${goLinks.length} go-links, sitemap with ${sitemap.length} URLs.`);

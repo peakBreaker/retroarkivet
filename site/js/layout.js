@@ -35,6 +35,7 @@
           <a href="${R.root}index.html#serier">Alle serier</a>
           <a href="${R.root}julekalender/">Julekalender</a>
           <a href="${R.root}om.html">Om arkivet</a>
+          <a href="${R.root}stott/">Støtt arkivet ♥</a>
         </nav>
       </div>`;
   }
