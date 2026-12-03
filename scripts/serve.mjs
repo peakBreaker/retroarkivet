@@ -14,6 +14,10 @@ const TYPES = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".ico": "image/x-icon",
+  ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
+  ".xml": "application/xml",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 createServer(async (req, res) => {
@@ -25,6 +29,8 @@ createServer(async (req, res) => {
     res.writeHead(200, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream" });
     res.end(body);
   } catch {
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Fant ikke siden.");
+    // Like GitHub Pages: unknown paths get site/404.html.
+    const notFound = await readFile(join(ROOT, "404.html")).catch(() => "Fant ikke siden.");
+    res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" }).end(notFound);
   }
-}).listen(PORT, () => console.log(`Fleksnes-arkivet: http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`Retroarkivet: http://localhost:${PORT}`));

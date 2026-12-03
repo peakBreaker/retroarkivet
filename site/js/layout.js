@@ -11,8 +11,9 @@
   if (header) {
     header.className = "site-header";
     header.innerHTML = `
+      <a class="skip-link" href="#main">Hopp til innholdet</a>
       <nav class="nav wrap">
-        <a class="logo" href="${R.root || "./"}"><span class="logo-mark">R</span>Retro<em>arkivet</em></a>
+        <a class="logo" href="${R.root || "./"}"><img class="logo-mark" src="${R.root}favicon.svg" alt="" width="38" height="38"><span>Retro<em>arkivet</em></span></a>
         <div class="nav-links">
           ${link("index.html#serier", "Serier", "front")}
           ${link("julekalender/", "🎄 Julekalender", "julekalender")}
@@ -27,10 +28,14 @@
     footer.innerHTML = `
       <div class="tie" aria-hidden="true"></div>
       <div class="wrap footer-inner">
-        <a class="logo" href="${R.root || "./"}"><span class="logo-mark">R</span>Retro<em>arkivet</em></a>
+        <a class="logo" href="${R.root || "./"}"><img class="logo-mark" src="${R.root}favicon.svg" alt="" width="38" height="38"><span>Retro<em>arkivet</em></span></a>
         <p>Et uoffisielt fanprosjekt uten tilknytning til NRK. Video, bilder og beskrivelser kommer fra
-        <a href="https://tv.nrk.no">NRK TV</a>, og alt spilles av i NRKs egen avspiller.
-        <a href="${R.root}om.html">Les mer om arkivet</a>.</p>
+        <a href="https://tv.nrk.no">NRK TV</a>, og alt spilles av i NRKs egen avspiller.</p>
+        <nav class="footer-links" aria-label="Snarveier">
+          <a href="${R.root}index.html#serier">Alle serier</a>
+          <a href="${R.root}julekalender/">Julekalender</a>
+          <a href="${R.root}om.html">Om arkivet</a>
+        </nav>
       </div>`;
   }
 
@@ -53,4 +58,29 @@
 
   /** Send a custom event (no-op without analytics). */
   window.Retro.track = (event, props) => window.posthog?.capture?.(event, props);
+
+  // Share buttons: <button data-share data-share-title="…">. Phone share sheet, or copy the link.
+  document.addEventListener("click", async (event) => {
+    const btn = event.target.closest("[data-share]");
+    if (!btn) return;
+    const url = btn.dataset.shareUrl || location.href.split("#")[0];
+    const title = btn.dataset.shareTitle || document.title;
+    window.Retro.track("share", { url });
+    if (navigator.share) {
+      try { await navigator.share({ title, url }); } catch { /* closed */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      const label = btn.textContent;
+      btn.textContent = "✓ Lenke kopiert";
+      setTimeout(() => (btn.textContent = label), 2000);
+    } catch {
+      prompt("Kopier lenken:", url);
+    }
+  });
+
+  // Every page's main content can be reached with the skip link.
+  const main = document.querySelector("main");
+  if (main && !main.id) main.id = "main";
 })();

@@ -121,6 +121,7 @@
       <div class="modal-actions">
         ${nextDoor ? `<button class="btn" data-next="${nextDoor}">Luke ${nextDoor} →</button>` : ""}
         <a class="btn btn-light" href="${R.episodeUrl(show.slug, ep)}">Episodeside</a>
+        <button class="btn btn-light" type="button" data-share data-share-title="Luke ${n} i ${R.esc(show.title)}" data-share-url="${location.href.split("#")[0]}#${show.slug}">↗ Del</button>
         <a class="btn btn-light" href="${R.esc(ep.nrkUrl)}">NRK TV ↗</a>
       </div>`;
     modalBody.querySelector("[data-next]")?.addEventListener("click", () => openDoor(show, nextDoor));

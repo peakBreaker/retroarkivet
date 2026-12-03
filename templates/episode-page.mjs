@@ -118,6 +118,7 @@ export function renderEpisodePage({ show, season, ep, prev, next, now }) {
           ${fact("Kanal", "NRK")}
         </dl>
         <a class="btn btn-block" href="../">Alle episodene</a>
+        <button class="btn btn-light btn-block share-btn" type="button" data-share data-share-title="${esc(heading)} – ${esc(show.title)}">↗ Del episoden</button>
       </aside>
     </section>
 
