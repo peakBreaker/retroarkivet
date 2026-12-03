@@ -550,3 +550,15 @@ body.modal-open { overflow: hidden; }
 .support-faq details { padding: .9rem 1.1rem; border-radius: 12px; background: var(--card); margin: .6rem 0; box-shadow: var(--shadow); }
 .support-faq summary { font-weight: 700; cursor: pointer; }
 .support-faq details p { margin: .6rem 0 0; }
+
+/* Cookie banner: small bar, bottom left, never blocks the page */
+.consent {
+  position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 60; max-width: 560px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; padding: .9rem 1.1rem;
+  border-radius: 14px; background: var(--navy); color: var(--paper); box-shadow: 0 12px 36px rgb(0 0 0 / 35%);
+  font-size: .92rem;
+}
+.consent p { margin: 0; flex: 1 1 260px; }
+.consent a { color: var(--mustard); }
+.consent-actions { display: flex; gap: .5rem; }
+.consent .btn { padding: .5rem 1rem; font-size: .9rem; }

@@ -36,6 +36,7 @@
           <a href="${R.root}julekalender/">Julekalender</a>
           <a href="${R.root}om.html">Om arkivet</a>
           <a href="${R.root}stott/">Støtt arkivet ♥</a>
+          <a href="${R.root}personvern/">Personvern</a>
         </nav>
       </div>`;
   }
@@ -84,4 +85,13 @@
   // Every page's main content can be reached with the skip link.
   const main = document.querySelector("main");
   if (main && !main.id) main.id = "main";
+})();
+
+// Cookie banner + ad pixels, only when a pixel ID is configured.
+(function () {
+  const cfg = window.RETRO_CONFIG || {};
+  if (!cfg.metaPixelId && !cfg.tiktokPixelId) return;
+  const s = document.createElement("script");
+  s.src = window.Retro.root + "js/consent.js";
+  document.body.appendChild(s);
 })();

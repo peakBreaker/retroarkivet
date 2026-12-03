@@ -24,7 +24,7 @@ const attr = (text) =>
 
 const showTemplate = await readFile(new URL("templates/show.html", root), "utf8");
 const { shows } = (await loadData("data/shows.js")).RETRO_SHOWS;
-const sitemap = [`${SITE_URL}/`, `${SITE_URL}/julekalender/`, `${SITE_URL}/stott/`, `${SITE_URL}/om.html`];
+const sitemap = [`${SITE_URL}/`, `${SITE_URL}/julekalender/`, `${SITE_URL}/stott/`, `${SITE_URL}/om.html`, `${SITE_URL}/personvern/`, `${SITE_URL}/vilkar/`];
 let episodePages = 0;
 
 for (const summary of shows) {

@@ -7,4 +7,8 @@ window.RETRO_CONFIG = {
   // Stripe/Vipps payment links for the supporter page. Empty = button shows "kommer snart"
   // and only records interest in PostHog.
   paymentLinks: { monthly: "", yearly: "", once: "" },
+  // Ad pixels. Empty = not loaded, and no cookie banner is shown.
+  // When set, they load only after the visitor says yes in the banner.
+  metaPixelId: "",
+  tiktokPixelId: "",
 };
