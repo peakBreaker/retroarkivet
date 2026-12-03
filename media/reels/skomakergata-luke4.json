@@ -5,7 +5,7 @@
   "endSmall": "Spilles av i NRKs egen avspiller",
   "out": "../out/reel-skomakergata-luke4.mp4",
   "eyebrow": "DAGENS LUKE",
-  "title": "Jul i Skomakergata · Luke 4 (1979)",
+  "title": "Jul i Skomakergata · Luke 4",
   "endUrl": "retroarkivet.no/jul",
   "caption": "Husker du skomaker Andersen? 🥾 Hver dag ble det ett par sko færre i hylla… I dag er det tjue igjen. Åpne dagens luke i Jul i Skomakergata gratis 🎄",
   "hashtags": [
@@ -16,5 +16,9 @@
     "jul",
     "retroarkivet"
   ],
-  "link": "https://retroarkivet.no/go/jul/"
+  "link": "https://retroarkivet.no/go/jul/",
+  "captionFixes": {
+    "20": "tjue",
+    "sjo": "sko"
+  }
 }

@@ -16,5 +16,9 @@
     "90tallet",
     "retroarkivet"
   ],
-  "link": "https://retroarkivet.no/go/fb/"
+  "link": "https://retroarkivet.no/go/fb/",
+  "captionFixes": {
+    "70-tallskammeratene": "Søttitallskameratene",
+    "lørdag": "Lørdag"
+  }
 }

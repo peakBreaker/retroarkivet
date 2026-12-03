@@ -28,9 +28,15 @@ const assText = (t) => t.replace(/[{}]/g, "").replace(/\n/g, "\\N");
 const words = JSON.parse(await readFile(at(spec.words), "utf8")).chunks
   .map((c) => ({ text: c.text.trim().replace(/^\.no\.?$/, ".no"), start: c.timestamp[0], end: c.timestamp[1] }))
   .filter((w) => w.text);
-// glue ".no" onto the previous word (whisper splits "retroarkivet.no")
+// glue ".no" and "-tallet" pieces onto the previous word (whisper splits them)
 for (let i = words.length - 1; i > 0; i--) {
-  if (words[i].text.startsWith(".")) { words[i - 1].text += words[i].text; words[i - 1].end = words[i].end; words.splice(i, 1); }
+  if (words[i].text.startsWith(".") || words[i].text.startsWith("-")) { words[i - 1].text += words[i].text; words[i - 1].end = words[i].end; words.splice(i, 1); }
+}
+// Fix words the speech recognition got wrong: "captionFixes": { "Dahl": "Dal", "kanonen": "kanoen" }
+// (matched without punctuation; the word's punctuation is kept).
+for (const w of words) {
+  const [, core, tail] = w.text.match(/^(.*?)([.,?!…]*)$/);
+  if (spec.captionFixes?.[core]) w.text = spec.captionFixes[core] + tail;
 }
 const groups = [];
 let cur = [];
@@ -74,7 +80,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 const all = `0:00:00.00,${assTime(duration)}`;
 const mainAss = header + [
   `Dialogue: 1,${all},Eyebrow,,0,0,0,,${assText(spec.eyebrow)}`,
-  `Dialogue: 1,${all},Title,,0,0,0,,${assText(spec.title)}`,
+  `Dialogue: 1,${all},Title,,0,0,0,,${spec.title.length > 28 ? "{\\fs48}" : ""}${assText(spec.title)}`, // smaller font so long titles stay on one line
   `Dialogue: 1,${all},Label,,0,0,0,,AI-generert vert`,
   ...captions,
 ].join("\n") + "\n";
