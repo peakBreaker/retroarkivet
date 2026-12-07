@@ -15,6 +15,11 @@
   const fmtDate = (iso) => new Date(iso).toLocaleDateString("nb-NO", { day: "numeric", month: "long", year: "numeric" });
   const planName = (key) => (M.plans.find((p) => p.key === key) || {}).name || key;
   const payWith = cfg.vipps ? "Vipps eller kort" : "kort";
+  const LEGAL = "Medlemskapet gjelder katalogen og funksjonene. Episodene spilles av i NRKs avspiller og er ikke en del av det du betaler for.";
+  /** Label for the "go back" button, by what the next page is. */
+  const backLabel = (path) => /^\/julekalender\//.test(path) ? "Tilbake til julekalenderen"
+    : /^\/[^/]+\/[^/]+\/$/.test(path) ? "Tilbake til episoden"
+    : /^\/katalog\//.test(path) ? "Til katalogen" : "Gå tilbake";
 
   function message(text, kind = "info") {
     return `<p class="member-msg member-msg-${kind}">${R.esc(text)}</p>`;
@@ -139,7 +144,7 @@
         <p class="member-badge">✓ Du er medlem</p>
         <p class="lead">${R.esc(line)}</p>
         <div class="paywall-actions">
-          ${back ? `<a class="btn" href="${R.esc(back)}">Tilbake til episoden</a>` : `<a class="btn" href="${R.root}">Se episodene</a>`}
+          ${back ? `<a class="btn" href="${R.esc(back)}">${backLabel(back)}</a>` : `<a class="btn" href="${R.root}katalog/">Åpne katalogen</a>`}
           ${sub ? `<button class="btn btn-light" type="button" id="portal">Administrer abonnement</button>` : ""}
         </div>
       </div>
@@ -163,10 +168,20 @@
 
   function renderPlans(st, note) {
     const expired = st.membership && st.membership.paid_until && !st.active;
+    const back = next();
+    // Someone who just logged in for free (from the player) can go straight back to the episode.
+    const backBox = back && !/^\/(katalog\/|[^/]+\/$)/.test(back) ? `
+      <div class="member-card">
+        <p class="lead">Du er logget inn. Episodene er gratis.</p>
+        <div class="paywall-actions"><a class="btn" href="${R.esc(back)}">${backLabel(back)}</a></div>
+      </div>
+      <h2 class="member-sub">Vil du ha hele katalogen?</h2>` : "";
     app.innerHTML = `
       ${note || ""}
-      <p class="lead">${expired ? `Medlemskapet ditt gikk ut ${fmtDate(st.membership.paid_until)}. Velg en ny periode:` : "Velg medlemskap. Alle gir tilgang til hele arkivet."}</p>
+      ${backBox}
+      <p class="lead">${expired ? `Medlemskapet ditt gikk ut ${fmtDate(st.membership.paid_until)}. Velg en ny periode:` : "Velg medlemskap. Alle gir tilgang til hele katalogen og funksjonene."}</p>
       ${planCards(st)}
+      <p class="member-legal">${R.esc(LEGAL)}</p>
       ${accountBar(st)}`;
     bindPlanButtons();
     bindLogout();

@@ -10,6 +10,25 @@
     return;
   }
 
+  // With the catalogue locked (config.membership.scope = "catalogue"), the show guide is for
+  // members; everyone else goes back to the front page (owner's decision 7 Dec 2026). Episode
+  // pages themselves stay free and are never checked.
+  if (R.catalogueLocked()) {
+    if (!R.hasSession()) return location.replace(R.root || "./");
+    app.innerHTML = `<div class="wrap empty-page"><p class="lead">Laster …</p></div>`;
+    R.whenMember().then((m) => m.status()).then((st) => {
+      if (st.active) return render();
+      if (st.error) {
+        app.innerHTML = `<div class="wrap empty-page"><p class="lead">Fikk ikke kontakt med medlemsserveren. Last siden på nytt om litt.</p></div>`;
+        return;
+      }
+      location.replace(R.root || "./");
+    });
+    return;
+  }
+  render();
+
+  function render() {
   const episodes = R.episodesOf(show);
   const multiSeason = show.seasons.length > 1;
   const code = (season, ep) => (multiSeason ? `S${season.number} · E${ep.number}` : `Episode ${ep.number}`);
@@ -84,4 +103,5 @@
     event.preventDefault();
     location.href = R.episodeUrl(slug, episodes[Math.floor(Math.random() * episodes.length)]);
   });
+  }
 })();

@@ -93,7 +93,7 @@
           <div class="doors">${DOOR_ORDER.map((n) => renderDoor(show, n)).join("")}</div>
         </div>
         <p class="credit-line">Julekalenderne spilles av i NRKs avspiller.${show.norwayOnly ? " Denne kan bare ses i Norge." : ""}
-          <a href="${R.showUrl(show.slug)}">Alle episodene av ${R.esc(show.title)} →</a></p>
+          ${R.catalogueLocked() ? "" : `<a href="${R.showUrl(show.slug)}">Alle episodene av ${R.esc(show.title)} →</a>`}</p>
       </section>`;
 
     app.querySelectorAll("[data-door]").forEach((btn) =>
@@ -111,7 +111,7 @@
     const ep = st.ep;
     const player = st.kind === "soon"
       ? `<div class="player-off"><p>Luke ${n} kommer på NRK klokka 05 i dag.</p></div>`
-      : R.playerSlot(ep.id, ep.title);
+      : R.playerSlot(ep.id, ep.title, true);
     const nextDoor = n < openUpTo ? n + 1 : null;
     modalBody.innerHTML = `
       <p class="eyebrow">Luke ${n} · ${R.esc(show.title)}</p>

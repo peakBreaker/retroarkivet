@@ -72,9 +72,11 @@ export function renderEpisodePage({ show, season, ep, prev, next, now }) {
     },
   ];
 
-  // The slot gets NRK's player from js/core.js (or the paywall box from js/member.js).
+  // The slot gets NRK's player from js/core.js. It is never behind payment; member.js may show a
+  // skippable membership screen or a free login first. data-kids makes those address adults.
+  const kids = show.category === "barn" || show.category === "julekalender";
   const player = playable
-    ? `<div class="player-slot" data-embed="${esc(ep.id)}" data-title="${esc(heading)}"><noscript><div class="player-off"><a class="btn" href="${esc(nrkEmbedUrl(ep.id))}">Spill av hos NRK</a></div></noscript></div>`
+    ? `<div class="player-slot" data-embed="${esc(ep.id)}" data-title="${esc(heading)}"${kids ? ' data-kids="1"' : ""}><noscript><div class="player-off"><a class="btn" href="${esc(nrkEmbedUrl(ep.id))}">Spill av hos NRK</a></div></noscript></div>`
     : `<div class="player-off"><p>${ep.availableFrom && new Date(ep.availableFrom) > now
         ? `Episoden kommer på NRK ${esc(formatDate(ep.availableFrom))}.`
         : "NRK tillater ikke innbygging av denne episoden."}</p><a class="btn" href="${esc(ep.nrkUrl)}">Se på NRK TV</a></div>`;

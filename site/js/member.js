@@ -3,15 +3,16 @@
 // the database (row-level security on public.memberships, written only by our Stripe functions),
 // not by anything stored in the browser.
 //
-// The paywall covers what config.membership.scope says: "none", "features" or "all".
-// Note: this site is static, so a locked page still contains the NRK programme ID in its source,
-// and the episodes are free on tv.nrk.no. The lock stops normal visitors, not a determined one.
+// What needs a membership is config.membership.scope: "none" or "catalogue" (the catalogue
+// pages and cross-show search; see core.js catalogueLocked). Pages with NRK's player are never
+// behind payment. With "catalogue" the free side also gets two nudges (config.membership):
+// a skippable membership screen before the player, and a free login from the second episode.
 (function () {
   const R = window.Retro;
   const cfg = (window.RETRO_CONFIG || {}).membership || {};
   const plans = (window.RETRO_CONFIG || {}).plans || [];
   const enabled = !!(cfg.supabaseUrl && cfg.supabaseKey);
-  const scope = enabled ? cfg.scope || "none" : "none";
+  const scope = enabled && cfg.scope === "catalogue" ? "catalogue" : "none";
   const SESSION_KEY = "retro.session";
   const now = () => Math.floor(Date.now() / 1000);
 
@@ -151,50 +152,123 @@
     return data;
   }
 
-  // ---------------------------------------------------------------- paywall
+  // ---------------------------------------------------------------- free-side nudges
+  // Neither of these is a payment check: the player is always one click (or a free login) away,
+  // and anything that fails shows the player. Wording addresses adults (much of the archive is
+  // children's TV) and never says you pay to watch: the membership is for the catalogue.
   const memberUrl = (extra = "") => {
     const next = location.pathname + location.search;
     return `${R.root}medlem/?next=${encodeURIComponent(next)}${extra}`;
   };
+  const introSeconds = Number(cfg.memberIntro ?? 5);   // 0 = no membership screen
+  const loginFrom = Number(cfg.freeLoginFrom ?? 2);    // 0 = never ask for a login
+  const SEEN_KEY = "retro.seen";
 
-  function paywallHtml(st) {
-    const cheapest = plans.length ? plans.map((p) => p.price).sort((a, b) => parseInt(a) - parseInt(b))[0] : null;
-    const problem = st.error === "network"
-      ? `<p class="paywall-note">Fikk ikke kontakt med medlemsserveren. Last siden på nytt om litt.</p>` : "";
-    return `
-      <div class="paywall">
-        <p class="paywall-eyebrow">Retroarkivet+</p>
-        <h2>Bli medlem for å se episoden</h2>
-        <p>${cheapest ? `Fra ${R.esc(cheapest)}. ` : ""}Avslutt når du vil.</p>
-        ${problem}
-        <div class="paywall-actions">
-          <a class="btn" href="${memberUrl()}">Bli medlem</a>
-          ${st.loggedIn ? "" : `<a class="btn btn-light" href="${memberUrl("&login=1")}">Logg inn</a>`}
-        </div>
-      </div>`;
+  /** Remembers the episode; returns how many different episodes this browser has opened and the first one. */
+  function noteEpisode(id) {
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch { /* none */ }
+    if (!seen.includes(id)) {
+      seen.push(id);
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen.slice(-500))); } catch { /* full */ }
+    }
+    return { count: seen.length, first: seen[0] };
   }
 
-  if (scope === "all") {
-    R.playerGate = () => status().then((st) => {
-      if (st.active) return { ok: true };
-      R.track?.("paywall_shown", { logged_in: st.loggedIn });
-      return { ok: false, html: paywallHtml(st) };
+  const forAdults = (slot) => (slot.dataset.kids ? "Til de voksne: " : "");
+
+  function showLogin(slot) {
+    R.track?.("free_login_shown");
+    slot.innerHTML = `
+      <div class="paywall">
+        <p class="paywall-eyebrow">Gratis innlogging</p>
+        <h2>${forAdults(slot)}Logg inn gratis for å se videre</h2>
+        <p>Episodene er gratis. Fra den andre episoden ber vi om en innlogging med e-post. Det koster ingenting, og du trenger ikke passord.</p>
+        <form class="paywall-form">
+          <input type="email" required autocomplete="email" placeholder="navn@eksempel.no" aria-label="E-post">
+          <button class="btn" type="submit">Send innloggingslenke</button>
+        </form>
+        <p class="paywall-note"><a href="${memberUrl("&login=1")}">Har du en kode? Logg inn her</a></p>
+      </div>`;
+    const form = slot.querySelector("form");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      const email = form.querySelector("input").value.trim();
+      try {
+        await sendLogin(email, location.pathname);
+        R.track?.("login_email_sent", { from: "player" });
+        form.outerHTML = `<p><strong>Sjekk e-posten din.</strong> Trykk på lenken i e-posten fra Retroarkivet, så kommer du tilbake hit.</p>`;
+      } catch (err) {
+        btn.disabled = false;
+        form.insertAdjacentHTML("afterend", `<p class="paywall-note">${R.esc(err.message)}</p>`);
+      }
     });
   }
 
-  // Header link: "Logg inn" or "Min side".
+  function showIntro(slot, play) {
+    R.track?.("member_intro_shown");
+    let left = introSeconds;
+    slot.innerHTML = `
+      <div class="paywall">
+        <p class="paywall-eyebrow">Retroarkivet+</p>
+        <h2>${forAdults(slot)}Denne siden er gratis.</h2>
+        <p>Betal for å se hele Retroarkivet-katalogen: alle seriene samlet, søk på tvers av arkivet og episodeguidene.</p>
+        <div class="paywall-actions">
+          <button class="btn" type="button" data-skip disabled>Se episoden (${left})</button>
+          <a class="btn btn-light" href="${R.root}katalog/">Les om katalogen</a>
+        </div>
+        <p class="paywall-note">Episodene spilles av gratis i NRKs avspiller.</p>
+      </div>`;
+    const skip = slot.querySelector("[data-skip]");
+    const timer = setInterval(() => {
+      left -= 1;
+      if (left > 0) { skip.textContent = `Se episoden (${left})`; return; }
+      clearInterval(timer);
+      skip.disabled = false;
+      skip.textContent = "Se episoden ▶";
+    }, 1000);
+    skip.addEventListener("click", () => { R.track?.("member_intro_skipped"); play(); });
+  }
+
+  if (scope === "catalogue" && (introSeconds > 0 || loginFrom > 0)) {
+    R.beforePlayer = async (slot, play) => {
+      const { count, first } = noteEpisode(slot.dataset.embed);
+      const loggedIn = !!load();
+      // The first episode this browser opens (for example the one an ad links to) never needs a login.
+      if (loginFrom > 0 && !loggedIn && count >= loginFrom && slot.dataset.embed !== first) return showLogin(slot);
+      if (introSeconds <= 0) return play();
+      if (!loggedIn) return showIntro(slot, play);
+      // Logged in: members skip the screen. If the check is slow or fails, just play.
+      const st = await Promise.race([status(), new Promise((r) => setTimeout(() => r(null), 2500))]);
+      if (!st || st.error || st.active) return play();
+      showIntro(slot, play);
+    };
+  }
+
+  // Header links: "Katalogen", and "Logg inn" / "Min side".
   if (enabled) {
     const links = document.querySelector(".nav-links");
     if (links && !links.querySelector("[data-member-link]")) {
+      const here = document.body.dataset.page;
+      if (scope === "catalogue") {
+        const k = document.createElement("a");
+        k.href = `${R.root}katalog/`;
+        k.textContent = "Katalogen";
+        if (here === "katalog") k.setAttribute("aria-current", "page");
+        links.insertBefore(k, links.firstChild);
+      }
       const a = document.createElement("a");
       a.href = `${R.root}medlem/`;
       a.dataset.memberLink = "";
       a.textContent = "Logg inn";
-      if (document.body.dataset.page === "medlem") a.setAttribute("aria-current", "page");
+      if (here === "medlem") a.setAttribute("aria-current", "page");
       links.appendChild(a);
       status().then((st) => { if (st.loggedIn) a.textContent = st.active ? "Min side" : "Bli medlem"; });
     }
   }
 
-  R.member = { enabled, scope, plans, linkError: () => linkError, session, sendLogin, verifyCode, logout, status, invalidate, call };
+  R.member = { enabled, scope, plans, linkError: () => linkError, session, sendLogin, verifyCode, logout, status, invalidate, call, memberUrl };
+  document.dispatchEvent(new Event("retro:member"));
 })();

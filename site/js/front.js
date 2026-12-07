@@ -55,15 +55,19 @@
           <p class="eyebrow">Arkivet</p>
           <h2>Alle seriene</h2>
         </div>
-        <label class="search">
-          <span class="sr-only">Søk etter serie</span>
-          <input id="search" type="search" placeholder="Søk: «Brødrene Dal», «Bård og Harald» …" autocomplete="off">
-        </label>
+        <div id="search-slot"></div>
       </div>
+      <p class="catalogue-note" id="catalogue-note" hidden>Denne siden er gratis. <a href="katalog/">Betal for å se hele Retroarkivet-katalogen</a>.</p>
       <div id="categories"></div>
     </section>`;
 
   const listEl = document.getElementById("categories");
+  const searchSlot = document.getElementById("search-slot");
+
+  // With the catalogue locked, cross-show search and the show guides are for members. Others
+  // see the shows, and a card opens the catalogue offer (owner's decision 7 Dec 2026).
+  let member = !R.catalogueLocked();
+  const card = (s) => member ? R.showCard(s) : R.showCard(s).replace(`href="${R.showUrl(s.slug)}"`, `href="katalog/?serie=${encodeURIComponent(s.slug)}"`);
 
   function render(query) {
     const q = (query || "").trim().toLowerCase();
@@ -73,13 +77,30 @@
         const list = shows.filter((s) => s.category === c.id && match(s));
         if (!list.length) return "";
         const more = c.id === "julekalender" ? `<a class="section-link" href="julekalender/">Åpne julekalenderen →</a>` : "";
-        return `<section class="category"><div class="category-head"><h3>${c.name}</h3>${more}</div><div class="show-grid">${list.map(R.showCard).join("")}</div></section>`;
+        return `<section class="category"><div class="category-head"><h3>${c.name}</h3>${more}</div><div class="show-grid">${list.map(card).join("")}</div></section>`;
       })
       .join("");
     listEl.innerHTML = html || `<p class="empty">Fant ingen serier som passet «${R.esc(query)}».</p>`;
   }
 
-  render("");
-  const search = document.getElementById("search");
-  search.addEventListener("input", () => render(search.value));
+  function setMode(isMember) {
+    member = isMember;
+    document.getElementById("catalogue-note").hidden = member;
+    searchSlot.innerHTML = member
+      ? `<label class="search">
+          <span class="sr-only">Søk etter serie</span>
+          <input id="search" type="search" placeholder="Søk: «Brødrene Dal», «Bård og Harald» …" autocomplete="off">
+        </label>`
+      : `<a class="btn btn-light" href="katalog/">🔍 Søk i hele katalogen</a>`;
+    const search = document.getElementById("search");
+    search?.addEventListener("input", () => render(search.value));
+    render("");
+  }
+
+  if (!R.catalogueLocked()) setMode(true);
+  else if (!R.hasSession()) setMode(false);
+  else {
+    setMode(false);
+    R.whenMember().then((m) => m.status()).then((st) => { if (st.active) setMode(true); });
+  }
 })();

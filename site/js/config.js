@@ -13,21 +13,30 @@ window.RETRO_CONFIG = {
   tiktokPixelId: "",
 
   // ---- Membership / paywall (Supabase login + Stripe Checkout). How it works: docs/payments.md ----
-  // scope decides what needs a membership:
-  //   "none"     – nothing is locked (the membership page still works)
-  //   "features" – only member features; episodes stay open
-  //   "all"      – the episodes too (NRK's player opens only for members)
+  // scope decides what needs a membership (owner's decision 7 Dec 2026: the catalogue, never episodes):
+  //   "none"      – nothing is locked and no nudges (the membership page still works). The
+  //                 same-day exit if NRK objects.
+  //   "catalogue" – /katalog/, the show guides (non-members are sent to the front page) and
+  //                 cross-show search are for members. Episode pages and the Christmas calendar
+  //                 always play for everyone; there is no setting that locks the player.
+  // Free-side nudges, only with "catalogue":
+  //   memberIntro   – seconds of skippable membership screen before the player (0 = off)
+  //   freeLoginFrom – the Nth different episode needs a free e-mail login (0 = off); the first never does
   // Everything is off while supabaseUrl is empty. The key is Supabase's public "anon"/publishable key.
   // On localhost the Supabase project runs with Stripe TEST keys, so the live site is unaffected.
   membership: /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
     ? {
-        scope: "all",
+        scope: "catalogue",
+        memberIntro: 5,
+        freeLoginFrom: 2,
         supabaseUrl: "https://qwynemvookvoenjnedep.supabase.co",
         supabaseKey: "sb_publishable_4Zk3ISlbKJWzT_v5pwNm4Q_R2CfVQdz",
         vipps: false, // true once Stripe has turned on Vipps for the account
       }
     : {
         scope: "none",
+        memberIntro: 5,
+        freeLoginFrom: 2,
         supabaseUrl: "",
         supabaseKey: "",
         vipps: false,

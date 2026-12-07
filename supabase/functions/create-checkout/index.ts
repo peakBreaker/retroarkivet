@@ -56,6 +56,15 @@ Deno.serve(async (req) => {
       cancel_url: `${origin}/medlem/?checkout=avbrutt`,
       locale: "nb",
       metadata,
+      // Next to the pay button (angrerettloven § 16: the order must be marked as one with a duty
+      // to pay), and what the payment covers: the catalogue, not the episodes.
+      custom_text: {
+        submit: {
+          message: "Ved å trykke på knappen bestiller du medlemskap i Retroarkivet-katalogen med plikt til å betale. " +
+            "Medlemskapet gjelder katalogen og funksjonene; episodene spilles av gratis i NRKs avspiller og er ikke en del av kjøpet. " +
+            "Du har 14 dagers angrerett.",
+        },
+      },
     };
 
     let previews: string[] = [];

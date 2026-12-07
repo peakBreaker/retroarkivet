@@ -563,11 +563,28 @@ body.modal-open { overflow: hidden; }
 .consent-actions { display: flex; gap: .5rem; }
 .consent .btn { padding: .5rem 1rem; font-size: .9rem; }
 
-/* NRK player slot (js/core.js fills it with the player or the paywall) */
+/* NRK player slot (js/core.js fills it with the player; member.js may show a nudge first) */
 .player-slot { position: absolute; inset: 0; }
 .player-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-/* Paywall box, shown in the player's place */
+.catalogue-page .lead { max-width: 720px; }
+.catalogue-perks { max-width: 720px; padding-left: 1.2rem; line-height: 1.6; }
+.catalogue-actions { justify-content: flex-start; margin: 1.4rem 0; }
+.catalogue-controls { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin: 1.4rem 0; }
+.catalogue-controls .search { flex: 1 1 280px; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { border: 2px solid var(--ink-soft); background: none; border-radius: 999px; padding: .3rem .8rem; font: inherit; font-size: .9rem; cursor: pointer; color: inherit; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.catalogue-decade select { margin-left: .4rem; padding: .3rem .5rem; font: inherit; border-radius: 8px; }
+.catalogue-group h2 { margin: 1.6rem 0 .6rem; }
+.catalogue-shows, .catalogue-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: .1rem; }
+.catalogue-shows li, .catalogue-rows li { padding: .55rem .2rem; border-bottom: 1px solid rgba(0,0,0,.08); display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: baseline; }
+.catalogue-shows a, .catalogue-rows a { color: var(--rust); font-weight: 600; }
+.catalogue-shows span, .catalogue-rows span, .catalogue-count { color: var(--ink-soft); font-size: .92rem; }
+.catalogue-note { margin: -.4rem 0 1.4rem; color: var(--ink-soft); }
+.catalogue-note a { color: var(--rust); font-weight: 600; }
+
+/* Membership screen / free login, shown in the player's place before the player (never instead of it) */
 .paywall {
   position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .3rem;
   padding: 1.5rem; text-align: center; color: var(--paper);
@@ -578,6 +595,10 @@ body.modal-open { overflow: hidden; }
 .paywall-eyebrow { color: var(--mustard); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
 .paywall-note { font-size: .9rem; color: var(--trench); }
 .paywall-actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-top: .8rem; }
+.paywall-actions .btn:disabled { opacity: .6; cursor: default; }
+.paywall-note a { color: var(--mustard); }
+.paywall-form { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .8rem; width: min(100%, 460px); }
+.paywall-form input { flex: 1 1 200px; padding: .6rem .9rem; border-radius: 999px; border: 2px solid transparent; font: inherit; }
 @media (max-width: 520px) { .paywall p:not(.paywall-eyebrow) { display: none; } .paywall .btn { padding: .55rem 1rem; } }
 
 /* Membership page */
