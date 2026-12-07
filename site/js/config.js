@@ -33,7 +33,7 @@ window.RETRO_CONFIG = {
         vipps: false,
       },
 
-  // What the membership page offers. PLACEHOLDER PRICES (test mode) until the owner decides.
+  // What the membership page offers. Prices set by the owner 7 Dec 2026: 49 kr / 399 kr.
   // The amount actually charged comes from the Stripe price set for each plan, not from here.
   plans: [
     { key: "monthly", name: "Månedlig", price: "49 kr", per: "i måneden", note: "Fornyes hver måned til du avslutter. Betal med kort." },

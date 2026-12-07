@@ -60,7 +60,7 @@ collections) can be truly locked by storing their data in Supabase behind RLS (u
 | 1 måned 49 kr* | one-off payment | card, + Vipps when enabled | no (31 days) |
 | 12 måneder 399 kr* | one-off payment | card, + Vipps when enabled | no (366 days) |
 
-\* Placeholder prices in test mode until the owner decides.
+\* Prices decided by the owner on 7 Dec 2026. Keep `config.js` → `plans` and the Stripe prices the same.
 
 **Vipps through Stripe** (checked 7 Dec 2026 in Stripe's docs and this account):
 it is in **private preview**, Norwegian accounts and NOK only, and **one-off payments only**: no
@@ -124,8 +124,8 @@ under Settings → Public details before going live.
 
 ## Go-live checklist (owner decides)
 
-1. Legal answer on scope (`"all"` vs `"features"`) and final prices. Update the Stripe live prices
-   and `config.js` → `plans`.
+1. Legal answer on scope (`"all"` vs `"features"`). Prices are decided: 49 kr a month and 399 kr a
+   year, for both the subscriptions and the passes.
 2. Stripe live mode: create the product and prices (same lookup keys), and set up the customer
    portal and public business details (name: currently "PEAKBRKR"; support e-mail; statement
    descriptor). Optional: ask Stripe for Vipps preview access (the owner sends the request).
