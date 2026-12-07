@@ -66,7 +66,9 @@ collections) can be truly locked by storing their data in Supabase behind RLS (u
 it is in **private preview**, Norwegian accounts and NOK only, and **one-off payments only**: no
 subscriptions and no Checkout in subscription mode. The account does not have access yet: Vipps is
 missing from the payment methods list, and the API refuses the `vipps_preview` header. So Vipps is
-offered on the one-off passes only, after Stripe grants access. To switch it on: set
+offered on the one-off passes only, after Stripe grants access. **Access requested 7 Dec 2026**
+through the form on docs.stripe.com/payments/vipps (owner's Stripe e-mail); Stripe replies by e-mail.
+When access is granted, Vipps appears under Settings → Payment methods; turn it on there. To switch it on in the code: set
 `PASS_PAYMENT_METHODS=card,vipps` and `STRIPE_VIPPS_PREVIEW=v1` as secrets, and
 `membership.vipps: true` in `config.js`. Recurring Vipps payments would need Vipps MobilePay's own
 Recurring API (needs a company number).
@@ -128,7 +130,7 @@ under Settings → Public details before going live.
    year, for both the subscriptions and the passes.
 2. Stripe live mode: create the product and prices (same lookup keys), and set up the customer
    portal and public business details (name: currently "PEAKBRKR"; support e-mail; statement
-   descriptor). Optional: ask Stripe for Vipps preview access (the owner sends the request).
+   descriptor). Vipps: access requested 7 Dec 2026; once granted, enable it in live mode too.
 3. Create a live webhook endpoint. The **owner** pastes the live secret key and webhook secret into
    the Supabase secrets (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) and sets
    `ALLOW_LIVE_STRIPE=yes`.
