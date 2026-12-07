@@ -1,4 +1,4 @@
-// Membership: login by e-mail (link or 6-digit code), membership status, and the paywall.
+// Membership: login ("Fortsett med Google", or an e-mail link), membership status, and the paywall.
 // Talks to Supabase directly over HTTP (no library). Whether someone is a member is decided by
 // the database (row-level security on public.memberships, written only by our Stripe functions),
 // not by anything stored in the browser.
@@ -46,25 +46,35 @@
     });
 
   // ---------------------------------------------------------------- newsletter consent
-  // The box is never ticked in advance. A ticked box is remembered with the e-mail until the visitor
-  // logs in with the link we send; only then (address confirmed) is it saved, with the exact text.
+  // Signing up needs only an e-mail address: no account and no confirmation step (owner's decision
+  // 7 Dec 2026). The box is never ticked in advance; the text shown is the consent text stored.
   const NEWSLETTER_TEXT = "Ja takk, send meg nyhetsbrevet «Ukens klassiker» fra Retroarkivet på e-post. Jeg kan melde meg av når som helst.";
   const PENDING_KEY = "retro.newsletter";
   const newsletterBox = (id) => `
     <label class="newsletter-opt"><input type="checkbox" id="${id}"> ${R.esc(NEWSLETTER_TEXT)}</label>`;
-  function rememberNewsletter(email, source) {
-    localStorage.setItem(PENDING_KEY, JSON.stringify({ email: email.toLowerCase(), source, at: new Date().toISOString() }));
+
+  /** Subscribes an address straight away (edge function `newsletter`, no login needed). */
+  async function subscribeNewsletter(email, source) {
+    const res = await api("/functions/v1/newsletter", { method: "POST", body: JSON.stringify({ email, source }) });
+    if (!res.ok) throw new Error(res.status === 400 ? "Sjekk e-postadressen." : "Kunne ikke melde deg på. Prøv igjen.");
+    R.track?.("newsletter_subscribed", { source });
   }
 
-  /** Saves the newsletter choice for the logged-in user (RLS: own row, own e-mail only). */
+  /** For "Fortsett med Google": the address isn't known yet, so a ticked box is saved after the login. */
+  function rememberNewsletter(source) {
+    localStorage.setItem(PENDING_KEY, JSON.stringify({ source, at: new Date().toISOString() }));
+  }
+
+  /** Saves the newsletter choice for the logged-in user (RLS: the row for their own e-mail only). */
   async function setNewsletter(subscribed, source = "medlem", consentedAt = null) {
     const s = await session();
     if (!s) throw new Error("not_logged_in");
     const now = new Date().toISOString();
+    const base = { user_id: userIdFromToken(s.access_token), email: (s.email || "").toLowerCase(), updated_at: now };
     const row = subscribed
-      ? { user_id: userIdFromToken(s.access_token), email: s.email, subscribed: true, consent_text: NEWSLETTER_TEXT, source, consented_at: consentedAt || now, unsubscribed_at: null, updated_at: now }
-      : { user_id: userIdFromToken(s.access_token), email: s.email, subscribed: false, unsubscribed_at: now, updated_at: now };
-    const res = await api("/rest/v1/newsletter_subscribers?on_conflict=user_id", {
+      ? { ...base, subscribed: true, consent_text: NEWSLETTER_TEXT, source, consented_at: consentedAt || now, unsubscribed_at: null }
+      : { ...base, subscribed: false, unsubscribed_at: now };
+    const res = await api("/rest/v1/newsletter_subscribers?on_conflict=email", {
       method: "POST",
       headers: { Authorization: `Bearer ${s.access_token}`, Prefer: "resolution=merge-duplicates,return=minimal" },
       body: JSON.stringify(row),
@@ -81,13 +91,13 @@
     return !!(row && row.subscribed);
   }
 
-  /** After a login: save a ticked box, if it was for this e-mail address. */
+  /** After a Google login: save a box that was ticked before it. */
   async function applyPendingNewsletter() {
     let p = null;
     try { p = JSON.parse(localStorage.getItem(PENDING_KEY)); } catch { /* none */ }
     if (!p) return;
     const s = load();
-    if (!s || !s.email || s.email.toLowerCase() !== p.email) return;
+    if (!s || !s.email) return;
     try {
       await setNewsletter(true, p.source, p.at);
       localStorage.removeItem(PENDING_KEY);
@@ -99,7 +109,7 @@
     try { return JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch { return null; }
   }
 
-  // After the e-mail link, Supabase sends the visitor back with the tokens in the URL hash.
+  // After Google or the e-mail link, Supabase sends the visitor back with the tokens in the URL hash.
   let linkError = null;
   if (enabled && location.hash.length > 1) {
     const h = new URLSearchParams(location.hash.slice(1));
@@ -135,11 +145,25 @@
     return refreshing;
   }
 
-  /** Sends the login e-mail (a link and a code). The link leads to /medlem/, or to `landing` (a site path). */
-  async function sendLogin(email, next, landing) {
+  /** Where to come back to after logging in: /medlem/ or `landing` (a site path), with ?next=. */
+  function returnUrl(next, landing) {
     const back = new URL(landing || R.root + "medlem/", location.href);
     if (next) back.searchParams.set("next", next);
-    const res = await api(`/auth/v1/otp?redirect_to=${encodeURIComponent(back.href)}`, {
+    return back.href;
+  }
+
+  /**
+   * "Fortsett med Google" (OpenID Connect through Supabase Auth). Google sends the visitor back
+   * via Supabase with the tokens in the URL hash, which the code above reads on any page.
+   */
+  function loginWithGoogle(next, landing) {
+    R.track?.("login_start", { method: "google" });
+    location.href = `${cfg.supabaseUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(returnUrl(next, landing))}`;
+  }
+
+  /** Sends the login e-mail with a link (no code). The link leads to /medlem/, or to `landing`. */
+  async function sendLogin(email, next, landing) {
+    const res = await api(`/auth/v1/otp?redirect_to=${encodeURIComponent(returnUrl(next, landing))}`, {
       method: "POST", body: JSON.stringify({ email, create_user: true }),
     });
     if (!res.ok) {
@@ -148,15 +172,47 @@
     }
   }
 
-  /** Logs in with the 6-digit code from the e-mail. */
-  async function verifyCode(email, code) {
-    const res = await api("/auth/v1/verify", {
-      method: "POST", body: JSON.stringify({ type: "email", email, token: code.replace(/\s/g, "") }),
+  // ---------------------------------------------------------------- login box
+  // One block for every login: Google first (one click for most people), then an e-mail link for
+  // everyone else. No passwords and no codes.
+  const GOOGLE_G = `<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+
+  /** HTML for the login choices. `id` names the newsletter box (unique per page). */
+  const loginBox = (id) => `
+    <div class="login-box">
+      <button class="btn btn-google" type="button" data-google>${GOOGLE_G}<span>Fortsett med Google</span></button>
+      <p class="login-or">eller få en innloggingslenke på e-post</p>
+      <form class="login-email">
+        <input type="email" required autocomplete="email" placeholder="navn@eksempel.no" aria-label="E-post">
+        <button class="btn btn-light" type="submit">Send lenke</button>
+      </form>
+      ${newsletterBox(id)}
+    </div>`;
+
+  /** Wires up a loginBox inside `root`. onSent(email, form) runs after the e-mail link is sent. */
+  function bindLoginBox(root, { id, next, landing, source, onSent }) {
+    const box = () => root.querySelector(`#${id}`);
+    root.querySelector("[data-google]").addEventListener("click", () => {
+      if (box()?.checked) rememberNewsletter(source);
+      loginWithGoogle(next, landing);
     });
-    if (!res.ok) throw new Error("Koden stemmer ikke eller er utløpt.");
-    save(fromTokens(await res.json()));
-    invalidate();
-    await applyPendingNewsletter();
+    const form = root.querySelector(".login-email");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      const email = form.querySelector("input").value.trim();
+      root.querySelector(".login-error")?.remove();
+      try {
+        if (box()?.checked) await subscribeNewsletter(email, source).catch(() => {});
+        await sendLogin(email, next, landing);
+        R.track?.("login_email_sent", { from: source });
+        onSent(email, form);
+      } catch (err) {
+        btn.disabled = false;
+        form.insertAdjacentHTML("afterend", `<p class="login-error">${R.esc(err.message)}</p>`);
+      }
+    });
   }
 
   async function logout() {
@@ -219,15 +275,27 @@
   const loginFrom = Number(cfg.freeLoginFrom ?? 2);    // 0 = never ask for a login
   const SEEN_KEY = "retro.seen";
 
-  /** Remembers the episode; returns how many different episodes this browser has opened and the first one. */
-  function noteEpisode(id) {
-    let seen = [];
-    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch { /* none */ }
-    if (!seen.includes(id)) {
-      seen.push(id);
-      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen.slice(-500))); } catch { /* full */ }
+  /**
+   * The free-login rule needs only the first `loginFrom` different episodes this browser opened, so that
+   * is all we keep (strictly necessary storage, not a viewing history; legal note 7 Dec 2026). Nothing is
+   * written when the rule is off or the visitor is logged in, and the list never goes into analytics.
+   * Returns `count` (at least loginFrom once the list is full and this is a new episode) and `first`.
+   */
+  function noteEpisode(id, loggedIn) {
+    if (loginFrom <= 0) {
+      try { localStorage.removeItem(SEEN_KEY); } catch { /* none */ }
+      return { count: 0, first: undefined };
     }
-    return { count: seen.length, first: seen[0] };
+    let stored = [];
+    try { stored = JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch { /* none */ }
+    if (!Array.isArray(stored)) stored = [];
+    const seen = stored.slice(0, loginFrom);
+    const known = seen.includes(id);
+    if (!known && !loggedIn && seen.length < loginFrom) seen.push(id);
+    if (seen.length !== stored.length) {
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch { /* full */ }
+    }
+    return { count: seen.includes(id) ? seen.length : seen.length + 1, first: seen[0] };
   }
 
   const forAdults = (slot) => (slot.dataset.kids ? "Til de voksne: " : "");
@@ -238,29 +306,15 @@
       <div class="paywall">
         <p class="paywall-eyebrow">Gratis innlogging</p>
         <h2>${forAdults(slot)}Logg inn gratis for å se videre</h2>
-        <p>Episodene er gratis. Fra den andre episoden ber vi om en innlogging med e-post. Det koster ingenting, og du trenger ikke passord.</p>
-        <form class="paywall-form">
-          <input type="email" required autocomplete="email" placeholder="navn@eksempel.no" aria-label="E-post">
-          <button class="btn" type="submit">Send innloggingslenke</button>
-          ${newsletterBox("nl-player")}
-        </form>
-        <p class="paywall-note"><a href="${memberUrl("&login=1")}">Har du en kode? Logg inn her</a></p>
+        <p>Episodene er gratis. Fra den andre episoden ber vi om en innlogging. Det koster ingenting og tar ett klikk.</p>
+        ${loginBox("nl-player")}
       </div>`;
-    const form = slot.querySelector("form");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector("button");
-      btn.disabled = true;
-      const email = form.querySelector("input[type=email]").value.trim();
-      if (form.querySelector("#nl-player").checked) rememberNewsletter(email, "player");
-      try {
-        await sendLogin(email, location.pathname);
-        R.track?.("login_email_sent", { from: "player" });
-        form.outerHTML = `<p><strong>Sjekk e-posten din.</strong> Trykk på lenken i e-posten fra Retroarkivet, så kommer du tilbake hit.</p>`;
-      } catch (err) {
-        btn.disabled = false;
-        form.insertAdjacentHTML("afterend", `<p class="paywall-note">${R.esc(err.message)}</p>`);
-      }
+    // Come straight back to this episode after logging in.
+    bindLoginBox(slot, {
+      id: "nl-player", source: "player", landing: location.pathname,
+      onSent: (email, form) => {
+        form.closest(".login-box").outerHTML = `<p><strong>Sjekk e-posten din.</strong> Trykk på lenken fra Retroarkivet (sendt til ${R.esc(email)}), så kommer du tilbake hit.</p>`;
+      },
     });
   }
 
@@ -291,8 +345,8 @@
 
   if (scope === "catalogue" && (introSeconds > 0 || loginFrom > 0)) {
     R.beforePlayer = async (slot, play) => {
-      const { count, first } = noteEpisode(slot.dataset.embed);
       const loggedIn = !!load();
+      const { count, first } = noteEpisode(slot.dataset.embed, loggedIn);
       // The first episode this browser opens (for example the one an ad links to) never needs a login.
       if (loginFrom > 0 && !loggedIn && count >= loginFrom && slot.dataset.embed !== first) return showLogin(slot);
       if (introSeconds <= 0) return play();
@@ -326,12 +380,12 @@
     }
   }
 
-  // A login link may have just brought the visitor here: save a ticked newsletter box.
+  // A Google login may have just brought the visitor here: save a newsletter box ticked before it.
   if (enabled && load()) applyPendingNewsletter();
 
   R.member = {
-    enabled, scope, plans, linkError: () => linkError, session, sendLogin, verifyCode, logout, status, invalidate, call, memberUrl,
-    newsletterBox, rememberNewsletter, setNewsletter, getNewsletter, NEWSLETTER_TEXT,
+    enabled, scope, plans, linkError: () => linkError, session, sendLogin, loginWithGoogle, logout, status, invalidate, call, memberUrl,
+    loginBox, bindLoginBox, newsletterBox, subscribeNewsletter, setNewsletter, getNewsletter, NEWSLETTER_TEXT,
   };
   document.dispatchEvent(new Event("retro:member"));
 })();

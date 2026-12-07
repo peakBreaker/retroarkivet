@@ -465,9 +465,10 @@
     // },
   },
 
-  // Edge functions check the login themselves (auth.getUser), and the Stripe webhook checks
-  // Stripe's signature, so the gateway JWT check is off for all of them.
+  // Edge functions check the login themselves (auth.getUser), the Stripe webhook checks
+  // Stripe's signature, and the newsletter signup needs no login, so the gateway JWT check is off.
   "functions": {
+    "newsletter": { "verify_jwt": false },
     "create-checkout": { "verify_jwt": false },
     "confirm-checkout": { "verify_jwt": false },
     "billing-portal": { "verify_jwt": false },
