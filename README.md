@@ -20,10 +20,24 @@ No dependencies, just Node 18+.
 1. Find the show on tv.nrk.no. Its id is in the URL: `tv.nrk.no/serie/<nrk-id>`.
 2. Add a line to `shows.json`:
    `{ "slug": "my-show", "nrk": "<nrk-id>", "category": "humor" }`
-   Categories: `julekalender`, `humor`, `barn`, `drama`.
+   Categories: `julekalender`, `humor`, `barn`, `drama`, `underholdning`, `natur`, `historie`.
 3. `npm run build`, check it locally, commit and push.
 
 Optional fields: `seasonLabels` (own names per season number), `about` (an extra page in the show's folder).
+
+## Add a collection of single programmes
+
+For programmes that aren't one NRK series (historic broadcasts, one-off specials), give the entry a
+`title`, a `description` and a `collection` instead of `nrk`. Each group becomes a section of the page,
+and the programme id (prfId) is in the NRK TV URL: `tv.nrk.no/program/<prfId>`.
+
+```json
+{ "slug": "historiske-sendinger", "category": "historie", "title": "Historiske sendinger", "description": "…",
+  "collection": [{ "title": "1960-tallet", "programmes": [{ "id": "FNYH01000969", "title": "Apollo 11-astronautene i studio" }] }] }
+```
+
+`title` and `synopsis` per programme are optional and replace NRK's own (often just "Ekstrasending kl. 12.00").
+Episode URLs start with the year, e.g. `/historiske-sendinger/1969-apollo-11-astronautene-i-studio/`.
 
 ## Layout
 

@@ -127,7 +127,7 @@
      "availableFrom": "2026-12-03T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000399",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-3-ryps-raps"
     },
@@ -165,7 +165,7 @@
      "availableFrom": "2026-12-04T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000499",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-4-strompehull-og-strompeull"
     },
@@ -203,7 +203,7 @@
      "availableFrom": "2026-12-05T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000599",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-5-sa-flisa-fyker"
     },
@@ -241,7 +241,7 @@
      "availableFrom": "2026-12-06T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000699",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-6-hvor-blir-alle-nokler-av"
     },
@@ -279,7 +279,7 @@
      "availableFrom": "2026-12-07T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/FBUS24000799",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-7-vente-vente-vente"
     },
@@ -933,6 +933,7 @@
    "label": null
   }
  ],
+ "collection": false,
  "category": "julekalender",
  "about": null
 };

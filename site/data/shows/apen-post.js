@@ -2070,6 +2070,7 @@
    "label": null
   }
  ],
+ "collection": false,
  "category": "humor",
  "about": null
 };

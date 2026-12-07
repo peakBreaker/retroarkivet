@@ -587,6 +587,7 @@
    "label": null
   }
  ],
+ "collection": false,
  "category": "barn",
  "about": null
 };

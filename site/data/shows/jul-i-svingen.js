@@ -120,7 +120,7 @@
      "availableFrom": "2026-12-03T05:00:00+01:00",
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000304",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-3-den-nye-familien"
     },
@@ -152,7 +152,7 @@
      "availableFrom": "2026-12-04T05:00:00+01:00",
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000404",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-4-hytteturen"
     },
@@ -184,7 +184,7 @@
      "availableFrom": "2026-12-05T05:00:00+01:00",
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000504",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-5-hvem-er-toffest"
     },
@@ -213,7 +213,7 @@
      "availableFrom": "2026-12-06T05:00:00+01:00",
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000604",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-6-klara-klegg-og-morten-mygg-flytter-hjemmefra"
     },
@@ -258,7 +258,7 @@
      "availableFrom": "2026-12-07T05:00:00+01:00",
      "availableTo": "2027-10-17T23:55:00+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS01000704",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-7-teater-i-svingen"
     },
@@ -909,6 +909,7 @@
    "label": null
   }
  ],
+ "collection": false,
  "category": "julekalender",
  "about": null
 };

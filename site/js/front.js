@@ -9,6 +9,8 @@
   const totalEpisodes = shows.reduce((sum, s) => sum + (s.episodeCount || 0), 0);
   const totalHours = Math.round(shows.reduce((sum, s) => sum + (s.minutes || 0), 0) / 60);
   const mosaic = shows.filter((s) => s.image).slice(0, 12);
+  const allYears = shows.flatMap((s) => s.years || []);
+  const oldest = allYears.length ? Math.min(...allYears) : "";
 
   // Christmas calendars first during advent, last the rest of the year.
   const categories = advent
@@ -22,7 +24,7 @@
       <div class="hero-content wrap">
         <p class="eyebrow">Norske TV-klassikere · rett fra NRK</p>
         <h1>Retro<em>arkivet</em></h1>
-        <p class="lead">Fleksnes, Brødrene Dal, Portveien 2, Lille Lørdag og julekalenderne du husker. Gamle norske TV-serier, samlet på ett sted.</p>
+        <p class="lead">Fleksnes, Brødrene Dal, Lars Monsen, julekalenderne du husker og de store TV-øyeblikkene. Gamle norske TV-serier og historiske sendinger, samlet på ett sted.</p>
         <div class="hero-actions">
           <a class="btn" href="#serier">Se alle seriene</a>
           <a class="btn btn-light" href="julekalender/">🎄 Julekalenderen</a>
@@ -35,7 +37,7 @@
         <div><dt>${shows.length}</dt><dd>serier</dd></div>
         <div><dt>${totalEpisodes}</dt><dd>episoder</dd></div>
         <div><dt>${totalHours} t</dt><dd>å se</dd></div>
-        <div><dt>1962–2005</dt><dd>fra NRK-arkivet</dd></div>
+        <div><dt>${oldest}</dt><dd>eldste opptak</dd></div>
       </dl>
     </div>
 
