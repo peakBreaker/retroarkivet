@@ -206,3 +206,20 @@ under Settings → Public details before going live.
 5. `config.js` → production `membership`: the project URL, publishable key and `scope: "catalogue"`.
 6. `site/vilkar/` now says what members pay for; add the seller details (1b) and check `site/personvern/`.
 7. Merge to `main` (deploys the site).
+
+### Live setup as done (7 Dec 2026)
+- Supabase project `retroarkivet-live` (ref `iabhpjpjouvhgxbxbomh`, eu-west-1): migrations, 4 functions,
+  secrets (live price IDs, `PASS_PAYMENT_METHODS=card`, `SITE_URLS`, `ALLOW_LIVE_STRIPE=yes`, and the
+  owner's `STRIPE_SECRET_KEY` = restricted key "Retroarkivet Supabase (live)" with Checkout Sessions,
+  Customers and Customer Portal write plus Subscriptions read, and `STRIPE_WEBHOOK_SECRET`).
+- Auth: Site URL `https://retroarkivet.no`; redirects `https://retroarkivet.no/**` and
+  `https://www.retroarkivet.no/**`; Norwegian template on both "Magic link" and "Confirm sign up"
+  (first-time users get the sign-up one).
+- E-mail: Resend, domain retroarkivet.no verified (DKIM TXT `resend._domainkey`, CNAMEs `rsend` and
+  `send`, `_dmarc` TXT at Gigahost). Supabase SMTP: smtp.resend.com:465, user `resend`, sender
+  noreply@retroarkivet.no "Retroarkivet"; password = the Resend API key "Supabase SMTP (retroarkivet-live)".
+- Stripe live: product `prod_VlbWFDuAy31sFI`, portal `bpc_1Uk4JwJ7KMlszSWsjxL7BQ27`, webhook
+  `we_1Uk4azJ7KMlszSWsAnqTq5BP` (6 events, API 2025-08-27.basil).
+- Seller details in `config.js` → `seller`.
+- Not done: the six-monthly reminder e-mail to subscribers (digitalytelsesloven § 33); an MX record
+  for hei@retroarkivet.no.

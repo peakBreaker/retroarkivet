@@ -48,8 +48,8 @@ window.RETRO_CONFIG = {
   // angrerettloven § 8). Shown on /vilkar/. While name or address is empty, the plans on /medlem/
   // show "kommer snart" and nothing can be bought. The owner fills these in.
   seller: {
-    name: "",      // full name
-    address: "",   // street address, postcode and town
+    name: "Anders Lorentsen Hurum",
+    address: "Mandalls gate 12, 0190 Oslo",
     email: "hei@retroarkivet.no",
   },
 
