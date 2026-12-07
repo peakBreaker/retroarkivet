@@ -110,12 +110,17 @@ ourselves (lists, progress) can be truly locked by storing their data in Supabas
 
 | Plan | Stripe mode | Pay with | Renews |
 |---|---|---|---|
-| Månedlig 49 kr* | subscription | card (Apple Pay/Google Pay via card) | monthly |
-| Årlig 399 kr* | subscription | card | yearly |
-| 1 måned 49 kr* | one-off payment | card, + Vipps when enabled | no (31 days) |
-| 12 måneder 399 kr* | one-off payment | card, + Vipps when enabled | no (366 days) |
+| Månedlig 39 kr* | subscription | card (Apple Pay/Google Pay via card) | monthly |
+| Årlig 349 kr* | subscription | card | yearly |
+| 1 måned 39 kr* | one-off payment | card, + Vipps when enabled | no (31 days) |
+| 12 måneder 349 kr* | one-off payment | card, + Vipps when enabled | no (366 days) |
 
-\* Prices decided by the owner on 7 Dec 2026. Keep `config.js` → `plans` and the Stripe prices the same.
+\* Prices set by the owner on 8 Dec 2026 (were 49 / 399 kr). The front page shows the yearly plan as 29 kr a
+month (349 / 12, rounded). Keep `config.js` → `plans` and the Stripe prices the same. Live prices (lookup keys
+`retro_monthly`, `retro_yearly`, `retro_pass_month`, `retro_pass_year`): `price_1UkBXDJ7KMlszSWs7i0dwjyF`,
+`price_1UkBXEJ7KMlszSWsORhbUbtH`, `price_1UkBXFJ7KMlszSWsEY1Nvthr`, `price_1UkBXGJ7KMlszSWstWdhF1Dl`, set in the
+live Supabase secrets `STRIPE_PRICE_*`. The old 49 / 399 kr prices are archived. The test-mode prices were not
+changed (49 / 399 kr in test checkouts).
 
 **Vipps through Stripe** (checked 7 Dec 2026 in Stripe's docs and this account):
 it is in **private preview**, Norwegian accounts and NOK only, and **one-off payments only**: no
@@ -235,8 +240,8 @@ under Settings → Public details before going live.
 
 ## Go-live checklist (owner decides)
 
-1. Decided: scope `"catalogue"` (7 Dec 2026), prices 49 kr a month and 399 kr a year for both the
-   subscriptions and the passes.
+1. Decided: scope `"catalogue"` (7 Dec 2026), prices 39 kr a month and 349 kr a year (8 Dec 2026;
+   first 49 / 399 kr) for both the subscriptions and the passes.
 1b. Before the first real sale (legal note section 7): seller name, geographic address and
    organisation number on the site (ehandelsloven § 8, angrerettloven § 8; this collides with the
    "no personal details" rule, so the owner decides how), a withdrawal form (angreskjema) in
