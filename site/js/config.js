@@ -11,4 +11,54 @@ window.RETRO_CONFIG = {
   // When set, they load only after the visitor says yes in the banner.
   metaPixelId: "",
   tiktokPixelId: "",
+
+  // ---- Membership / paywall (Supabase login + Stripe Checkout). How it works: docs/payments.md ----
+  // scope decides what needs a membership (owner's decision 7 Dec 2026: the catalogue, never episodes):
+  //   "none"      – nothing is locked and no nudges (the membership page still works). The
+  //                 same-day exit if NRK objects.
+  //   "catalogue" – /katalog/, the show guides (non-members are sent to the front page) and
+  //                 cross-show search are for members. Episode pages and the Christmas calendar
+  //                 always play for everyone; there is no setting that locks the player.
+  // Free-side nudges, only with "catalogue":
+  //   memberIntro   – seconds of skippable membership screen before the player (0 = off)
+  //   freeLoginFrom – the Nth different episode needs a free e-mail login (0 = off); the first never does
+  // Everything is off while supabaseUrl is empty. The key is Supabase's public "anon"/publishable key.
+  // On localhost the test Supabase project runs with Stripe TEST keys; the live site uses its own
+  // project (retroarkivet-live) with Stripe LIVE keys, set as Supabase secrets by the owner.
+  membership: /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    ? {
+        scope: "catalogue",
+        memberIntro: 5,
+        freeLoginFrom: 2,
+        supabaseUrl: "https://qwynemvookvoenjnedep.supabase.co",
+        supabaseKey: "sb_publishable_4Zk3ISlbKJWzT_v5pwNm4Q_R2CfVQdz",
+        vipps: false, // true once Stripe has turned on Vipps for the account
+      }
+    : {
+        // Live (owner said go live 7 Dec 2026): Supabase project retroarkivet-live, Stripe live mode.
+        scope: "catalogue",
+        memberIntro: 5,
+        freeLoginFrom: 2,
+        supabaseUrl: "https://iabhpjpjouvhgxbxbomh.supabase.co",
+        supabaseKey: "sb_publishable_4CSBAXy5fjOLkHSZ3l7Bng_m0lUZjqm",
+        vipps: false,
+      },
+
+  // Seller details, required by law on the site before anything is sold (ehandelsloven § 8,
+  // angrerettloven § 8). Shown on /vilkar/. While name or address is empty, the plans on /medlem/
+  // show "kommer snart" and nothing can be bought. The owner fills these in.
+  seller: {
+    name: "Anders Lorentsen Hurum",
+    address: "Mandalls gate 12, 0190 Oslo",
+    email: "hei@retroarkivet.no",
+  },
+
+  // What the membership page offers. Prices set by the owner 7 Dec 2026: 49 kr / 399 kr.
+  // The amount actually charged comes from the Stripe price set for each plan, not from here.
+  plans: [
+    { key: "monthly", name: "Månedlig", price: "49 kr", per: "i måneden", note: "Fornyes hver måned til du avslutter. Betal med kort." },
+    { key: "yearly", name: "Årlig", price: "399 kr", per: "i året", note: "Fornyes hvert år. To måneder gratis. Betal med kort.", featured: true },
+    { key: "pass_month", name: "1 måned", price: "49 kr", per: "én gang", note: "Fornyes ikke. Betal med {pay}." },
+    { key: "pass_year", name: "12 måneder", price: "399 kr", per: "én gang", note: "Fornyes ikke. Betal med {pay}." },
+  ],
 };

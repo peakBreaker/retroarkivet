@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vilkår for støttemedlemskap – Retroarkivet</title>
-  <meta name="description" content="Vilkår for støttemedlemskap i Retroarkivet.">
+  <title>Vilkår for medlemskap – Retroarkivet</title>
+  <meta name="description" content="Vilkår for medlemskap i Retroarkivet.">
   <link rel="canonical" href="https://retroarkivet.no/vilkar/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,28 +17,53 @@
 
   <main class="wrap prose about-page">
     <p class="eyebrow">Vilkår</p>
-    <h1>Vilkår for støttemedlemskap</h1>
-    <p class="lead">Enkle regler for deg som vil støtte Retroarkivet.</p>
+    <h1>Vilkår for medlemskap</h1>
+    <p class="lead">Enkle regler for medlemskap i Retroarkivet.</p>
 
     <h2>Hva du betaler for</h2>
-    <p>Et støttemedlemskap gir deg fordelene som står på <a href="../stott/">støttesiden</a>, som nyhetsbrev og quiz. Episodene på Retroarkivet er alltid gratis og spilles av hos NRK; de er ikke en del av det du betaler for.</p>
+    <p>Medlemskapet gjelder katalogen og funksjonene. Episodene spilles av i NRKs avspiller og er ikke en del av det du betaler for.</p>
+    <p>Som medlem får du <a href="../katalog/">katalogen</a>: hele arkivet samlet, søk på tvers av seriene, filtre på sjanger og tiår, og episodeguidene for hver serie. Hver episodeside er gratis for alle, med eller uten medlemskap. Retroarkivet er et uoffisielt prosjekt og er ikke tilknyttet NRK.</p>
 
     <h2>Pris og betaling</h2>
-    <p>Prisen står på støttesiden og inkluderer eventuelle avgifter. Månedlig og årlig medlemskap fornyes automatisk til du avslutter. Engangsbeløp trekkes én gang.</p>
+    <p>Prisen står på <a href="../medlem/">medlemssiden</a> og inkluderer eventuelle avgifter. Betalingen skjer hos Stripe. Månedlig og årlig medlemskap betales med kort og fornyes automatisk til du avslutter. Et engangskjøp (for eksempel 1 eller 12 måneder) trekkes én gang og fornyes ikke.</p>
 
     <h2>Avslutte</h2>
-    <p>Du kan avslutte når som helst. Medlemskapet varer ut perioden du har betalt for.</p>
+    <p>Du kan avslutte når som helst: logg inn på <a href="../medlem/">medlemssiden</a>, trykk «Administrer abonnement» og velg «Avbryt abonnement». Det tar under ett minutt. Medlemskapet varer ut perioden du har betalt for, og du blir ikke trukket igjen. Et engangskjøp fornyes ikke og trenger ikke avsluttes.</p>
 
     <h2>Angrerett</h2>
-    <p>Du har 14 dagers angrerett fra du kjøpte. Send oss en e-post innen fristen, så får du pengene tilbake.</p>
+    <p>Du har 14 dagers angrerett fra dagen du kjøpte. Vil du angre, gir du beskjed innen fristen, for eksempel med skjemaet under eller en e-post til oss. Vi betaler tilbake det du har betalt senest 14 dager etter at vi fikk beskjeden, til samme betalingsmåte. Har du bedt om at medlemskapet starter med en gang, kan vi trekke fra en forholdsmessig del for dagene du har vært medlem.</p>
+
+    <h3>Angreskjema</h3>
+    <p>Fyll ut og send dette skjemaet bare hvis du vil gå fra avtalen. Kopier teksten inn i en e-post til oss:</p>
+    <blockquote class="withdrawal-form">
+      <p>Til: <span class="seller-name">Retroarkivet</span>, <span class="seller-address"></span>, <span class="seller-email">hei@retroarkivet.no</span></p>
+      <p>Jeg underretter herved om at jeg ønsker å gå fra min avtale om kjøp av følgende tjeneste: medlemskap i Retroarkivet.</p>
+      <p>Avtalen ble inngått (dato):<br>Forbrukerens navn:<br>Forbrukerens e-post (den du logget inn med):<br>Dato:</p>
+    </blockquote>
+
+    <h2>Hvem du handler med</h2>
+    <p id="seller-info">Retroarkivet · <a href="mailto:hei@retroarkivet.no">hei@retroarkivet.no</a></p>
 
     <h2>Kontakt</h2>
-    <p>Retroarkivet · <a href="mailto:hei@retroarkivet.no">hei@retroarkivet.no</a></p>
+    <p>Spørsmål om medlemskap, betaling eller angrerett: <a href="mailto:hei@retroarkivet.no">hei@retroarkivet.no</a></p>
   </main>
 
   <footer id="site-footer"></footer>
   <script src="../js/config.js"></script>
   <script src="../js/core.js"></script>
   <script src="../js/layout.js"></script>
+  <script>
+    // Seller details come from config.js (seller), so they are set in one place.
+    (function () {
+      const s = (window.RETRO_CONFIG || {}).seller || {};
+      if (!s.name || !s.address) return;
+      const esc = window.Retro.esc;
+      document.getElementById("seller-info").innerHTML =
+        `Selger: ${esc(s.name)} (privatperson), som driver Retroarkivet.<br>Adresse: ${esc(s.address)}<br>E-post: <a href="mailto:${esc(s.email)}">${esc(s.email)}</a><br>Ikke registrert i Merverdiavgiftsregisteret.`;
+      document.querySelectorAll(".seller-name").forEach((el) => (el.textContent = `${s.name} (Retroarkivet)`));
+      document.querySelectorAll(".seller-address").forEach((el) => (el.textContent = s.address));
+      document.querySelectorAll(".seller-email").forEach((el) => (el.textContent = s.email));
+    })();
+  </script>
 </body>
 </html>

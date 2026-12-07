@@ -88,11 +88,12 @@
 
   // Episode pages: did the visitor get NRK's player, or the "not available" box?
   if (here === "episode") {
-    const frame = document.querySelector(".cabinet-screen iframe");
+    // The page has a player slot (core.js mountPlayers puts NRK's player in) or the "not available" box.
+    const slot = document.querySelector(".cabinet-screen .player-slot[data-embed]");
     window.Retro.track("episode_player_shown", {
       ...where(),
-      playable: !!frame,
-      ...(frame ? { nrk_id: decodeURIComponent((frame.src.split("#id=")[1] || "")) } : {}),
+      playable: !!slot,
+      ...(slot ? { nrk_id: slot.dataset.embed } : {}),
     });
   }
 
@@ -161,6 +162,15 @@
   const main = document.querySelector("main");
   if (main && !main.id) main.id = "main";
 })();
+
+// Pages that don't load member.js themselves still get the "Logg inn" link when membership is on.
+document.addEventListener("DOMContentLoaded", () => {
+  const m = (window.RETRO_CONFIG || {}).membership || {};
+  if (window.Retro.member || !m.supabaseUrl) return;
+  const s = document.createElement("script");
+  s.src = window.Retro.root + "js/member.js";
+  document.body.appendChild(s);
+});
 
 // Cookie banner + ad pixels, only when a pixel ID is configured.
 (function () {

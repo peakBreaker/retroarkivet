@@ -106,9 +106,53 @@
     try { off ? localStorage.setItem(OPT_OUT_KEY, "1") : localStorage.removeItem(OPT_OUT_KEY); } catch { /* blocked */ }
   }
 
+  // ---- NRK player slots ----
+  // Pages render <div class="player-slot" data-embed="<NRK id>"> instead of the iframe itself.
+  // mountPlayers() puts NRK's player in. Payment NEVER decides whether a player shows (owner's
+  // decision 7 Dec 2026, see docs/payments.md). member.js may set Retro.beforePlayer to show a
+  // free-side nudge first (a skippable membership screen, or a free login from the second
+  // episode); it must call play() to show the player, and any error here shows the player.
+  const playerSlot = (id, title, kids = false) =>
+    `<div class="player-slot" data-embed="${esc(id)}" data-title="${esc(title)}"${kids ? ' data-kids="1"' : ""}></div>`;
+
+  const iframeFor = (slot) =>
+    `<iframe src="${esc(nrkEmbedUrl(slot.dataset.embed))}" title="${esc(slot.dataset.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+
+  function mountPlayers(scope = document) {
+    scope.querySelectorAll(".player-slot:not([data-state])").forEach((slot) => {
+      slot.dataset.state = "intro";
+      const play = () => {
+        if (slot.dataset.state === "open") return;
+        slot.dataset.state = "open";
+        slot.innerHTML = iframeFor(slot);
+      };
+      const intro = window.Retro.beforePlayer;
+      if (!intro) return play();
+      Promise.resolve().then(() => intro(slot, play)).catch(play);
+    });
+  }
+  // Runs after every synchronous script (member.js included) has set things up.
+  document.addEventListener("DOMContentLoaded", () => mountPlayers());
+
+  // ---- Catalogue lock (config.membership.scope = "catalogue") ----
+  const membershipCfg = () => (window.RETRO_CONFIG || {}).membership || {};
+  /** Is the catalogue (show pages, cross-show search, /katalog/) for members only? */
+  const catalogueLocked = () => {
+    const m = membershipCfg();
+    return !!(m.supabaseUrl && m.supabaseKey) && m.scope === "catalogue";
+  };
+  /** A login is stored in this browser (no network; says nothing about payment). */
+  const hasSession = () => { try { return !!JSON.parse(localStorage.getItem("retro.session")); } catch { return false; } };
+  /** Resolves with Retro.member once member.js has loaded (layout.js adds it to every page). */
+  const whenMember = () => new Promise((resolve) => {
+    if (window.Retro.member) return resolve(window.Retro.member);
+    document.addEventListener("retro:member", () => resolve(window.Retro.member), { once: true });
+  });
+
   window.Retro = {
     root, CATEGORIES, esc, allShows, loadedShow, episodesOf, showUrl, episodeUrl, nrkEmbedUrl,
     years, seasonName, playableNow, formatDate, osloToday, episodeCard, showCard,
     trackingOptedOut, setTrackingOptOut,
+    playerSlot, mountPlayers, beforePlayer: null, catalogueLocked, hasSession, whenMember,
   };
 })();

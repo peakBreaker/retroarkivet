@@ -70,11 +70,19 @@
   <script src="../js/core.js"></script>
   <script src="../js/layout.js"></script>
   <script>
-    // Real payment links when set in config.js; otherwise record interest and say "coming soon".
-    var links = (window.RETRO_CONFIG && window.RETRO_CONFIG.paymentLinks) || {};
+    // With membership switched on, monthly/yearly go to the membership page.
+    // Otherwise: real payment links when set in config.js, or record interest and say "coming soon".
+    var cfg = window.RETRO_CONFIG || {};
+    var links = cfg.paymentLinks || {};
+    var membershipOn = !!(cfg.membership && cfg.membership.supabaseUrl);
     document.querySelectorAll("[data-pay]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var plan = btn.dataset.pay;
+        if (membershipOn && (plan === "monthly" || plan === "yearly")) {
+          Retro.track("support_checkout", { plan: plan, via: "membership" });
+          location.href = "../medlem/?plan=" + plan;
+          return;
+        }
         Retro.track(links[plan] ? "support_checkout" : "support_interest", { plan: plan });
         if (links[plan]) { location.href = links[plan]; return; }
         var note = document.getElementById("pay-note");
