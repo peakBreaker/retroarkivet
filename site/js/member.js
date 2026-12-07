@@ -5,8 +5,9 @@
 //
 // What needs a membership is config.membership.scope: "none" or "catalogue" (the catalogue
 // pages and cross-show search; see core.js catalogueLocked). Pages with NRK's player are never
-// behind payment. With "catalogue" the free side also gets two nudges (config.membership):
-// a skippable membership screen before the player, and a free login from the second episode.
+// behind payment. With "catalogue" the free side gets a funnel (config.membership; docs/payments.md):
+// the first episode plays at once, the second asks for Google or an e-mail (which unlocks at once),
+// then a welcome with the catalogue offer, and a skippable membership screen on later episodes.
 (function () {
   const R = window.Retro;
   const cfg = (window.RETRO_CONFIG || {}).membership || {};
@@ -111,10 +112,12 @@
 
   // After Google or the e-mail link, Supabase sends the visitor back with the tokens in the URL hash.
   let linkError = null;
+  let justLoggedIn = false; // this page load came back from Google or the e-mail link
   if (enabled && location.hash.length > 1) {
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.get("access_token") && h.get("refresh_token")) {
       save(fromTokens(Object.fromEntries(h)));
+      justLoggedIn = true;
       history.replaceState(null, "", location.pathname + location.search);
     } else if (h.get("error_description") || h.get("error")) {
       linkError = h.get("error_code") === "otp_expired"
@@ -177,20 +180,26 @@
   // everyone else. No passwords and no codes.
   const GOOGLE_G = `<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
 
-  /** HTML for the login choices. `id` names the newsletter box (unique per page). */
-  const loginBox = (id) => `
+  /**
+   * HTML for the login choices. `id` names the newsletter box (unique per page); `or` and `send`
+   * change the e-mail line (the player uses "Se videre", since the e-mail unlocks at once there).
+   */
+  const loginBox = (id, { or = "eller få en innloggingslenke på e-post", send = "Send lenke" } = {}) => `
     <div class="login-box">
       <button class="btn btn-google" type="button" data-google>${GOOGLE_G}<span>Fortsett med Google</span></button>
-      <p class="login-or">eller få en innloggingslenke på e-post</p>
+      <p class="login-or">${or}</p>
       <form class="login-email">
         <input type="email" required autocomplete="email" placeholder="navn@eksempel.no" aria-label="E-post">
-        <button class="btn btn-light" type="submit">Send lenke</button>
+        <button class="btn btn-light" type="submit">${send}</button>
       </form>
       ${newsletterBox(id)}
     </div>`;
 
-  /** Wires up a loginBox inside `root`. onSent(email, form) runs after the e-mail link is sent. */
-  function bindLoginBox(root, { id, next, landing, source, onSent }) {
+  /**
+   * Wires up a loginBox inside `root`. onSent(email, form) runs after the e-mail link is sent.
+   * With `soft`, a failed send does not stop the visitor: onSent(email, form, error) runs anyway.
+   */
+  function bindLoginBox(root, { id, next, landing, source, onSent, soft = false }) {
     const box = () => root.querySelector(`#${id}`);
     root.querySelector("[data-google]").addEventListener("click", () => {
       if (box()?.checked) rememberNewsletter(source);
@@ -205,9 +214,10 @@
       root.querySelector(".login-error")?.remove();
       try {
         if (box()?.checked) await subscribeNewsletter(email, source).catch(() => {});
-        await sendLogin(email, next, landing);
-        R.track?.("login_email_sent", { from: source });
-        onSent(email, form);
+        let sendError = null;
+        try { await sendLogin(email, next, landing); } catch (err) { if (!soft) throw err; sendError = err; }
+        if (!sendError) R.track?.("login_email_sent", { from: source });
+        onSent(email, form, sendError);
       } catch (err) {
         btn.disabled = false;
         form.insertAdjacentHTML("afterend", `<p class="login-error">${R.esc(err.message)}</p>`);
@@ -300,22 +310,60 @@
 
   const forAdults = (slot) => (slot.dataset.kids ? "Til de voksne: " : "");
 
-  function showLogin(slot) {
+  // Given an e-mail in the player, this browser counts as let in, even before the login link is
+  // clicked: the episodes are free at NRK anyway, so the step is a nudge, not a lock. One flag,
+  // strictly necessary for that rule, never sent anywhere.
+  const UNLOCK_KEY = "retro.unlocked";
+  const isUnlocked = () => { try { return localStorage.getItem(UNLOCK_KEY) === "1"; } catch { return false; } };
+  const setUnlocked = () => { try { localStorage.setItem(UNLOCK_KEY, "1"); } catch { /* blocked */ } };
+
+  /** One line under the player on the first episode: no wait, just the offer. */
+  function catalogueLine(slot) {
+    const host = slot.closest(".cabinet-screen") || slot;
+    if (host.parentNode.querySelector(".catalogue-line")) return;
+    host.insertAdjacentHTML("afterend", `<p class="catalogue-line">Denne siden er gratis. <a href="${R.root}katalog/" data-nudge="first_episode">Betal for å se hele Retroarkivet-katalogen</a>: alle seriene, søk på tvers av arkivet og episodeguidene.</p>`);
+    host.parentNode.querySelector("[data-nudge]").addEventListener("click", () => R.track?.("catalogue_nudge_click", { from: "first_episode" }));
+  }
+
+  function showLogin(slot, play) {
     R.track?.("free_login_shown");
     slot.innerHTML = `
       <div class="paywall">
-        <p class="paywall-eyebrow">Gratis innlogging</p>
-        <h2>${forAdults(slot)}Logg inn gratis for å se videre</h2>
-        <p>Episodene er gratis. Fra den andre episoden ber vi om en innlogging. Det koster ingenting og tar ett klikk.</p>
-        ${loginBox("nl-player")}
+        <p class="paywall-eyebrow">Gratis</p>
+        <h2>${forAdults(slot)}Se videre gratis</h2>
+        <p>Episodene er gratis. Fra den andre episoden ber vi om e-postadressen din, eller at du fortsetter med Google. Det koster ingenting.</p>
+        ${loginBox("nl-player", { or: "eller skriv inn e-postadressen din", send: "Se videre" })}
       </div>`;
-    // Come straight back to this episode after logging in.
     bindLoginBox(slot, {
-      id: "nl-player", source: "player", landing: location.pathname,
-      onSent: (email, form) => {
-        form.closest(".login-box").outerHTML = `<p><strong>Sjekk e-posten din.</strong> Trykk på lenken fra Retroarkivet (sendt til ${R.esc(email)}), så kommer du tilbake hit.</p>`;
+      id: "nl-player", source: "player", landing: location.pathname, soft: true,
+      // The episode opens at once; the login link in the e-mail makes it an account later.
+      onSent: (email, form, err) => {
+        setUnlocked();
+        R.track?.("free_unlock", { method: "email" });
+        showWelcome(slot, play, { email, sendFailed: !!err });
       },
     });
+  }
+
+  /** After the free step: one click to the episode, with the catalogue offer beside it. */
+  function showWelcome(slot, play, { email, sendFailed } = {}) {
+    R.track?.("welcome_shown", { via: email ? "email" : "login" });
+    const mail = !email ? ""
+      : sendFailed ? `<p>Vi fikk ikke sendt innloggingslenken akkurat nå, men du kan se videre.</p>`
+      : `<p>Vi har sendt en innloggingslenke til <strong>${R.esc(email)}</strong>. Trykk på den når det passer, så er du logget inn neste gang også.</p>`;
+    slot.innerHTML = `
+      <div class="paywall">
+        <p class="paywall-eyebrow">Du er inne</p>
+        <h2>God fornøyelse!</h2>
+        ${mail}
+        <div class="paywall-actions">
+          <button class="btn" type="button" data-play>Se episoden ▶</button>
+          <a class="btn btn-light" href="${R.root}katalog/" data-nudge="welcome">Se hva katalogen gir deg</a>
+        </div>
+        <p class="paywall-note">Denne siden er gratis. Retroarkivet-katalogen samler alle seriene, søk på tvers av arkivet og episodeguidene.</p>
+      </div>`;
+    slot.querySelector("[data-play]").addEventListener("click", play);
+    slot.querySelector("[data-nudge]").addEventListener("click", () => R.track?.("catalogue_nudge_click", { from: "welcome" }));
   }
 
   function showIntro(slot, play) {
@@ -343,16 +391,30 @@
     skip.addEventListener("click", () => { R.track?.("member_intro_skipped"); play(); });
   }
 
+  /** Membership status, or null if the check is slow or fails (then the visitor just gets the player). */
+  const quickStatus = () => Promise.race([status(), new Promise((r) => setTimeout(() => r(null), 2500))]);
+
   if (scope === "catalogue" && (introSeconds > 0 || loginFrom > 0)) {
     R.beforePlayer = async (slot, play) => {
+      const id = slot.dataset.embed;
       const loggedIn = !!load();
-      const { count, first } = noteEpisode(slot.dataset.embed, loggedIn);
-      // The first episode this browser opens (for example the one an ad links to) never needs a login.
-      if (loginFrom > 0 && !loggedIn && count >= loginFrom && slot.dataset.embed !== first) return showLogin(slot);
+      const letIn = loggedIn || isUnlocked();
+      const { count, first } = noteEpisode(id, letIn);
+      // Back from Google or the e-mail link: members go straight to the player, others get the welcome.
+      if (justLoggedIn) {
+        justLoggedIn = false;
+        R.track?.("login_done");
+        const st = await quickStatus();
+        return st && st.active ? play() : showWelcome(slot, play);
+      }
+      // The first episode this browser opens (for example the one an ad links to) plays at once:
+      // no login and no waiting, only a line about the catalogue under the player.
+      if (!loggedIn && id === first) { play(); return catalogueLine(slot); }
+      if (loginFrom > 0 && !letIn && count >= loginFrom) return showLogin(slot, play);
       if (introSeconds <= 0) return play();
       if (!loggedIn) return showIntro(slot, play);
-      // Logged in: members skip the screen. If the check is slow or fails, just play.
-      const st = await Promise.race([status(), new Promise((r) => setTimeout(() => r(null), 2500))]);
+      // Logged in: members skip the screen.
+      const st = await quickStatus();
       if (!st || st.error || st.active) return play();
       showIntro(slot, play);
     };

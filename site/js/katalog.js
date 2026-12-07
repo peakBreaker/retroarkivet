@@ -13,6 +13,13 @@
 
   // ---------------------------------------------------------------- offer (non-members)
   function renderOffer(st) {
+    // Came here from an episode (for example "Alle episodene" on a show the visitor isn't a member for)?
+    const episodePath = (path) => (/^\/[^/]+\/[^/]+\/$/.test(path || "") ? path : null);
+    let back = episodePath(params.get("fra"));
+    try {
+      const ref = new URL(document.referrer);
+      if (!back && ref.origin === location.origin) back = episodePath(ref.pathname);
+    } catch { /* no referrer */ }
     R.track?.("catalogue_offer_shown", { show: wanted?.slug });
     const next = wanted ? `/${wanted.slug}/` : "/katalog/";
     const join = `${R.root}medlem/?next=${encodeURIComponent(next)}`;
@@ -28,6 +35,7 @@
         <a class="btn" href="${join}">Bli medlem${cheapest ? ` – fra ${R.esc(cheapest)}` : ""}</a>
         ${st.loggedIn ? "" : `<a class="btn btn-light" href="${join}&login=1">Logg inn</a>`}
       </div>
+      ${back ? `<p><a class="link-back" href="${R.esc(back)}">← Tilbake til episoden</a></p>` : ""}
       <p class="member-legal">${R.esc(LEGAL)} Avslutt når du vil. Retroarkivet er et uoffisielt prosjekt og er ikke tilknyttet NRK.</p>`;
   }
 
