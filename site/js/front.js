@@ -40,9 +40,9 @@
       <div class="mosaic" aria-hidden="true">${mosaic.map((s) => `<img src="${R.esc(s.image)}" alt="">`).join("")}</div>
       <div class="hero-shade"></div>
       <div class="hero-content wrap">
-        <p class="eyebrow">Norske TV-klassikere · ${firstYear}–2005</p>
+        <p class="eyebrow">Norske TV-klassikere fra NRK-arkivet</p>
         <h1>TV-en du vokste opp med, <em>samlet på ett sted</em></h1>
-        <p class="lead">Fleksnes, Brødrene Dal, Pelle Parafin, Lille Lørdag og julekalenderne du telte ned til jul med.
+        <p class="lead">Fleksnes, Brødrene Dal, Lille Lørdag, Lars Monsen og julekalenderne du telte ned til jul med.
           Retroarkivet-katalogen samler ${shows.length} serier og ${totalEpisodes} episoder fra NRK-arkivet.</p>
         <div class="hero-actions" id="hero-actions">
           <a class="btn" href="${locked ? join : openCatalogue}">${locked ? `Få hele katalogen${cheapest ? ` – fra ${R.esc(cheapest)}` : ""}` : "Åpne katalogen"}</a>
@@ -57,7 +57,7 @@
         <div><dt>${shows.length}</dt><dd>serier</dd></div>
         <div><dt>${totalEpisodes}</dt><dd>episoder</dd></div>
         <div><dt>${totalHours} t</dt><dd>å se</dd></div>
-        <div><dt>${firstYear}–2005</dt><dd>fra NRK-arkivet</dd></div>
+        <div><dt>${firstYear}</dt><dd>eldste opptak</dd></div>
       </dl>
     </div>
 
@@ -74,7 +74,7 @@
     <section class="wrap landing-section">
       <p class="eyebrow">Husker du?</p>
       <h2>Tiår for tiår</h2>
-      <p class="lead">Fra svart-hvitt-TV på 1960-tallet til julekalenderne på 2000-tallet.</p>
+      <p class="lead">Fra svart-hvitt-TV på ${decades[0]}-tallet til ${decades.at(-1)}-tallet.</p>
       <div class="decades">${decades.map((d) => {
         const ds = byDecade(d);
         const pics = ds.filter((s) => s.image).slice(0, 3);
@@ -83,7 +83,7 @@
             <div class="decade-pics">${pics.map((s) => `<img src="${R.esc(s.image)}" alt="" loading="lazy">`).join("")}</div>
             <div class="decade-body">
               <h3>${d}-tallet</h3>
-              <p>${R.esc(list(ds.map((s) => s.title)))}</p>
+              <p>${R.esc(ds.length > 5 ? `${ds.slice(0, 5).map((s) => s.title).join(", ")} og ${ds.length - 5} til` : list(ds.map((s) => s.title)))}</p>
             </div>
           </a>`;
       }).join("")}</div>
@@ -95,7 +95,7 @@
         <h2>Alt på ett sted, lett å finne igjen</h2>
         <div class="perks">
           <div class="perk"><span class="perk-icon" aria-hidden="true">🔍</span><h3>Søk på tvers av arkivet</h3><p>Finn episoden du husker etter tittel, skuespiller eller år, i alle seriene samtidig.</p></div>
-          <div class="perk"><span class="perk-icon" aria-hidden="true">📺</span><h3>Sjanger og tiår</h3><p>Humor, barne-TV, drama og julekalendere, sortert fra ${firstYear} og fremover.</p></div>
+          <div class="perk"><span class="perk-icon" aria-hidden="true">📺</span><h3>Sjanger og tiår</h3><p>${R.CATEGORIES.length} sjangre, fra humor og barne-TV til natur og historiske øyeblikk, sortert fra ${firstYear} og fremover.</p></div>
           <div class="perk"><span class="perk-icon" aria-hidden="true">📖</span><h3>Episodeguidene</h3><p>Hver serie med sesonger, år og lengde, samlet på én side.</p></div>
         </div>
       </div>

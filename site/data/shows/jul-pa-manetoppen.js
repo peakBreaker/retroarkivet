@@ -67,7 +67,7 @@
      "availableFrom": "2026-12-03T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000302",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-3-julepolsa"
     },
@@ -85,7 +85,7 @@
      "availableFrom": "2026-12-04T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000402",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-4-strompestrikk-teppevev-og-polsevev"
     },
@@ -103,7 +103,7 @@
      "availableFrom": "2026-12-05T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000502",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-5-nissekusine-og-nissebror"
     },
@@ -121,7 +121,7 @@
      "availableFrom": "2026-12-06T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000602",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-6-sotgrotdagen"
     },
@@ -139,7 +139,7 @@
      "availableFrom": "2026-12-07T05:00:00+01:00",
      "availableTo": "2027-10-17T23:59:59+02:00",
      "nrkUrl": "https://tv.nrk.no/program/OBUS24000702",
-     "embeddable": false,
+     "embeddable": true,
      "geoBlocked": false,
      "path": "luke-7-reisenisser-og-hjemmenisser"
     },
@@ -453,6 +453,7 @@
    "label": null
   }
  ],
+ "collection": false,
  "category": "julekalender",
  "about": null
 };

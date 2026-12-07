@@ -24,6 +24,9 @@
     { id: "humor", name: "Humor" },
     { id: "barn", name: "Barne-TV" },
     { id: "drama", name: "Drama" },
+    { id: "underholdning", name: "Underholdning" },
+    { id: "natur", name: "Natur og friluftsliv" },
+    { id: "historie", name: "Historiske øyeblikk" },
   ];
 
   const esc = (text) =>
@@ -76,7 +79,7 @@
           ${ep.durationMin ? `<span class="card-time">${ep.durationMin} min</span>` : ""}
         </div>
         <div class="card-body">
-          <div class="card-meta">${code ? `<span class="code">${esc(code)}</span>` : ""}${ep.year ? `<span>${ep.year}</span>` : ""}</div>
+          <div class="card-meta">${code ? `<span class="code">${esc(code)}</span>` : ""}${ep.year && !String(code || "").includes(ep.year) ? `<span>${ep.year}</span>` : ""}</div>
           <h3>${esc(ep.title)}</h3>
           <p>${esc(ep.synopsis)}</p>
         </div>
@@ -91,7 +94,7 @@
         <div class="show-card-img">${img}</div>
         <div class="show-card-body">
           <h3>${esc(show.title)}</h3>
-          <p class="show-card-meta">${years(show)}${show.episodeCount ? ` · ${show.episodeCount} episoder` : ""}${show.norwayOnly ? " · kun i Norge" : ""}</p>
+          <p class="show-card-meta">${years(show)}${show.episodeCount ? ` · ${show.episodeCount} ${show.collection ? (show.episodeCount === 1 ? "sending" : "sendinger") : show.episodeCount === 1 ? "episode" : "episoder"}` : ""}${show.norwayOnly ? " · kun i Norge" : ""}</p>
         </div>
       </a>`;
   }

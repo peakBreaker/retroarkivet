@@ -38,7 +38,9 @@
   function render() {
   const episodes = R.episodesOf(show);
   const multiSeason = show.seasons.length > 1;
-  const code = (season, ep) => (multiSeason ? `S${season.number} · E${ep.number}` : `Episode ${ep.number}`);
+  const code = (season, ep) => (show.collection ? (ep.firstAired && Number(ep.firstAired.slice(0, 4)) === ep.year ? R.formatDate(ep.firstAired) : String(ep.year ?? "")) : multiSeason ? `S${season.number} · E${ep.number}` : `Episode ${ep.number}`);
+  const decades = show.collection && show.seasons.every((s) => /tallet$/.test(s.title));
+  const groupWord = decades ? ["tiår", "tiår"] : show.collection ? ["del", "deler"] : ["sesong", "sesonger"];
   const hours = Math.round(episodes.reduce((sum, e) => sum + e.durationMin, 0) / 60);
   const category = R.CATEGORIES.find((c) => c.id === show.category);
 
@@ -51,7 +53,7 @@
         <h1>${R.esc(show.title)}</h1>
         <p class="lead">${R.esc(show.description)}</p>
         <div class="hero-actions">
-          <a class="btn" href="#episoder">Se episodene</a>
+          <a class="btn" href="#episoder">Se ${show.collection ? "sendingene" : "episodene"}</a>
           <a class="btn btn-light" id="random-episode" href="#">🎲 Tilfeldig episode</a>
           ${show.about ? `<a class="btn btn-light" href="${R.esc(show.about)}">Les historien</a>` : ""}
         </div>
@@ -60,8 +62,8 @@
 
     <div class="stats-band">
       <dl class="stats wrap">
-        <div><dt>${episodes.length}</dt><dd>episoder</dd></div>
-        <div><dt>${show.seasons.length}</dt><dd>${show.seasons.length === 1 ? "sesong" : "sesonger"}</dd></div>
+        <div><dt>${episodes.length}</dt><dd>${show.collection ? "sendinger" : "episoder"}</dd></div>
+        <div><dt>${show.seasons.length}</dt><dd>${show.seasons.length === 1 ? groupWord[0] : groupWord[1]}</dd></div>
         <div><dt>${hours ? `${hours} t` : `${episodes.reduce((s, e) => s + e.durationMin, 0)} min`}</dt><dd>å se</dd></div>
         <div><dt>${R.years(show)}</dt><dd>på NRK</dd></div>
       </dl>
@@ -70,7 +72,7 @@
     <section class="episodes" id="episoder">
       <div class="toolbar">
         <div class="wrap toolbar-inner">
-          <div class="season-pills">${multiSeason ? show.seasons.map((s) => `<a href="#sesong-${s.number}">${s.number}</a>`).join("") : `<strong>${episodes.length} episoder</strong>`}</div>
+          <div class="season-pills">${multiSeason ? show.seasons.map((s) => `<a href="#sesong-${s.number}">${show.collection ? R.esc(s.title) : s.number}</a>`).join("") : `<strong>${episodes.length} episoder</strong>`}</div>
           <label class="search">
             <span class="sr-only">Søk i episodene</span>
             <input id="search" type="search" placeholder="Søk i ${R.esc(show.title)} …" autocomplete="off">
@@ -80,7 +82,7 @@
       <div class="wrap" id="seasons"></div>
     </section>
 
-    <p class="wrap credit-line">Alle episoder spilles av i NRKs avspiller. <a href="${R.esc(show.nrkUrl)}">${R.esc(show.title)} på NRK TV ↗</a></p>`;
+    <p class="wrap credit-line">${show.collection ? "Alle sendingene spilles av i NRKs avspiller." : "Alle episoder spilles av i NRKs avspiller."}</p>`;
 
   const seasonsEl = document.getElementById("seasons");
 
@@ -95,7 +97,7 @@
         const eps = q ? s.episodes.filter((e) => matches(e, q)) : s.episodes;
         if (!eps.length) return "";
         const head = multiSeason
-          ? `<header class="season-head"><span class="season-badge">${s.number}</span><div><h3>${R.esc(R.seasonName(s))}</h3><p>${eps.length} episoder</p></div></header>`
+          ? `<header class="season-head"><span class="season-badge">${decades ? `’${s.title.slice(2, 4)}` : s.number}</span><div><h3>${R.esc(R.seasonName(s))}</h3><p>${eps.length} ${show.collection ? "sendinger" : "episoder"}</p></div></header>`
           : "";
         return `<section class="season" id="sesong-${s.number}">${head}<div class="grid">${eps.map((e) => R.episodeCard(slug, e, code(s, e))).join("")}</div></section>`;
       })

@@ -1065,6 +1065,7 @@
    "label": "Spesialer og ekstra"
   }
  ],
+ "collection": false,
  "category": "humor",
  "about": "om.html"
 };

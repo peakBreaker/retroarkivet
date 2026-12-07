@@ -685,3 +685,8 @@ body.modal-open { overflow: hidden; }
 .landing-free p { font-size: 1.05rem; }
 @media (min-width: 900px) { #teaser { grid-template-columns: repeat(3, 1fr); } }
 .landing-band .tiers { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.nav-links a { white-space: nowrap; }
+@media (max-width: 420px) { .nav-links a { padding: .4rem .5rem; font-size: .84rem; } }
+@media (max-width: 720px) {
+  .hero-landing .hero-shade { background: linear-gradient(180deg, rgb(17 20 31 / 70%), rgb(17 20 31 / 92%)); }
+}

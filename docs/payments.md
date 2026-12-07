@@ -39,10 +39,17 @@ the player behind payment.
 | scope | Effect |
 |---|---|
 | `"none"` | Nothing locked, no nudges. The membership page still works. Use this the same day if NRK objects. |
-| `"catalogue"` | Members only: `/katalog/` (all shows and episodes, search across the archive, genre and decade filters) and the show guides (`/fleksnes/` etc.). Non-members who open a show page get the catalogue offer for that show (`/katalog/?serie=…`, with a link back to the episode they came from); on the front page they see the shows, but no search, and a card opens the catalogue offer. |
+| `"catalogue"` | Members only: `/katalog/` (all shows and episodes, search across the archive, genre and decade filters) and the show guides (`/fleksnes/` etc.). Non-members who open a show page get the catalogue offer for that show (`/katalog/?serie=…`, with a link back to the episode they came from); the front page is a landing page with six shows as a taste, each opening the catalogue offer. |
 
 Always free, whatever the setting: every episode page (public, in the sitemap, indexable) and the
-Christmas calendar. Acceptance test: open any episode address in a private window without paying, and
+Christmas calendar. The calendar's open doors (today and earlier; all of them outside advent) play with
+no step at all, also on their episode pages (`data-cal-day`). The site has no links to NRK TV (owner,
+7 Dec 2026); episode pages credit "Video: NRK".
+
+The front page (`front.js`) is a landing page for the catalogue (owner, 7 Dec 2026): hero, "Tiår for
+tiår" (built from the show data), what the catalogue gives, six shows as a taste, the plans, "Episodene
+er gratis. Alltid.", and the newsletter. It does not list the whole archive. Members get "Åpne
+katalogen" instead of the plans. Acceptance test: open any episode address in a private window without paying, and
 the player shows (at once on the first episode a browser opens).
 
 Free-side funnel (only with `"catalogue"`, set in `config.js`; changed 7 Dec 2026 to cut friction):

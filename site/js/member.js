@@ -396,9 +396,14 @@
 
   if (scope === "catalogue" && (introSeconds > 0 || loginFrom > 0)) {
     R.beforePlayer = async (slot, play) => {
-      // The Christmas calendar's open doors (today and earlier) are free of every step: no login,
-      // no waiting (owner's decision 7 Dec 2026).
+      // The Christmas calendar's open doors (today and earlier, all of them outside advent) are free
+      // of every step, in the calendar and on their episode pages: no login, no waiting (owner, 7 Dec 2026).
       if (slot.dataset.free) return play();
+      if (slot.dataset.calDay) {
+        const t = R.osloToday();
+        const advent = t.month === 12 && t.day <= 24;
+        if (!advent || Number(slot.dataset.calDay) <= t.day) return play();
+      }
       const id = slot.dataset.embed;
       const loggedIn = !!load();
       const letIn = loggedIn || isUnlocked();

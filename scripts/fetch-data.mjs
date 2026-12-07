@@ -5,7 +5,7 @@
 // Run: npm run fetch   (or: node scripts/fetch-data.mjs fleksnes  – only some shows)
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { fetchSeries } from "./nrk.mjs";
+import { fetchSeries, fetchCollection } from "./nrk.mjs";
 
 const root = new URL("../", import.meta.url);
 const dataDir = new URL("site/data/", root);
@@ -25,7 +25,8 @@ function assignPaths(show) {
   const used = new Set();
   for (const s of show.seasons) {
     for (const e of s.episodes) {
-      const prefix = multiSeason ? `s${s.number}e${e.number}`
+      const prefix = show.collection ? String(e.year ?? s.number)
+        : multiSeason ? `s${s.number}e${e.number}`
         : show.category === "julekalender" ? `luke-${e.number}` : `episode-${e.number}`;
       const words = slugify(e.title);
       const generic = !words || /^(episode|del)(-\d+)?$/.test(words) || /^\d+$/.test(words);
@@ -48,8 +49,9 @@ for (const cfg of showsConfig) {
   const indexFile = new URL(`shows/${cfg.slug}.js`, dataDir);
   if (only.length && !only.includes(cfg.slug)) continue;
   try {
-    const show = await fetchSeries(cfg.nrk, cfg.slug);
-    for (const s of show.seasons) s.label = cfg.seasonLabels?.[s.number] ?? null;
+    const show = cfg.collection ? await fetchCollection(cfg) : await fetchSeries(cfg.nrk, cfg.slug);
+    for (const s of show.seasons) s.label = cfg.seasonLabels?.[s.number] ?? (cfg.collection ? s.title : null);
+    show.collection = !!cfg.collection;
     show.category = cfg.category;
     show.about = cfg.about ?? null;
     assignPaths(show);

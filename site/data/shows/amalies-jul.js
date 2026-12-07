@@ -731,6 +731,7 @@
    "label": null
   }
  ],
+ "collection": false,
  "category": "julekalender",
  "about": null
 };
