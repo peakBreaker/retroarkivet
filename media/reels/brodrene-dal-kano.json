@@ -6,7 +6,7 @@
   "out": "../out/reel-brodrene-dal-kano.mp4",
   "eyebrow": "HUSKER DU?",
   "title": "Brødrene Dal (1978)",
-  "endUrl": "retroarkivet.no/brodrene-dal",
+  "endUrl": "retroarkivet.no/go/elvegris",
   "caption": "Husker du da Brødrene Dal døpte kanoen sin Elvegris? 🛶 Gunnar prøvde det samme i Akerselva i 1979… Se episoden gratis 📺",
   "hashtags": [
     "brodrenedal",
@@ -16,12 +16,13 @@
     "70tallet",
     "retroarkivet"
   ],
-  "link": "https://retroarkivet.no/go/fb/",
   "captionFixes": {
     "brødrene": "Brødrene",
     "Dahl": "Dal",
     "kanonen": "kanoen",
     "elvegris": "Elvegris",
     "Akershelva": "Akerselva"
-  }
+  },
+  "go": "elvegris",
+  "ytTitle": "Husker du kanoen Elvegris? 🛶 Brødrene Dal (1978)"
 }
