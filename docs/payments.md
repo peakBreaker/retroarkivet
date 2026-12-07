@@ -39,23 +39,33 @@ the player behind payment.
 | scope | Effect |
 |---|---|
 | `"none"` | Nothing locked, no nudges. The membership page still works. Use this the same day if NRK objects. |
-| `"catalogue"` | Members only: `/katalog/` (all shows and episodes, search across the archive, genre and decade filters) and the show guides (`/fleksnes/` etc.). Non-members who open a show page are sent to the front page; on the front page they see the shows, but no search, and a card opens the catalogue offer. |
+| `"catalogue"` | Members only: `/katalog/` (all shows and episodes, search across the archive, genre and decade filters) and the show guides (`/fleksnes/` etc.). Non-members who open a show page get the catalogue offer for that show (`/katalog/?serie=…`, with a link back to the episode they came from); on the front page they see the shows, but no search, and a card opens the catalogue offer. |
 
 Always free, whatever the setting: every episode page (public, in the sitemap, indexable) and the
 Christmas calendar. Acceptance test: open any episode address in a private window without paying, and
-the player shows (after the skippable screen below).
+the player shows (at once on the first episode a browser opens).
 
-Free-side nudges (only with `"catalogue"`, set in `config.js`):
-- `memberIntro: 5`: before the player, non-members see "Denne siden er gratis. Betal for å se hele
-  Retroarkivet-katalogen", skippable after 5 seconds. Members never see it. If the membership check is
-  slow (2.5 s) or fails, the player shows.
-- `freeLoginFrom: 2`: from the second different episode a browser opens, a free e-mail login is asked
-  for (no payment). The first episode a browser opens, such as the one an ad links to, never needs a login.
+Free-side funnel (only with `"catalogue"`, set in `config.js`; changed 7 Dec 2026 to cut friction):
+1. **First episode** a browser opens (such as the one an ad links to): the player shows at once, with one
+   line under it: "Denne siden er gratis. Betal for å se hele Retroarkivet-katalogen …".
+2. **Second different episode** (`freeLoginFrom: 2`): "Se videre gratis": "Fortsett med Google" or an
+   e-mail address, plus the unticked newsletter box. The e-mail unlocks at once (`retro.unlocked` in local
+   storage, strictly necessary for this rule) and a login link is sent in the background, so nobody has to
+   leave for their inbox. The newsletter is never a condition (GDPR art. 7(4), markedsføringsloven § 15).
+3. **Welcome** ("Du er inne"), after the e-mail or when coming back from Google or the link: "Se episoden ▶"
+   and "Se hva katalogen gir deg". Members coming back go straight to the player.
+4. **Later episodes** (`memberIntro: 5`): non-members see "Denne siden er gratis. Betal for å se hele
+   Retroarkivet-katalogen", skippable after 5 seconds. Members never see it. If the membership check is
+   slow (2.5 s) or fails, the player shows.
 - On children's shows and the Christmas calendar these screens start with "Til de voksne:".
+- Events for the funnel: `free_login_shown`, `login_start` (Google), `login_email_sent`, `free_unlock`,
+  `login_done`, `welcome_shown`, `catalogue_nudge_click` (`from`: first_episode / welcome),
+  `member_intro_shown`, `member_intro_skipped`, `catalogue_offer_shown`, `checkout_start`, `checkout_done`.
+  None carries the episode list.
 
 **The owner chose this with a known risk.** The legal note's fixed line is that a visitor who doesn't
 pay can still *find* and play any episode; it recommended a free plain list of episodes per show. The
-owner chose instead to send non-members from show pages to the front page with no free list (asked
+owner chose instead to send non-members from show pages away (now to the catalogue offer) with no free list (asked
 twice, 7 Dec 2026). Non-members then reach episodes only through Google, ads and shared links. The
 legal note warns that a free route that exists only on paper can make the fee, in substance, a price
 for access (åvl § 22(1)(c), markedsføringsloven, Stripe's rules). Adding a plain list later is small:
@@ -187,7 +197,7 @@ Catalogue model (`scope: "catalogue"`, same day):
 | 7 | Logged out | First episode | Skippable screen ("Denne siden er gratis …"), button enabled after 5 s, then NRK's player |
 | 8 | Logged out | Second episode | Free login screen (e-mail form), no player until login |
 | 9 | Logged out | First episode again | Screen, not login: the first episode stays free |
-| 10 | Logged out | `/fleksnes/`, `/pelle-parafin/` | Sent to the front page |
+| 10 | Logged out | `/fleksnes/`, `/pelle-parafin/` | Sent to the front page (since 7 Dec: to the catalogue offer for the show) |
 | 11 | Logged out | Front page | "Denne siden er gratis …" line, "Søk i hele katalogen" instead of search, cards open `/katalog/?serie=…` |
 | 12 | Logged out | `/katalog/?serie=fleksnes` | Offer naming Fleksnes, price, the legal line, "not affiliated with NRK" |
 | 13 | Logged out | Children's episode, Christmas calendar door | Screens start with "Til de voksne:" |

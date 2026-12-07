@@ -606,7 +606,15 @@ body.modal-open { overflow: hidden; }
 .paywall-note a { color: var(--mustard); }
 .paywall-form { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .8rem; width: min(100%, 460px); }
 .paywall-form input { flex: 1 1 200px; padding: .6rem .9rem; border-radius: 999px; border: 2px solid transparent; font: inherit; }
-@media (max-width: 520px) { .paywall p:not(.paywall-eyebrow) { display: none; } .paywall .btn { padding: .55rem 1rem; } }
+@media (max-width: 520px) { .paywall p:not(.paywall-eyebrow):not(.login-error) { display: none; } .paywall .btn { padding: .55rem 1rem; } }
+/* On a phone the free step needs more room than a 16:9 screen gives: let the screen grow while it shows. */
+@media (max-width: 720px) {
+  .cabinet-screen:has(.paywall) { aspect-ratio: auto; min-height: 56vw; }
+  .cabinet-screen:has(.paywall) .player-slot { position: static; }
+  .cabinet-screen:has(.paywall) .paywall { position: static; min-height: 56vw; }
+}
+.catalogue-line { margin: .8rem .4rem 0; font-size: .95rem; color: var(--paper); text-align: center; }
+.catalogue-line a { color: var(--mustard); font-weight: 700; }
 
 /* Login box: "Fortsett med Google" first, then an e-mail link (in the player and on /medlem/) */
 .login-box { display: grid; gap: .55rem; width: min(100%, 440px); margin: 1rem 0; }
@@ -648,3 +656,4 @@ body.modal-open { overflow: hidden; }
 .member-account { margin-top: 2rem; color: var(--ink-soft); }
 .member-legal { margin-top: 2rem; font-size: .9rem; color: var(--ink-soft); }
 .link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--rust); text-decoration: underline; cursor: pointer; }
+.link-back { color: var(--rust); font-weight: 600; }

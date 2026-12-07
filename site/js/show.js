@@ -11,10 +11,17 @@
   }
 
   // With the catalogue locked (config.membership.scope = "catalogue"), the show guide is for
-  // members; everyone else goes back to the front page (owner's decision 7 Dec 2026). Episode
-  // pages themselves stay free and are never checked.
+  // members; everyone else gets the catalogue offer for this show, so links from episode pages
+  // ("Alle episodene", the breadcrumb) are not a dead end (owner's decision 7 Dec 2026, funnel
+  // change the same day). Episode pages themselves stay free and are never checked.
+  let offer = `${R.root || "./"}katalog/?serie=${encodeURIComponent(slug)}`;
+  // Remember the episode the visitor came from, so the offer can link back to it.
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin === location.origin && /^\/[^/]+\/[^/]+\/$/.test(ref.pathname)) offer += `&fra=${encodeURIComponent(ref.pathname)}`;
+  } catch { /* no referrer */ }
   if (R.catalogueLocked()) {
-    if (!R.hasSession()) return location.replace(R.root || "./");
+    if (!R.hasSession()) return location.replace(offer);
     app.innerHTML = `<div class="wrap empty-page"><p class="lead">Laster …</p></div>`;
     R.whenMember().then((m) => m.status()).then((st) => {
       if (st.active) return render();
@@ -22,7 +29,7 @@
         app.innerHTML = `<div class="wrap empty-page"><p class="lead">Fikk ikke kontakt med medlemsserveren. Last siden på nytt om litt.</p></div>`;
         return;
       }
-      location.replace(R.root || "./");
+      location.replace(offer);
     });
     return;
   }
