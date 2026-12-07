@@ -90,7 +90,12 @@
     });
   }
 
+  // Nothing can be bought until the seller details required by law are filled in (config.seller).
+  const seller = (window.RETRO_CONFIG || {}).seller || {};
+  const canSell = !!(seller.name && seller.address);
+
   function planCards(st) {
+    if (!canSell) return `<p class="member-msg member-msg-info">Medlemskap kan kjøpes snart. Du kan allerede logge inn og melde deg på nyhetsbrevet.</p>`;
     const chosen = sessionStorage.getItem("retro.plan");
     const hasPass = st.membership && st.membership.kind === "pass" && st.active;
     const list = hasPass ? M.plans.filter((p) => p.key.startsWith("pass_")) : M.plans;

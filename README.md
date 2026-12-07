@@ -54,4 +54,6 @@ Set `posthogKey` in `site/js/config.js`.
 
 - Videos are only embedded through NRK's player, never downloaded or re-hosted.
 - NRK branding stays visible, and every episode links back to NRK TV.
-- The site says clearly that it is not affiliated with NRK, and is non-commercial.
+- The site says clearly that it is not affiliated with NRK. Episodes are always free; the optional
+  membership pays for Retroarkivet's own catalogue and features, never for access to episodes
+  (see docs/payments.md).

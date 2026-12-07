@@ -42,6 +42,15 @@ window.RETRO_CONFIG = {
         vipps: false,
       },
 
+  // Seller details, required by law on the site before anything is sold (ehandelsloven § 8,
+  // angrerettloven § 8). Shown on /vilkar/. While name or address is empty, the plans on /medlem/
+  // show "kommer snart" and nothing can be bought. The owner fills these in.
+  seller: {
+    name: "",      // full name
+    address: "",   // street address, postcode and town
+    email: "hei@retroarkivet.no",
+  },
+
   // What the membership page offers. Prices set by the owner 7 Dec 2026: 49 kr / 399 kr.
   // The amount actually charged comes from the Stripe price set for each plan, not from here.
   plans: [
