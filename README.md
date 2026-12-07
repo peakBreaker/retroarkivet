@@ -52,6 +52,11 @@ browser, and PostHog counts visitors and sessions with a daily anonymous hash on
 The project setting **Enable cookieless tracking** (Settings > Project > Web analytics) must stay on,
 or PostHog throws the events away. Set `posthogKey` in `site/js/config.js`.
 
+Kept small on purpose, after a legal check (Dec 2026) and because half the catalogue is children's TV:
+page views, page leaves and our own named events only. Autocapture, heatmaps, web vitals, session
+recording and surveys are off, `person_profiles` is `"never"`, and nothing may call `identify()`.
+If you change any of that, update `/personvern/` in the same push.
+
 - Off on localhost. To test locally, add `?analytics=local` to each URL; those events carry
   `environment = local`, so filter them out of reports.
 - `/ikke-spor/` turns tracking off in one browser (for the owner and testers). It stores one
