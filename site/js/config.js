@@ -23,7 +23,8 @@ window.RETRO_CONFIG = {
   //   memberIntro   – seconds of skippable membership screen before the player (0 = off)
   //   freeLoginFrom – the Nth different episode needs a free e-mail login (0 = off); the first never does
   // Everything is off while supabaseUrl is empty. The key is Supabase's public "anon"/publishable key.
-  // On localhost the Supabase project runs with Stripe TEST keys, so the live site is unaffected.
+  // On localhost the test Supabase project runs with Stripe TEST keys; the live site uses its own
+  // project (retroarkivet-live) with Stripe LIVE keys, set as Supabase secrets by the owner.
   membership: /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
     ? {
         scope: "catalogue",
@@ -34,11 +35,12 @@ window.RETRO_CONFIG = {
         vipps: false, // true once Stripe has turned on Vipps for the account
       }
     : {
-        scope: "none",
+        // Live (owner said go live 7 Dec 2026): Supabase project retroarkivet-live, Stripe live mode.
+        scope: "catalogue",
         memberIntro: 5,
         freeLoginFrom: 2,
-        supabaseUrl: "",
-        supabaseKey: "",
+        supabaseUrl: "https://iabhpjpjouvhgxbxbomh.supabase.co",
+        supabaseKey: "sb_publishable_4CSBAXy5fjOLkHSZ3l7Bng_m0lUZjqm",
         vipps: false,
       },
 
