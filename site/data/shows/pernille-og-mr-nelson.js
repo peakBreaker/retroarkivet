@@ -5,6 +5,7 @@
  "title": "Pernille og Mr. Nelson",
  "description": "Dukketeater om Pernille og Mr. Nelson. Ved Ragne Tangen.",
  "image": "https://gfx.nrk.no/GRacnv6N9grTDw0JtMujeAqAuJ31Tp9jUWKUmzTQT5Kg",
+ "thumb": "https://gfx.nrk.no/GRacnv6N9grTDw0JtMujeAshxHEmCwgOoWKUmzTQT5Kg",
  "backdrop": "https://gfx.nrk.no/O5Vb4mUPVn8TAB_aNpaXsQUlsOGeFQNNC-WkMC3KysxA",
  "logo": null,
  "years": [

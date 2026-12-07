@@ -5,6 +5,7 @@
  "title": "Med Monsen på villspor",
  "description": "Lars Monsen skal på villspor igjen, men denne gangen ikke alene. Hvem gjesten er, vet han først når han tar av seg bindet for øynene og turen starter.",
  "image": "https://gfx.nrk.no/_08IuzDkSs_wjVHN87TBcAxJXl9yhslYumXYg74ZkHRA",
+ "thumb": "https://gfx.nrk.no/_08IuzDkSs_wjVHN87TBcAbl3xqncPtwKmXYg74ZkHRA",
  "backdrop": "https://gfx.nrk.no/vW-kPtfvCXGxrOR2kvxkuAbn1gPxdn0xZxfJOj3NMGHQ",
  "logo": "https://gfx.nrk.no/RP8y_LMovvXPTFyt_A9qLwetd1FTNXMfRnlxujMzrjPw",
  "years": [

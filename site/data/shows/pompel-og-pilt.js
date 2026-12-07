@@ -5,6 +5,7 @@
  "title": "Pompel og pilt - Reparatørene kommer",
  "description": "Det er bedre med to reparatører enn med ingen reparatører! Et gjensyn med reparatørene Pompel og Pilt, Gorgon vaktmester, Moffedillen og Migrantene.",
  "image": "https://gfx.nrk.no/vPYytfnLGllilhoKAAWVYAz73fpdrReNVoPWDRztdLog",
+ "thumb": "https://gfx.nrk.no/vPYytfnLGllilhoKAAWVYA9NB0ojpOjjtoPWDRztdLog",
  "backdrop": "https://gfx.nrk.no/MP-zseyOI2L0NHqFM1Ym2ADTLZdf_TKxqofTqerJStHQ",
  "logo": null,
  "years": [

@@ -5,6 +5,7 @@
  "title": "Tur-retur med Titten Tei",
  "description": "Barneprogram med Titten Tei og sjonkel Rolf.",
  "image": "https://gfx.nrk.no/XRsPCti-tUh4s38Y2aJl2QwLCdTDuslgFVSdmnQ7vZ7A",
+ "thumb": "https://gfx.nrk.no/XRsPCti-tUh4s38Y2aJl2QfHBI6aR-5RhVSdmnQ7vZ7A",
  "backdrop": null,
  "logo": null,
  "years": [

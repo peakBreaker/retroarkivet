@@ -5,6 +5,7 @@
  "title": "Kjære kollega!",
  "description": "Rolv Wesenlund snakker med kolleger i underholdningsbransjen. Regi: Bo Hermansson.",
  "image": "https://gfx.nrk.no/0gIvGaIMbAMNUKI1BTyU6AoaqT6mc6oD1jEsVbEd34wA",
+ "thumb": "https://gfx.nrk.no/0gIvGaIMbAMNUKI1BTyU6AqQFuxE6Ey_djEsVbEd34wA",
  "backdrop": null,
  "logo": null,
  "years": [

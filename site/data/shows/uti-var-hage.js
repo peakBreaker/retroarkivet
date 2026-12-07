@@ -5,6 +5,7 @@
  "title": "Uti vår hage",
  "description": "Novellefilmene i denne serien handler lite om hagearbeid, men mye om hva tre lystige hjerner kan finne på når de kommer sammen.",
  "image": "https://gfx.nrk.no/NN7g-8BNGMy78bsxftlNZwU6hwpMQcfeXRdkLI22DRQg",
+ "thumb": "https://gfx.nrk.no/NN7g-8BNGMy78bsxftlNZwo0T7rXw4F5nRdkLI22DRQg",
  "backdrop": "https://gfx.nrk.no/PUWodpihXe7S4pkh8Cfl9ABXAhlCBReHjR6Agj17Hr9Q",
  "logo": "https://gfx.nrk.no/-IFu8THJJ1ThR58UX-sRJweB6UMNndRpHlb2mTaLwy0A",
  "years": [

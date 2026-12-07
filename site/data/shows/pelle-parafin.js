@@ -5,6 +5,7 @@
  "title": "Pelle Parafins Bøljeband",
  "description": "Serie av og med Tramteatret. Her møter vi blant andre Ragna Rekkverk, Frida Frosk, Leon Latex og tyvene Randi og Ronny.",
  "image": "https://gfx.nrk.no/x2u3Mo926uYPF8Do2CFd7wP4jvdjK4jaVZPg72-13yQA",
+ "thumb": "https://gfx.nrk.no/x2u3Mo926uYPF8Do2CFd7wkOiBxhSk7JhZPg72-13yQA",
  "backdrop": "https://gfx.nrk.no/Q9O3GWKLvEnGPfeRPWM8ew6Gp7scEAaNxrHeIIGk1TJw",
  "logo": null,
  "years": [

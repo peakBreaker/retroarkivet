@@ -5,6 +5,7 @@
  "title": "Det var det året ...",
  "description": "Hvilke bilder og stemninger oppstår i hodet ved ulike årstall? Serie som tar tidsånden på pulsen. Ved programleder Bård Gudmund Hansen.",
  "image": "https://gfx.nrk.no/5hl4wiEBO56gfGgBCjSCigoUyjiTr9Pd7W3OGo3IUhOg",
+ "thumb": "https://gfx.nrk.no/5hl4wiEBO56gfGgBCjSCigAAH7cL3rHVHW3OGo3IUhOg",
  "backdrop": null,
  "logo": null,
  "years": [

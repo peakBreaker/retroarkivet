@@ -5,6 +5,7 @@
  "title": "Lille Lørdag",
  "description": "Rugla påmmfri, Thomas-André og \"Myke minutter\". Bård Tufte Johansen og Harald Eias genierklærte og kultforklarte TV-debut.",
  "image": "https://gfx.nrk.no/x4aosxm8qmxvmLOz1SbQGAsA63ocuzTxGKACuxQJ5BGg",
+ "thumb": "https://gfx.nrk.no/x4aosxm8qmxvmLOz1SbQGAQtRy78XeTzqKACuxQJ5BGg",
  "backdrop": "https://gfx.nrk.no/LeypkzmarnIahVxjtO48bwMpzKNa86mcH3mOeelg_JmQ",
  "logo": "https://gfx.nrk.no/_FiHPQqPuNOAlY0tgPb-ZQpBEw3ZlJyjhWk5JSHAPFhg",
  "years": [

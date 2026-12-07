@@ -5,6 +5,7 @@
  "title": "Jul i Blåfjell",
  "description": "Endelig er blånissene tilbake! De våkner fra dvalen og gjør seg klar til julaften, når den store stjerna skal skinne.",
  "image": "https://gfx.nrk.no/X5czxIn3h9fAVvKdrEUtYwIqtvLGSWaH-shjX5M53gnQ",
+ "thumb": "https://gfx.nrk.no/X5czxIn3h9fAVvKdrEUtYwTxoNe1fhq_OshjX5M53gnQ",
  "backdrop": "https://gfx.nrk.no/W2lGH7SoI7FzpaJPr4i8cwmLkPXAzsnyp6rvQrBtjPXg",
  "logo": "https://gfx.nrk.no/w1NJuXIIur3nsJRgO3rhTA2YOigY2RBHDQcHXmZFq0zw",
  "years": [

@@ -5,6 +5,7 @@
  "title": "Jul i Svingen",
  "description": "Det skjer mye i Svingen i desember, både vanlige juleforberedelser og mer uvanlige aktiviteter, ofte igangsatt av en barnslig pappa.",
  "image": "https://gfx.nrk.no/yhUILgVsr0fja2V4bNlPDgTe5mwCRCUrixmnXkpjhJzQ",
+ "thumb": "https://gfx.nrk.no/yhUILgVsr0fja2V4bNlPDgscF75Ur4AoexmnXkpjhJzQ",
  "backdrop": "https://gfx.nrk.no/u0aws7JwqUkMI0aTcqYM3wF3UTtE8uZOFj6Ok_z9S7dg",
  "logo": "https://gfx.nrk.no/1_T8aX5s7Spm_hCQBdn2WgwIAQuKnNOCXk9fIQ1qXfEw",
  "years": [

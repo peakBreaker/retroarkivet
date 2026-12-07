@@ -5,6 +5,7 @@
  "title": "Kanutten",
  "description": "Kanutten er nysgjerrig, forundret, vet ingenting, kan ingenting. Så møter hun gatemusikanten Romeo Clive. Med Anne-Cath. Vestly og Alf Prøysen.",
  "image": "https://gfx.nrk.no/eCGiA9dFddNrETV1PAU8Egt3uTHs-BLJsJqFbUDrKfgw",
+ "thumb": "https://gfx.nrk.no/eCGiA9dFddNrETV1PAU8EgiNZhLkdLIocJqFbUDrKfgw",
  "backdrop": "https://gfx.nrk.no/H-YyeAFHS989kFTUv8YCXQQWMSu45HkAtw5_1ioI-csg",
  "logo": null,
  "years": [

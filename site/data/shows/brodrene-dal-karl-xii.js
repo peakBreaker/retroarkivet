@@ -5,6 +5,7 @@
  "title": "Brødrene Dal og mysteriet om Karl XIIs gamasjer",
  "description": "Av og med Lars Mjøen, Knut Lystad og Trond Kirkvaag. Brødrene må spore opp Karl XIIs gamasjer for å unngå at Norge må tilbake i union med Sverige.",
  "image": "https://gfx.nrk.no/wAtQw3QH43ERQVJf_dbosQ3KAUj9FETXCfIggwAHiuOA",
+ "thumb": "https://gfx.nrk.no/wAtQw3QH43ERQVJf_dbosQpEjX-DeMwS6fIggwAHiuOA",
  "backdrop": "https://gfx.nrk.no/3lh3AJAq3vNLTlccNtbtbgBToa-ZKyEqgF3aT8Wd8ftQ",
  "logo": "https://gfx.nrk.no/6tPd1ruo03zuqNuQmEkw2Qg8IvSx6vIG_9KgBMk7GUvw",
  "years": [

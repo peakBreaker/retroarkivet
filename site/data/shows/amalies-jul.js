@@ -5,6 +5,7 @@
  "title": "Amalies jul",
  "description": "Klarer Nisseungen å nisse nok nissestreker og nissegleder før den store prøven på Månetoppen? Og vil det komme menneskefolk i det store huset?",
  "image": "https://gfx.nrk.no/v1NomzGvmO8nddFMQw9EbQHcAZCO8sFf6YVMXv6licaw",
+ "thumb": "https://gfx.nrk.no/v1NomzGvmO8nddFMQw9EbQ_yN4eRhwOxWYVMXv6licaw",
  "backdrop": "https://gfx.nrk.no/VOtH8aqThgX5VjHfcIYtgwyryMamgDh8p365nwQk-dQw",
  "logo": "https://gfx.nrk.no/TxLQnKu0PCfYIAbVwhK8twep9mH1sSpRfmfmIVIzFSug",
  "years": [

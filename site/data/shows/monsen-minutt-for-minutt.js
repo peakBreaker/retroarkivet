@@ -5,6 +5,7 @@
  "title": "Monsen minutt for minutt",
  "description": "Lars Monsen og NRK sender fjellturer minutt for minutt. Gjennom fire sommeruker går Monsen over Hardangervidda, gjennom Jotunheimen, i Vesterålen og til indre Troms. Bli med på sakte-tv med fjellstøvler på!",
  "image": "https://gfx.nrk.no/WC8qaCtLd2bkdwchPEkkTArUbGUch7eRH13p0KkMGs2A",
+ "thumb": "https://gfx.nrk.no/WC8qaCtLd2bkdwchPEkkTAP0p1qzDnWA313p0KkMGs2A",
  "backdrop": "https://gfx.nrk.no/WC8qaCtLd2bkdwchPEkkTArUbGUch7eRH13p0KkMGs2A",
  "logo": null,
  "years": [

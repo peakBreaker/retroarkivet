@@ -5,6 +5,7 @@
  "title": "H.M. Kongens nyttårstale",
  "description": "",
  "image": "https://gfx.nrk.no/ltsQJJTwM9s8J5tmPWrzkgb9sAPfGLyhC4hxGZEx5myw",
+ "thumb": "https://gfx.nrk.no/ltsQJJTwM9s8J5tmPWrzkgcN29F3X03DK4hxGZEx5myw",
  "backdrop": null,
  "logo": "https://gfx.nrk.no/81psUxG9ju3BdC2sS0xX2wkw_nC-rO3z5CDqZrFWbTug",
  "years": [

@@ -5,6 +5,7 @@
  "title": "Jul på Månetoppen",
  "description": "Kan rødnissene og blånissene bli enige slik at Den store stjerna kan skinne for nisser og folk med alle slags luefarger?",
  "image": "https://gfx.nrk.no/tMbAPU7T0Pm4XwCWY5q2JQsBTmWxRnBrwZ9BgsiZcQ7g",
+ "thumb": "https://gfx.nrk.no/tMbAPU7T0Pm4XwCWY5q2JQVHKMiTZW6jwZ9BgsiZcQ7g",
  "backdrop": "https://gfx.nrk.no/QbathfPry6OzlftnsrVJMwKXVuySpDJUIgDfGTXZXaAA",
  "logo": "https://gfx.nrk.no/O-lQJc90HSeZyBqGEhE3iwvmmaQEz6UolxYm9o1CVPHw",
  "years": [

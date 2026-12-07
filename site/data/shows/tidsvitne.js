@@ -5,6 +5,7 @@
  "title": "Tidsvitne",
  "description": "Hendelser og fenomener fra vår felles historie.",
  "image": "https://gfx.nrk.no/pz_Bs1kmBBBthTWgQtcdiw-L-EqKoE0XPPYBJvlLNd4w",
+ "thumb": "https://gfx.nrk.no/pz_Bs1kmBBBthTWgQtcdiws2ixVanK3bvPYBJvlLNd4w",
  "backdrop": "https://gfx.nrk.no/t3i-f6mN0ohyUK_NEs870A2znvwGMFNB6UDRN7k_cekg",
  "logo": null,
  "years": [

@@ -5,6 +5,7 @@
  "title": "Hurtigruten minutt for minutt",
  "description": "Helt siden 1893 har passasjerer reist langs Norskekysten med Hurtigruten. Turen blir kalt \"Verdens vakreste sjøreise\". Nå kan alle reise med - samtidig - i verdens lengste TV-program! Spektakulære fjorder, midnattsol og ekte norsk natur danner rammen rundt den fem og et halvt døgn lange turen fra Bergen til Kirkenes. Vi sender hele turen, direkte, minutt for minutt i 134 timer!",
  "image": "https://gfx.nrk.no/rofUXy01X1ZIpUBpaDnjrwp7IbBKD_pAmZV6ogitFyiQ",
+ "thumb": "https://gfx.nrk.no/rofUXy01X1ZIpUBpaDnjrw0MoWW-C-0OuZV6ogitFyiQ",
  "backdrop": "https://gfx.nrk.no/rofUXy01X1ZIpUBpaDnjrwp7IbBKD_pAmZV6ogitFyiQ",
  "logo": null,
  "years": [

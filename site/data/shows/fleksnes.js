@@ -5,6 +5,7 @@
  "title": "Fleksnes",
  "description": "Marve Almar Fleksnes, spilt av Rolv Wesenlund, er en påståelig og egenrådig mann som jukser og drar en hvit løgn når han finner det hensiktsmessig.",
  "image": "https://gfx.nrk.no/Vol1OnZQbsDzKZjTmySzSgw6uZY5ddrt6-6nvRB8nr1Q",
+ "thumb": "https://gfx.nrk.no/Vol1OnZQbsDzKZjTmySzSg87eLxypIXyy-6nvRB8nr1Q",
  "backdrop": "https://gfx.nrk.no/li6HIwJA2t9JhDdsF5Yk-Ad848BKuwmR1yZ-vRBDAr9w",
  "logo": "https://gfx.nrk.no/PA7IYW5YqhnANseDQla81Qx8iQOrVwf6sYApZ67XvCCA",
  "years": [

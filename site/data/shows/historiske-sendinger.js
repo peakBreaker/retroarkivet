@@ -5,6 +5,7 @@
  "title": "Historiske sendinger",
  "description": "Ekstrasendinger, valgnetter, kongelige øyeblikk og store TV-kvelder fra NRK-arkivet, fra Berlinmuren i 1964 til 11. september 2001.",
  "image": "https://gfx.nrk.no/XnMkU7-329jFPlKLRpdckwYunVM_jcYflcbB8pLuwzMg",
+ "thumb": "https://gfx.nrk.no/XnMkU7-329jFPlKLRpdckwzqTXJwA36_xcbB8pLuwzMg",
  "backdrop": null,
  "logo": null,
  "years": [

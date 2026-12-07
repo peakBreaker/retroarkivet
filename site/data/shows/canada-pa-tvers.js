@@ -5,6 +5,7 @@
  "title": "Canada på tvers",
  "description": "8252 kilometer. 947 dager. Ekstreme temperaturer og ville dyr. Lars Monsen fikk den perfekte utfordringen i et av klodens mest øde villmarksområder.",
  "image": "https://gfx.nrk.no/3pr7nHTy9fMIO6VWj5eosgahOYiv10aDqYrXd2O1Am5w",
+ "thumb": "https://gfx.nrk.no/3pr7nHTy9fMIO6VWj5eosgOfomU65aJsSYrXd2O1Am5w",
  "backdrop": "https://gfx.nrk.no/XqMdESbuB_yqmmjVWbVSjA1Mu4OckCsQarmU08ZJ6SEg",
  "logo": "https://gfx.nrk.no/W9m85cGql_jvIvVZD_s4DwzbarnWEqurfIBAG2NDBQbA",
  "years": [

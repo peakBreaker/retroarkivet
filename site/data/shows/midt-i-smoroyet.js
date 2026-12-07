@@ -5,6 +5,7 @@
  "title": "Midt i smørøyet",
  "description": "Programserie for og med 10-14-åringer som tar opp ulike aktuelle temaer.",
  "image": "https://gfx.nrk.no/ZqosKLTo8Z0jFGhrAxYhBguqxy_uVRTEu_t_HMHnRbDw",
+ "thumb": "https://gfx.nrk.no/ZqosKLTo8Z0jFGhrAxYhBg5ESvUEUz1Y2_t_HMHnRbDw",
  "backdrop": null,
  "logo": "https://gfx.nrk.no/vt0UiD3429_W4txmeiOD4AXIEKje0NUeWgAfZTOI6uZw",
  "years": [

@@ -5,6 +5,7 @@
  "title": "Jul i Skomakergata",
  "description": "Husker du Jens Petrus, Tøfflus og bakermester Snipp? Det nærmer seg jul, hver dag blir det én nellikspiker mindre på appelsinen.",
  "image": "https://gfx.nrk.no/v3CzGkKmEcOAEwBOI0TiswDeFRDsT74F2PLFvrPq962g",
+ "thumb": "https://gfx.nrk.no/v3CzGkKmEcOAEwBOI0TiswxtqkVS3my7KPLFvrPq962g",
  "backdrop": "https://gfx.nrk.no/lenHH06IIOo7lFQLVW9LbAMWAbU3rV8EdCssux83Ys7A",
  "logo": "https://gfx.nrk.no/xgE4auS633KE2HzaMZ1xogEA5VWUQY_-XJutBGUmUL1w",
  "years": [

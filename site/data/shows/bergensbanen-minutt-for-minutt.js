@@ -5,6 +5,7 @@
  "title": "Bergensbanen minutt for minutt",
  "description": "Hele togturen fra Bergen til Oslo, sju timer fra førerhuset. Sendingen som startet sakte-TV-bølgen.",
  "image": "https://gfx.nrk.no/7sBs92JpuOXZfI7d3izeVwAESsLCbD0HNfklOF6flmmA",
+ "thumb": "https://gfx.nrk.no/7sBs92JpuOXZfI7d3izeVwqdQe0HraS41fklOF6flmmA",
  "backdrop": null,
  "logo": null,
  "years": [

@@ -5,6 +5,7 @@
  "title": "Vestavind",
  "description": "Vi befinner oss i etterkrigstiden og besøker det lille stedet Lovranger på Vestlandet. En dramatisert slektshistorie fra et samfunn i endring.",
  "image": "https://gfx.nrk.no/HHYo5NpbHWuQhZKTgAa9Iwr4nmf0wMtO9KtF163wXEYw",
+ "thumb": "https://gfx.nrk.no/HHYo5NpbHWuQhZKTgAa9IwlmGxUQDtQsxKtF163wXEYw",
  "backdrop": "https://gfx.nrk.no/VzKIOisYHDouMQX8t07sfQA8oxGAc4g5hUP7TBtpNFsg",
  "logo": null,
  "years": [

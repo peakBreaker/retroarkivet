@@ -5,6 +5,7 @@
  "title": "Halvsju",
  "description": "For dere mellom 10 og 14 – og for resten av familien også, kanskje.",
  "image": "https://gfx.nrk.no/IdAryglYHfLD-MHwhK8U9g4LLrWttxwohT5_49P7caIw",
+ "thumb": "https://gfx.nrk.no/IdAryglYHfLD-MHwhK8U9gtKZ5Qj1tSmNT5_49P7caIw",
  "backdrop": null,
  "logo": "https://gfx.nrk.no/1t5ToTXNNMTUcYtVZ_B7GAUvo7plEIwKJ3QkXE__2tvQ",
  "years": [

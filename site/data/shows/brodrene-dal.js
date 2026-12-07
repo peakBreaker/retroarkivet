@@ -5,6 +5,7 @@
  "title": "Brødrene Dal",
  "description": "Tre serier fra KLM: Brødrene Dal og professor Drøvels hemmelighet, Brødrene Dal og spektralsteinene og Brødrene Dal og legenden om Atlant-is. Av og med Lars Mjøen, Knut Lystad og Trond Kirkvaag.",
  "image": "https://gfx.nrk.no/Es21EEQQqO3uvTeAYb7BagRIgWje031fENMT9HLysjSg",
+ "thumb": "https://gfx.nrk.no/Es21EEQQqO3uvTeAYb7BagffkHG3Zlu0YNMT9HLysjSg",
  "backdrop": "https://gfx.nrk.no/QsLZ_dvazTK7MC-bwanoGgs0gtZL2LHLnvc7DFOe_jVQ",
  "logo": "https://gfx.nrk.no/WDcC6_hmTmRK1LVgDn1d0gvkSTi7gNvtxTQFjEb5bv3Q",
  "years": [

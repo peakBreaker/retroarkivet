@@ -5,6 +5,7 @@
  "title": "Blindpassasjer",
  "description": "Mens mannskapet på stjerneskipet Marco Polo ligger i hypersøvn, oppdager datamaskinene at de ikke er alene. Det er en blindpassasjer ombord. Norsk science fiction fra 1978 av Bing & Bringsværd.",
  "image": "https://gfx.nrk.no/hNs_to4s1iVv5lGSWcFvEAYNhUcQ3MVaVZ4Oeej4_-hA",
+ "thumb": "https://gfx.nrk.no/hNs_to4s1iVv5lGSWcFvEAXcbzf8jPd2FZ4Oeej4_-hA",
  "backdrop": "https://gfx.nrk.no/zD8XORdWeDoED609iJMWsQtZYgmojmO-0xq775oXZ9vg",
  "logo": "https://gfx.nrk.no/gGssTD-rLADeUfERBhMbMwwCIG6cr8INims7H614h-Dw",
  "years": [

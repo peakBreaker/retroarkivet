@@ -5,6 +5,7 @@
  "title": "Pelle Politibil",
  "description": "Pelle er, i tillegg til å være liten, en meget spesiell politibil. Han kan nemlig snakke! Av Åge Magnussen. Fortalt av Lars Andreas Larssen.",
  "image": "https://gfx.nrk.no/Yib02gC4rBhxuPxrusEiowoy29nxy7qo6I-kPv7z7fgA",
+ "thumb": "https://gfx.nrk.no/Yib02gC4rBhxuPxrusEiowXPel6xwgf3WI-kPv7z7fgA",
  "backdrop": "https://gfx.nrk.no/KfyuLqfvFNBx00vxHqWKJAM3few6duAQjk34b-eA_L8w",
  "logo": "https://gfx.nrk.no/2knHjROZVVxXMIJ6RU5CBg4JE5yrc75RmBVnumDRYzkw",
  "years": [

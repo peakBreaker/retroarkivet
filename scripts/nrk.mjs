@@ -107,6 +107,8 @@ function showFrom({ slug, nrkId, head, rawSeasons, seasons }) {
     title: head.titles?.title ?? nrkId,
     description: head.titles?.subtitle ?? "",
     image: pickImage(head.image, 1920) ?? seasons[0]?.episodes[0]?.imageLarge ?? null,
+    // A small version of the same picture, for cards and the front page's poster wall.
+    thumb: pickImage(head.image, 600) ?? seasons[0]?.episodes[0]?.image ?? null,
     backdrop: pickImage(rawSeasons[0]?.backdropImage, 1920),
     logo: pickImage(head.logoImage, 1200),
     years: years.length ? [Math.min(...years), Math.max(...years)] : null,
@@ -163,6 +165,6 @@ export async function fetchCollection(cfg) {
     seasons.push({ number: index + 1, title: group.title, episodes });
   }
   const show = showFrom({ slug: cfg.slug, nrkId: null, head: { titles: { title: cfg.title, subtitle: cfg.description } }, rawSeasons: [], seasons });
-  if (cfg.image) show.image = cfg.image;
+  if (cfg.image) show.image = show.thumb = cfg.image;
   return show;
 }

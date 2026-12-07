@@ -5,6 +5,7 @@
  "title": "Et år på tur med Lars Monsen",
  "description": "Lars Monsen har vært på langtur og har tilbrakt et helt år nord for polarsirkelen i Norge, Sverige og Finland.",
  "image": "https://gfx.nrk.no/W_BpA4wlTjKLulvK9_F-wAo8PJDWsMrIZNW-WDl6texQ",
+ "thumb": "https://gfx.nrk.no/W_BpA4wlTjKLulvK9_F-wA-FZZu_q2iOpNW-WDl6texQ",
  "backdrop": "https://gfx.nrk.no/m8lbzuOJs7dM_QEIZPE31AQqhtv3yP2o9irop36otQKQ",
  "logo": "https://gfx.nrk.no/pnRuubXsVu6xpmHPysHCIAHgn9zxUC8-ZGm4dw4vq6gg",
  "years": [

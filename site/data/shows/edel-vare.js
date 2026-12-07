@@ -5,6 +5,7 @@
  "title": "Edel vare",
  "description": "Godbiter fra fjernsynsarkivet.",
  "image": "https://gfx.nrk.no/8ZwweK0PkiRTIYWYpRFeqwVtFSrXrV-Ot0YJppS0xPyA",
+ "thumb": "https://gfx.nrk.no/8ZwweK0PkiRTIYWYpRFeqwfdzWIIoqlOh0YJppS0xPyA",
  "backdrop": null,
  "logo": null,
  "years": [

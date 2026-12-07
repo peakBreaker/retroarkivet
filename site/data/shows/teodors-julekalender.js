@@ -5,6 +5,7 @@
  "title": "Teodors julekalender",
  "description": "Teodor og Eli bor i et lite hus i skogen. De synger og koser seg og får ofte besøk.",
  "image": "https://gfx.nrk.no/5vMnPOP4IFnR_i5rpgHQ0wHz9U725tA9fa2B7oL9WTaQ",
+ "thumb": "https://gfx.nrk.no/5vMnPOP4IFnR_i5rpgHQ0w_In8C5mPwpja2B7oL9WTaQ",
  "backdrop": "https://gfx.nrk.no/kjx2vzBORLHRy-WAZqDOXg1y-PwdA8CR4ZeHCA8tvAPA",
  "logo": "https://gfx.nrk.no/e4JheovEaVVTm0iG5ksCNg2f7Y2rGXtSNy8vkm6hlESA",
  "years": [

@@ -5,6 +5,7 @@
  "title": "Fredrikssons fabrikk",
  "description": "Vi følger en liten norsk klesfabrikk der den svenske sjefen har sine daglige disputter og episoder med sine late og streikelystne ansatte. Norsk-svensk komiserie med Magnus Härenstam, Brit-Elisabeth Haagensli, Geir Kvarme, Elsa Lystad, Anne Marie Ottersen og Aud Schønemann.",
  "image": "https://gfx.nrk.no/iGLn65vbi2p4uvgEEDootwub3YrnaYw10B-c-DnJdgGQ",
+ "thumb": "https://gfx.nrk.no/iGLn65vbi2p4uvgEEDootwkrrULWqHwXwB-c-DnJdgGQ",
  "backdrop": "https://gfx.nrk.no/GmRj6J2UmMoeYyOJNt29fAevBE4i9srGoZfrdMVtzckA",
  "logo": "https://gfx.nrk.no/3_zPSRakFPcJYRRwJQaTiwEq14HpWbBR2wWA-3To2Hew",
  "years": [

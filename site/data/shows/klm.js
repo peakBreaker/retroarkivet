@@ -5,6 +5,7 @@
  "title": "KLM",
  "description": "Humorprogram. Nesten bare tull og tøys med Kirkvaag, Lystad og Mjøen.",
  "image": "https://gfx.nrk.no/BiawKpOjcwrqEf52j9agSwZRxbiEBEBqrcywteZSKqzw",
+ "thumb": "https://gfx.nrk.no/BiawKpOjcwrqEf52j9agSwPPnQx5-jwzjcywteZSKqzw",
  "backdrop": "https://gfx.nrk.no/KVjj9YG6hgM6bS7SRPKJYgaTOY7a11ecmcNJ3VUQODYQ",
  "logo": "https://gfx.nrk.no/BanXnO5lteZ2MvhVSSFQCQHIJ-9ULjzf41LdFUP_Iojw",
  "years": [

@@ -5,6 +5,7 @@
  "title": "Vill, villere, Villaveien",
  "description": "Helsprø komiserie for barn om livet i et borettslag. Første gang sendt i \"Halvsju\" og \"Midt i smørøyet\".",
  "image": "https://gfx.nrk.no/g-vwF32dKEeib8NA9m94lwtftiWFtfELZ3AsFIsBnJYg",
+ "thumb": "https://gfx.nrk.no/g-vwF32dKEeib8NA9m94lwjoeRSnTdVRV3AsFIsBnJYg",
  "backdrop": "https://gfx.nrk.no/oBC9pbkhySpE1vw38_SR8wz9gdMzf6XKFSAM9E4d5TnQ",
  "logo": "https://gfx.nrk.no/JOF9Lvo5WL2LurgronSijQZzw9PAQQsyblgU94rvpVtw",
  "years": [

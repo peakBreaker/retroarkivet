@@ -5,6 +5,7 @@
  "title": "Monsen, Monsen og Mattis",
  "description": "Lars Monsen drar på ekspedisjoner i spektakulær villmark med broren og en kompis. Sammen jakter de på de aller beste naturopplevelsene.",
  "image": "https://gfx.nrk.no/D_Ta-9n0-wgRSdekptAVLgEX9KCXHyyGGKoHEpmFqxig",
+ "thumb": "https://gfx.nrk.no/D_Ta-9n0-wgRSdekptAVLgXYSI1Bn_u_SKoHEpmFqxig",
  "backdrop": "https://gfx.nrk.no/Mc5n1nuW4PdROCxQWr106wXgN2EnboCEWLVTELQVB8hw",
  "logo": "https://gfx.nrk.no/Sq5BcRiEEViDWgNNUc4-IAmcH0rJd82EvHOzJ5B3GV2g",
  "years": [

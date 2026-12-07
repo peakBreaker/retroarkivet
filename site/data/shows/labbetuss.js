@@ -5,6 +5,7 @@
  "title": "Labbetuss - Tre-fire-fem",
  "description": "Mye moro med Labbetuss. Et program for de minste.",
  "image": "https://gfx.nrk.no/nNm42qHPetCkqhCWvbN1fQbko5zdf_DitBZKsPUK53zw",
+ "thumb": "https://gfx.nrk.no/nNm42qHPetCkqhCWvbN1fQA-OvspUhVWxBZKsPUK53zw",
  "backdrop": "https://gfx.nrk.no/3TXIyPQlgUC4R9vAlyUAUADzAUdnNE3UUZvuZggzW9QA",
  "logo": null,
  "years": [

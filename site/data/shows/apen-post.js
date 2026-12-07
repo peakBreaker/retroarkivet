@@ -5,6 +5,7 @@
  "title": "Åpen post",
  "description": "Bård og Harald byr på talkshow med sketsjer, gjester, musikk, rollefigurer og mye moro.",
  "image": "https://gfx.nrk.no/4aIrxMcoEa9mx3hxOx_sjwRXTkQ8dYv09HaGciiYHvFw",
+ "thumb": "https://gfx.nrk.no/4aIrxMcoEa9mx3hxOx_sjw1j3UrZgOtjlHaGciiYHvFw",
  "backdrop": "https://gfx.nrk.no/L9uJgSZZVn4njAYdA-9sZg8aaqw4P1rcWIZcovgetxSw",
  "logo": null,
  "years": [

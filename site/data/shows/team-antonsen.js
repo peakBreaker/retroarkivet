@@ -5,6 +5,7 @@
  "title": "Team Antonsen",
  "description": "Norges tynneste tjukkas og hans team peker nese mot øvrigheta.",
  "image": "https://gfx.nrk.no/1RI3U7DVznEfNi-ijjV2IwqSm9oQvoRDNmZ2d56IJuyA",
+ "thumb": "https://gfx.nrk.no/1RI3U7DVznEfNi-ijjV2IwK2QGdSYcOVhmZ2d56IJuyA",
  "backdrop": "https://gfx.nrk.no/GX23CB25N4J7LM4xRWr7MgbleH5dFYQBf5VeraS3f8sA",
  "logo": "https://gfx.nrk.no/dMf-JseHlfWmEtqzyT3NjAqJr1-RE5SsUt3zGnbZzPqw",
  "years": [

@@ -5,6 +5,7 @@
  "title": "Monsen og hundene",
  "description": "Lars Monsen skal bli verdens beste hundekjører. Skal han bli best, krever det langsiktig jobbing. Han har gitt seg selv fem år på å bygge opp hundespann, støtteapparat og seg selv.",
  "image": "https://gfx.nrk.no/voHUJLH1ia8eUW0OnTSQtAUOD3485QTxjvj5NN2S6kSA",
+ "thumb": "https://gfx.nrk.no/voHUJLH1ia8eUW0OnTSQtAIFexiGnGrVzvj5NN2S6kSA",
  "backdrop": "https://gfx.nrk.no/tmZbmPE60i3MeblPlx0LrQeW8dg6nK579yn3Ray8Jr1Q",
  "logo": "https://gfx.nrk.no/0448Y2mSvYmiQL4sLp1t0QSrMiw8lFdqDchN04_ea3PA",
  "years": [

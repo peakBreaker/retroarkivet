@@ -5,6 +5,7 @@
  "title": "Kontorsjef Tangen",
  "description": "Fjernsynets første familieserie. Kontorsjef Tangen, hans frue og deres to håpefulle lever som andre norske borgere, selv om saken, som en av forfatterne uttalte, \"blir satt en smule på spissen\". Bias Bernhoft, Alf Hartmann og Bjørn Sand står for manuskript.",
  "image": "https://gfx.nrk.no/rT3l_gAtWtfiRhmFyb39LgmrMypQbPAj9Jm5WWcPKidg",
+ "thumb": "https://gfx.nrk.no/rT3l_gAtWtfiRhmFyb39Lg_8gxDSUCpNVJm5WWcPKidg",
  "backdrop": "https://gfx.nrk.no/rT3l_gAtWtfiRhmFyb39LgmrMypQbPAj9Jm5WWcPKidg",
  "logo": null,
  "years": [

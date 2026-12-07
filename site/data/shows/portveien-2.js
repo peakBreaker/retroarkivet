@@ -5,6 +5,7 @@
  "title": "Portveien 2",
  "description": "I et bitte lite hus i en bitte liten hage får du eventyr, musikk og aktiviteter både ute og inne, og møter en rampete giraff som bare barna kan se.",
  "image": "https://gfx.nrk.no/Kgs8kbV-OL6MJKxiR5ALEQTQQvCEqrZuRbroht3gTA0g",
+ "thumb": "https://gfx.nrk.no/Kgs8kbV-OL6MJKxiR5ALEQ1WZgtoMF8c9broht3gTA0g",
  "backdrop": null,
  "logo": null,
  "years": [

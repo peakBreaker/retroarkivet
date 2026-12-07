@@ -5,6 +5,7 @@
  "title": "På tur med Lars Monsen",
  "description": "Lars Monsen er på tur igjen! Tre månedslange eventyr i norsk villmark.",
  "image": "https://gfx.nrk.no/TcWVHLW62jDOvijyTFzOngze9KsBaX0mxTMj1kKeuFEQ",
+ "thumb": "https://gfx.nrk.no/TcWVHLW62jDOvijyTFzOngLQxxUP8OyV1TMj1kKeuFEQ",
  "backdrop": "https://gfx.nrk.no/2DL2JcCx674vGTY2BAUc8QL3QVg-MbKGqj2ZrBXDz9jg",
  "logo": null,
  "years": [

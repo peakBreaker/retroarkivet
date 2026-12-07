@@ -5,6 +5,7 @@
  "title": "Kvitt eller dobbelt",
  "description": "Spørreprogram med deltagere som får spørsmål innen selvvalgt emne med stigende vanskelighetsgrad. I 2006 og 2007 var deltagerne barn og unge under 18 år.",
  "image": "https://gfx.nrk.no/04q330cClPrXTAmUI4RKRg4XWFbIk2PM6rpDq0r4jn8A",
+ "thumb": "https://gfx.nrk.no/04q330cClPrXTAmUI4RKRg8TWQw0kBhAOrpDq0r4jn8A",
  "backdrop": null,
  "logo": null,
  "years": [

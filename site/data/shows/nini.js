@@ -5,6 +5,7 @@
  "title": "Nini",
  "description": "Nini jobber ved Frelsesarmeens kontor for savnede personer. Hun lever for oppdragene hun får, men arbeidet fører også til dramatiske situasjoner.",
  "image": "https://gfx.nrk.no/RvfpeIMZjnggN724OtPpkASgScMS4Yb2mhmGffn2SunA",
+ "thumb": "https://gfx.nrk.no/RvfpeIMZjnggN724OtPpkAndmvQTjGM2GhmGffn2SunA",
  "backdrop": "https://gfx.nrk.no/Tn4Yi06ldkO5zS75tIqd-QRfrnykFldOLNfBm4VOzKuA",
  "logo": "https://gfx.nrk.no/M1OyTXLB9aCXzT87Rr7PdAWU60jr3cyVaPeLk1ZdcQow",
  "years": [

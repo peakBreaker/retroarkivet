@@ -5,6 +5,7 @@
  "title": "Hemmelighetene i B-by",
  "description": "En spiontriller med musikk. Av og med Tramteatret. Musikk: Arne Garvang og Anders Rogg. Sendt som innslag i Halvsju.",
  "image": "https://gfx.nrk.no/HGcO06EPBfx-Uq_CgrtMsga7_e84s4MwODc_Na5k8IgQ",
+ "thumb": "https://gfx.nrk.no/HGcO06EPBfx-Uq_CgrtMsgdS6L8SK90-CDc_Na5k8IgQ",
  "backdrop": "https://gfx.nrk.no/RNOaivIXnteWkVyEyzDjYwKd-6yElr1RK0pXXaYUJnqg",
  "logo": null,
  "years": [

@@ -88,7 +88,8 @@
 
   /** @param {Show} show */
   function showCard(show) {
-    const img = show.image ? `<img src="${esc(show.image)}" alt="" loading="lazy">` : "";
+    const pic = show.thumb || show.image;
+    const img = pic ? `<img src="${esc(pic)}" alt="" loading="lazy">` : "";
     return `
       <a class="show-card" href="${showUrl(show.slug)}">
         <div class="show-card-img">${img}</div>
