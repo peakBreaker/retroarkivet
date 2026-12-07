@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nb" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Slå av besøksstatistikk – Retroarkivet</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,100,1;1,9..144,400..900,100,1&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/config.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    // Runs before layout.js: a link to /ikke-spor/#av (or #pa) switches this browser off (or on)
+    // before PostHog would load, so not even this visit is counted.
+    if (location.hash === "#av") Retro.setTrackingOptOut(true);
+    if (location.hash === "#pa") Retro.setTrackingOptOut(false);
+  </script>
+</head>
+<body data-page="ikke-spor">
+  <header id="site-header"></header>
+
+  <main class="wrap prose about-page">
+    <p class="eyebrow">For oss som lager siden</p>
+    <h1>Ikke tell besøkene mine</h1>
+    <p class="lead">Denne siden er for oss som jobber med Retroarkivet og for testere, så våre egne besøk ikke blander seg inn i besøkstallene.</p>
+
+    <p id="tracking-status" aria-live="polite"></p>
+    <p>
+      <button class="btn" type="button" id="tracking-off">Slå av telling i denne nettleseren</button>
+      <button class="btn btn-light" type="button" id="tracking-on">Slå på igjen</button>
+    </p>
+
+    <h2>Slik virker det</h2>
+    <p>Valget gjelder bare denne nettleseren på denne enheten. Bruker du flere nettlesere eller en mobil, må du trykke her i hver av dem. Valget lagres som én liten oppføring i nettleseren (localStorage), og bare når du selv trykker på knappen. Tømmer du nettleserdata, telles du igjen.</p>
+    <p>Du kan også sende lenken <code>retroarkivet.no/ikke-spor/#av</code> til en tester. Den slår av tellingen så snart siden åpnes.</p>
+    <p>Vanlige besøkende trenger ikke gjøre noe: vi lagrer ingenting på enheten deres. <a href="../personvern/">Les personvernerklæringen</a>.</p>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../js/layout.js"></script>
+  <script>
+    (function () {
+      const status = document.getElementById("tracking-status");
+      const show = () => {
+        status.innerHTML = Retro.trackingOptedOut()
+          ? "<strong>✓ Telling er slått av</strong> i denne nettleseren. Besøkene dine kommer ikke med i statistikken."
+          : "<strong>Telling er på</strong> i denne nettleseren, som for alle andre besøkende.";
+      };
+      document.getElementById("tracking-off").addEventListener("click", () => {
+        Retro.setTrackingOptOut(true);
+        show();
+      });
+      document.getElementById("tracking-on").addEventListener("click", () => {
+        Retro.setTrackingOptOut(false);
+        show();
+      });
+      // #av / #pa typed into the address bar while already on this page (no reload happens).
+      window.addEventListener("hashchange", () => {
+        if (location.hash === "#av") Retro.setTrackingOptOut(true);
+        if (location.hash === "#pa") Retro.setTrackingOptOut(false);
+        show();
+      });
+      show();
+    })();
+  </script>
+</body>
+</html>

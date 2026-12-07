@@ -47,8 +47,21 @@ DNS at Gigahost: `retroarkivet.no` A records → GitHub Pages
 
 ## Analytics
 
-PostHog (EU), page views only, no cookies or local storage, off on localhost.
-Set `posthogKey` in `site/js/config.js`.
+PostHog (EU) in cookieless mode (`cookieless_mode: "always"`): nothing is stored in the visitor's
+browser, and PostHog counts visitors and sessions with a daily anonymous hash on its servers.
+The project setting **Enable cookieless tracking** (Settings > Project > Web analytics) must stay on,
+or PostHog throws the events away. Set `posthogKey` in `site/js/config.js`.
+
+- Off on localhost. To test locally, add `?analytics=local` to each URL; those events carry
+  `environment = local`, so filter them out of reports.
+- `/ikke-spor/` turns tracking off in one browser (for the owner and testers). It stores one
+  localStorage item, `retro-no-tracking`, only when someone presses the button there. The link
+  `/ikke-spor/#av` does the same in one step; `#pa` turns it back on.
+- Custom events: `episode_player_shown` (show, episode, playable, nrk_id), `episode_play_started`
+  (signal `player_click` or `nrk_message`; on the calendar also calendar and door), `door_opened`,
+  `door_closed` (calendar, door, seconds_open, closed_by, played), `nrk_link_clicked` (placement,
+  url, label), `share`, `support_interest`. NRK's player has no documented events: play is taken
+  from a click into the player, or from the second `requestPageViewId` message NRK's player posts.
 
 ## Rules we follow
 
