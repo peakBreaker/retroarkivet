@@ -111,7 +111,7 @@
     const ep = st.ep;
     const player = st.kind === "soon"
       ? `<div class="player-off"><p>Luke ${n} kommer på NRK klokka 05 i dag.</p></div>`
-      : `<iframe src="${R.esc(R.nrkEmbedUrl(ep.id))}" title="${R.esc(ep.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      : R.playerSlot(ep.id, ep.title);
     const nextDoor = n < openUpTo ? n + 1 : null;
     modalBody.innerHTML = `
       <p class="eyebrow">Luke ${n} · ${R.esc(show.title)}</p>
@@ -124,6 +124,7 @@
         <button class="btn btn-light" type="button" data-share data-share-title="Luke ${n} i ${R.esc(show.title)}" data-share-url="${location.href.split("#")[0]}#${show.slug}">↗ Del</button>
         <a class="btn btn-light" href="${R.esc(ep.nrkUrl)}">NRK TV ↗</a>
       </div>`;
+    R.mountPlayers(modalBody);
     modalBody.querySelector("[data-next]")?.addEventListener("click", () => openDoor(show, nextDoor));
     modal.hidden = false;
     document.body.classList.add("modal-open");

@@ -96,8 +96,34 @@
       </a>`;
   }
 
+  // ---- NRK player slots ----
+  // Pages render <div class="player-slot" data-embed="<NRK id>"> instead of the iframe itself.
+  // mountPlayers() puts NRK's player in, unless member.js has set a paywall (Retro.playerGate)
+  // and the visitor isn't a member; then the slot shows the paywall box instead.
+  const playerSlot = (id, title) =>
+    `<div class="player-slot" data-embed="${esc(id)}" data-title="${esc(title)}"></div>`;
+
+  const iframeFor = (slot) =>
+    `<iframe src="${esc(nrkEmbedUrl(slot.dataset.embed))}" title="${esc(slot.dataset.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+
+  function mountPlayers(scope = document) {
+    const slots = [...scope.querySelectorAll(".player-slot:not([data-state])")];
+    if (!slots.length) return;
+    slots.forEach((s) => (s.dataset.state = "checking"));
+    const gate = window.Retro.playerGate;
+    Promise.resolve(gate ? gate() : { ok: true })
+      .catch(() => ({ ok: false, html: "" }))
+      .then((result) => slots.forEach((slot) => {
+        slot.dataset.state = result.ok ? "open" : "locked";
+        slot.innerHTML = result.ok ? iframeFor(slot) : result.html;
+      }));
+  }
+  // Runs after every synchronous script (member.js included) has set things up.
+  document.addEventListener("DOMContentLoaded", () => mountPlayers());
+
   window.Retro = {
     root, CATEGORIES, esc, allShows, loadedShow, episodesOf, showUrl, episodeUrl, nrkEmbedUrl,
     years, seasonName, playableNow, formatDate, osloToday, episodeCard, showCard,
+    playerSlot, mountPlayers, playerGate: null,
   };
 })();

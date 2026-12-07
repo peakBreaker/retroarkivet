@@ -41,6 +41,7 @@ ${body}
   <script src="${root}js/config.js"></script>
   <script src="${root}js/core.js"></script>
   <script src="${root}js/layout.js"></script>
+  <script src="${root}js/member.js"></script>
 </body>`;
 
 export const formatDate = (iso) =>

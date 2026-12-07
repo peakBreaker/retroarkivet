@@ -72,8 +72,9 @@ export function renderEpisodePage({ show, season, ep, prev, next, now }) {
     },
   ];
 
+  // The slot gets NRK's player from js/core.js (or the paywall box from js/member.js).
   const player = playable
-    ? `<iframe src="${esc(nrkEmbedUrl(ep.id))}" title="${esc(heading)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+    ? `<div class="player-slot" data-embed="${esc(ep.id)}" data-title="${esc(heading)}"><noscript><div class="player-off"><a class="btn" href="${esc(nrkEmbedUrl(ep.id))}">Spill av hos NRK</a></div></noscript></div>`
     : `<div class="player-off"><p>${ep.availableFrom && new Date(ep.availableFrom) > now
         ? `Episoden kommer på NRK ${esc(formatDate(ep.availableFrom))}.`
         : "NRK tillater ikke innbygging av denne episoden."}</p><a class="btn" href="${esc(ep.nrkUrl)}">Se på NRK TV</a></div>`;

@@ -87,6 +87,15 @@
   if (main && !main.id) main.id = "main";
 })();
 
+// Pages that don't load member.js themselves still get the "Logg inn" link when membership is on.
+document.addEventListener("DOMContentLoaded", () => {
+  const m = (window.RETRO_CONFIG || {}).membership || {};
+  if (window.Retro.member || !m.supabaseUrl) return;
+  const s = document.createElement("script");
+  s.src = window.Retro.root + "js/member.js";
+  document.body.appendChild(s);
+});
+
 // Cookie banner + ad pixels, only when a pixel ID is configured.
 (function () {
   const cfg = window.RETRO_CONFIG || {};
