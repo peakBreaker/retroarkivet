@@ -657,3 +657,31 @@ body.modal-open { overflow: hidden; }
 .member-legal { margin-top: 2rem; font-size: .9rem; color: var(--ink-soft); }
 .link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--rust); text-decoration: underline; cursor: pointer; }
 .link-back { color: var(--rust); font-weight: 600; }
+
+/* Front page as a landing page for the catalogue */
+.hero-landing h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); max-width: 18ch; }
+.hero-note { margin-top: 1rem; font-size: .95rem; color: var(--trench); }
+.landing-section { padding: 3.2rem 0 1rem; }
+.landing-section > h2 { margin-top: .2rem; }
+.landing-band { background: var(--paper-2); margin-top: 2.5rem; padding-bottom: 2.5rem; }
+.decades { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 1.6rem; }
+.decade-card { display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; background: var(--card); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform .2s; }
+.decade-card:hover { transform: translateY(-4px) rotate(-.4deg); }
+.decade-pics { display: grid; grid-template-columns: repeat(3, 1fr); aspect-ratio: 16 / 7; background: var(--navy); }
+.decade-pics img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.35) saturate(.85); }
+.decade-pics img:only-child { grid-column: 1 / -1; }
+.decade-pics img:first-child:nth-last-child(2), .decade-pics img:first-child:nth-last-child(2) ~ img { grid-column: span 1; }
+.decade-body { padding: 1rem 1.1rem 1.2rem; }
+.decade-body h3 { margin: 0 0 .3rem; font-size: 1.6rem; color: var(--rust); }
+.decade-body p { margin: 0; font-size: .92rem; color: var(--ink-soft); }
+.perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.3rem; margin-top: 1.6rem; }
+.perk { padding: 1.5rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); border-top: 6px solid var(--mustard); }
+.perk-icon { font-size: 1.8rem; }
+.perk h3 { margin: .5rem 0 .3rem; }
+.perk p { margin: 0; color: var(--ink-soft); }
+.landing-more { margin-top: 1.2rem; font-weight: 600; color: var(--ink-soft); }
+.landing-band .tier h3 { font-size: 1.5rem; margin-bottom: .2rem; }
+.landing-free { max-width: 760px; text-align: center; }
+.landing-free p { font-size: 1.05rem; }
+@media (min-width: 900px) { #teaser { grid-template-columns: repeat(3, 1fr); } }
+.landing-band .tiers { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }

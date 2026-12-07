@@ -125,7 +125,7 @@
     openSince = Date.now();
     const player = st.kind === "soon"
       ? `<div class="player-off"><p>Luke ${n} kommer på NRK klokka 05 i dag.</p></div>`
-      : R.playerSlot(ep.id, ep.title, true);
+      : R.playerSlot(ep.id, ep.title, true).replace("<div ", '<div data-free="1" ');
     const nextDoor = n < openUpTo ? n + 1 : null;
     modalBody.innerHTML = `
       <p class="eyebrow">Luke ${n} · ${R.esc(show.title)}</p>
@@ -136,7 +136,6 @@
         ${nextDoor ? `<button class="btn" data-next="${nextDoor}">Luke ${nextDoor} →</button>` : ""}
         <a class="btn btn-light" href="${R.episodeUrl(show.slug, ep)}">Episodeside</a>
         <button class="btn btn-light" type="button" data-share data-share-title="Luke ${n} i ${R.esc(show.title)}" data-share-url="${location.href.split("#")[0]}#${show.slug}">↗ Del</button>
-        <a class="btn btn-light" href="${R.esc(ep.nrkUrl)}">NRK TV ↗</a>
       </div>`;
     R.mountPlayers(modalBody);
     modalBody.querySelector("[data-next]")?.addEventListener("click", () => openDoor(show, nextDoor));

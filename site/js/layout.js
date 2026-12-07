@@ -15,7 +15,7 @@
       <nav class="nav wrap">
         <a class="logo" href="${R.root || "./"}"><img class="logo-mark" src="${R.root}favicon.svg" alt="" width="38" height="38"><span>Retro<em>arkivet</em></span></a>
         <div class="nav-links">
-          ${link("index.html#serier", "Serier", "front")}
+          ${link("katalog/", "Katalogen", "katalog")}
           ${link("julekalender/", "🎄 Julekalender", "julekalender")}
           ${link("om.html", "Om", "om")}
         </div>
@@ -30,9 +30,9 @@
       <div class="wrap footer-inner">
         <a class="logo" href="${R.root || "./"}"><img class="logo-mark" src="${R.root}favicon.svg" alt="" width="38" height="38"><span>Retro<em>arkivet</em></span></a>
         <p>Et uoffisielt fanprosjekt uten tilknytning til NRK. Video, bilder og beskrivelser kommer fra
-        <a href="https://tv.nrk.no">NRK TV</a>, og alt spilles av i NRKs egen avspiller.</p>
+        NRK, og alt spilles av i NRKs egen avspiller.</p>
         <nav class="footer-links" aria-label="Snarveier">
-          <a href="${R.root}index.html#serier">Alle serier</a>
+          <a href="${R.root}katalog/">Katalogen</a>
           <a href="${R.root}julekalender/">Julekalender</a>
           <a href="${R.root}om.html">Om arkivet</a>
           <a href="${R.root}stott/">Støtt arkivet ♥</a>

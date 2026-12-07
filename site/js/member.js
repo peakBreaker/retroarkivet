@@ -396,6 +396,9 @@
 
   if (scope === "catalogue" && (introSeconds > 0 || loginFrom > 0)) {
     R.beforePlayer = async (slot, play) => {
+      // The Christmas calendar's open doors (today and earlier) are free of every step: no login,
+      // no waiting (owner's decision 7 Dec 2026).
+      if (slot.dataset.free) return play();
       const id = slot.dataset.embed;
       const loggedIn = !!load();
       const letIn = loggedIn || isUnlocked();
@@ -420,18 +423,11 @@
     };
   }
 
-  // Header links: "Katalogen", and "Logg inn" / "Min side".
+  // Header link "Logg inn" / "Min side" ("Katalogen" is in layout.js).
   if (enabled) {
     const links = document.querySelector(".nav-links");
     if (links && !links.querySelector("[data-member-link]")) {
       const here = document.body.dataset.page;
-      if (scope === "catalogue") {
-        const k = document.createElement("a");
-        k.href = `${R.root}katalog/`;
-        k.textContent = "Katalogen";
-        if (here === "katalog") k.setAttribute("aria-current", "page");
-        links.insertBefore(k, links.firstChild);
-      }
       const a = document.createElement("a");
       a.href = `${R.root}medlem/`;
       a.dataset.memberLink = "";
