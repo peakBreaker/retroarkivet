@@ -33,61 +33,18 @@
 
   function renderLogin(note) {
     app.innerHTML = `
-      <p class="lead">Logg inn eller opprett medlemskap med e-postadressen din. Du trenger ikke passord.</p>
+      <p class="lead">Logg inn eller opprett medlemskap med ett klikk. Du trenger ikke passord.</p>
       ${note || ""}
-      <form class="member-form" id="email-form">
-        <label for="email">E-post</label>
-        <div class="member-row">
-          <input id="email" type="email" required autocomplete="email" placeholder="navn@eksempel.no">
-          <button class="btn" type="submit">Send innlogging</button>
-        </div>
-        ${M.newsletterBox("nl-medlem")}
-      </form>`;
-    const form = document.getElementById("email-form");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("email").value.trim();
-      if (document.getElementById("nl-medlem").checked) M.rememberNewsletter(email, "medlem");
-      const btn = form.querySelector("button");
-      btn.disabled = true;
-      try {
-        await M.sendLogin(email, next());
-        R.track?.("login_email_sent");
-        renderCode(email);
-      } catch (err) {
-        btn.disabled = false;
-        form.insertAdjacentHTML("beforeend", message(err.message, "error"));
-      }
-    });
+      ${M.loginBox("nl-medlem")}`;
+    M.bindLoginBox(app, { id: "nl-medlem", source: "medlem", next: next(), onSent: renderSent });
   }
 
-  function renderCode(email) {
+  function renderSent(email) {
     app.innerHTML = `
       <p class="lead">Vi har sendt en e-post til <strong>${R.esc(email)}</strong>.</p>
-      <p>Trykk på lenken i e-posten for å logge inn. Står det en kode i e-posten, kan du også skrive den inn her:</p>
-      <form class="member-form" id="code-form">
-        <label for="code">Kode fra e-posten</label>
-        <div class="member-row">
-          <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" maxlength="8" required placeholder="123456">
-          <button class="btn" type="submit">Logg inn</button>
-        </div>
-      </form>
+      <p>Trykk på lenken i e-posten for å logge inn. Den virker i én time.</p>
       <p><button class="link-btn" type="button" id="other-email">Bruk en annen e-post</button></p>`;
     document.getElementById("other-email").addEventListener("click", () => renderLogin());
-    const form = document.getElementById("code-form");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector("button");
-      btn.disabled = true;
-      try {
-        await M.verifyCode(email, document.getElementById("code").value);
-        R.track?.("login_ok", { method: "code" });
-        show();
-      } catch (err) {
-        btn.disabled = false;
-        form.insertAdjacentHTML("beforeend", message(err.message, "error"));
-      }
-    });
   }
 
   // Nothing can be bought until the seller details required by law are filled in (config.seller).
