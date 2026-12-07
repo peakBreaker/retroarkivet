@@ -41,11 +41,13 @@
           <input id="email" type="email" required autocomplete="email" placeholder="navn@eksempel.no">
           <button class="btn" type="submit">Send innlogging</button>
         </div>
+        ${M.newsletterBox("nl-medlem")}
       </form>`;
     const form = document.getElementById("email-form");
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("email").value.trim();
+      if (document.getElementById("nl-medlem").checked) M.rememberNewsletter(email, "medlem");
       const btn = form.querySelector("button");
       btn.disabled = true;
       try {
@@ -120,7 +122,27 @@
 
   function accountBar(st) {
     return `<p class="member-account">Logget inn som <strong>${R.esc(st.email || "")}</strong> ·
-      <button class="link-btn" type="button" id="logout">Logg ut</button></p>`;
+      <button class="link-btn" type="button" id="logout">Logg ut</button></p>
+      <label class="newsletter-opt member-newsletter"><input type="checkbox" id="nl-toggle" disabled> Send meg nyhetsbrevet «Ukens klassiker» på e-post. Du kan melde deg av her når som helst.</label>`;
+  }
+
+  // The newsletter choice on "Min side": shows the saved choice, saves every change at once.
+  async function bindNewsletter() {
+    const box = document.getElementById("nl-toggle");
+    if (!box) return;
+    box.checked = !!(await M.getNewsletter());
+    box.disabled = false;
+    box.addEventListener("change", async () => {
+      box.disabled = true;
+      try {
+        await M.setNewsletter(box.checked, "medlem");
+        R.track?.(box.checked ? "newsletter_subscribed" : "newsletter_unsubscribed", { source: "medlem" });
+      } catch {
+        box.checked = !box.checked;
+        app.insertAdjacentHTML("afterbegin", message("Kunne ikke lagre valget for nyhetsbrevet. Prøv igjen.", "error"));
+      }
+      box.disabled = false;
+    });
   }
 
   function bindLogout() {
@@ -164,6 +186,7 @@
     sessionStorage.removeItem("retro.plan");
     bindPlanButtons();
     bindLogout();
+    bindNewsletter();
   }
 
   function renderPlans(st, note) {
@@ -185,6 +208,7 @@
       ${accountBar(st)}`;
     bindPlanButtons();
     bindLogout();
+    bindNewsletter();
   }
 
   // ---------------------------------------------------------------- flow

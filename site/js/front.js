@@ -59,7 +59,52 @@
       </div>
       <p class="catalogue-note" id="catalogue-note" hidden>Denne siden er gratis. <a href="katalog/">Betal for å se hele Retroarkivet-katalogen</a>.</p>
       <div id="categories"></div>
-    </section>`;
+    </section>
+    <section class="wrap newsletter" id="nyhetsbrev" hidden></section>`;
+
+  // Newsletter signup (when membership/login is switched on). The login link we send confirms the
+  // address (double opt-in); member.js then saves the subscription with the consent text.
+  const nl = document.getElementById("nyhetsbrev");
+  const backFromLink = new URLSearchParams(location.search).get("nyhetsbrev") === "takk";
+  R.whenMember().then((M) => {
+    if (!M.enabled) return;
+    // member.js has read the login tokens from the link by now.
+    const thanks = backFromLink && R.hasSession();
+    nl.hidden = false;
+    if (backFromLink) {
+      history.replaceState(null, "", location.pathname);
+      setTimeout(() => nl.scrollIntoView({ behavior: "smooth" }), 300);
+    }
+    nl.innerHTML = thanks
+      ? `<h2>Takk!</h2><p class="lead">Du er påmeldt «Ukens klassiker». Du kan melde deg av på <a href="medlem/">Min side</a>.</p>`
+      : `<p class="eyebrow">Nyhetsbrev</p>
+        <h2>Ukens klassiker på e-post</h2>
+        <p class="lead">Én gammel favoritt i uka, med litt historie rundt. Gratis, og du kan melde deg av når som helst.</p>
+        <form class="member-form" id="nl-form">
+          <label for="nl-email">E-post</label>
+          <div class="member-row">
+            <input id="nl-email" type="email" required autocomplete="email" placeholder="navn@eksempel.no">
+            <button class="btn" type="submit">Meld meg på</button>
+          </div>
+          <p class="newsletter-small">Vi sender deg en lenke for å bekrefte e-postadressen. Les om <a href="personvern/">personvern</a>.</p>
+        </form>`;
+    const form = document.getElementById("nl-form");
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      const email = document.getElementById("nl-email").value.trim();
+      M.rememberNewsletter(email, "front");
+      try {
+        await M.sendLogin(email, null, `${R.root}?nyhetsbrev=takk`);
+        R.track?.("newsletter_email_sent", { source: "front" });
+        form.outerHTML = `<p class="lead"><strong>Sjekk e-posten din.</strong> Trykk på lenken fra Retroarkivet for å bekrefte påmeldingen.</p>`;
+      } catch (err) {
+        btn.disabled = false;
+        form.insertAdjacentHTML("beforeend", `<p class="member-msg member-msg-error">${R.esc(err.message)}</p>`);
+      }
+    });
+  });
 
   const listEl = document.getElementById("categories");
   const searchSlot = document.getElementById("search-slot");

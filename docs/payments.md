@@ -99,6 +99,23 @@ When access is granted, Vipps appears under Settings → Payment methods; turn i
 `membership.vipps: true` in `config.js`. Recurring Vipps payments would need Vipps MobilePay's own
 Recurring API (needs a company number).
 
+## Newsletter («Ukens klassiker»)
+
+E-mails are collected with opt-in consent (markedsføringsloven § 15) in three places: an unticked box
+in the free-login form in the player, an unticked box in the login form on `/medlem/`, and a signup
+box on the front page. Nothing is saved until the visitor confirms the address by logging in with the
+link we send (double opt-in); then `member.js` writes a row to `public.newsletter_subscribers`
+(migration `20261207180000_newsletter.sql`) with the exact consent text, source and time. RLS: a user
+can read and change only their own row, for their own e-mail. Unsubscribing is a switch on "Min side".
+Only shown when login is switched on (`membership.supabaseUrl` set).
+
+Not built: sending. Export the list with SQL (`select email from newsletter_subscribers where subscribed`)
+or connect an e-mail service; every newsletter needs an unsubscribe link. Login e-mails, and so
+newsletter signups, need custom SMTP before they reach the public (go-live step 4).
+
+Tested 7 Dec 2026: front-page signup → link → "Takk! Du er påmeldt" and a saved row with the consent
+text; "Min side" switch off/on saves; the box is unticked by default; anonymous read → denied.
+
 ## Running it
 
 Hosted Supabase test project `qwynemvookvoenjnedep` (https://qwynemvookvoenjnedep.supabase.co,
@@ -183,7 +200,7 @@ under Settings → Public details before going live.
    the Supabase secrets (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) and sets
    `ALLOW_LIVE_STRIPE=yes`.
 4. Supabase: set `SITE_URLS=https://retroarkivet.no`. Under Auth → URL configuration, set the Site
-   URL to `https://retroarkivet.no` and add the redirect `https://retroarkivet.no/medlem/**`.
+   URL to `https://retroarkivet.no` and add the redirect `https://retroarkivet.no/**` (login links return to `/medlem/` and, for newsletter signups, to the front page).
    Set up custom SMTP (Supabase's built-in mail is rate-limited and meant only for testing) and the
    Norwegian login e-mail template (`supabase/templates/magic-link.html`).
 5. `config.js` → production `membership`: the project URL, publishable key and `scope: "catalogue"`.

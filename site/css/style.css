@@ -582,6 +582,13 @@ body.modal-open { overflow: hidden; }
 .catalogue-shows a, .catalogue-rows a { color: var(--rust); font-weight: 600; }
 .catalogue-shows span, .catalogue-rows span, .catalogue-count { color: var(--ink-soft); font-size: .92rem; }
 .catalogue-note { margin: -.4rem 0 1.4rem; color: var(--ink-soft); }
+.newsletter { margin-top: 3rem; margin-bottom: 3rem; padding: 2rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); border-top: 6px solid var(--mustard); }
+.newsletter h2 { margin-top: 0; }
+.newsletter-small { font-size: .88rem; color: var(--ink-soft); margin-top: .6rem; }
+.newsletter-opt { display: flex; gap: .5rem; align-items: flex-start; margin-top: .8rem; font-size: .9rem; text-align: left; max-width: 560px; }
+.newsletter-opt input { margin-top: .2rem; flex: none; }
+.paywall .newsletter-opt { color: var(--paper); flex-basis: 100%; }
+.member-newsletter { margin-top: .6rem; color: var(--ink-soft); }
 .catalogue-note a { color: var(--rust); font-weight: 600; }
 
 /* Membership screen / free login, shown in the player's place before the player (never instead of it) */

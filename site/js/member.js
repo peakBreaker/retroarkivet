@@ -45,6 +45,60 @@
       headers: { apikey: cfg.supabaseKey, "Content-Type": "application/json", ...(opts.headers || {}) },
     });
 
+  // ---------------------------------------------------------------- newsletter consent
+  // The box is never ticked in advance. A ticked box is remembered with the e-mail until the visitor
+  // logs in with the link we send; only then (address confirmed) is it saved, with the exact text.
+  const NEWSLETTER_TEXT = "Ja takk, send meg nyhetsbrevet «Ukens klassiker» fra Retroarkivet på e-post. Jeg kan melde meg av når som helst.";
+  const PENDING_KEY = "retro.newsletter";
+  const newsletterBox = (id) => `
+    <label class="newsletter-opt"><input type="checkbox" id="${id}"> ${R.esc(NEWSLETTER_TEXT)}</label>`;
+  function rememberNewsletter(email, source) {
+    localStorage.setItem(PENDING_KEY, JSON.stringify({ email: email.toLowerCase(), source, at: new Date().toISOString() }));
+  }
+
+  /** Saves the newsletter choice for the logged-in user (RLS: own row, own e-mail only). */
+  async function setNewsletter(subscribed, source = "medlem", consentedAt = null) {
+    const s = await session();
+    if (!s) throw new Error("not_logged_in");
+    const now = new Date().toISOString();
+    const row = subscribed
+      ? { user_id: userIdFromToken(s.access_token), email: s.email, subscribed: true, consent_text: NEWSLETTER_TEXT, source, consented_at: consentedAt || now, unsubscribed_at: null, updated_at: now }
+      : { user_id: userIdFromToken(s.access_token), email: s.email, subscribed: false, unsubscribed_at: now, updated_at: now };
+    const res = await api("/rest/v1/newsletter_subscribers?on_conflict=user_id", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${s.access_token}`, Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify(row),
+    });
+    if (!res.ok) throw new Error(`newsletter ${res.status}`);
+  }
+
+  async function getNewsletter() {
+    const s = await session();
+    if (!s) return null;
+    const res = await api("/rest/v1/newsletter_subscribers?select=subscribed", { headers: { Authorization: `Bearer ${s.access_token}` } });
+    if (!res.ok) return null;
+    const [row] = await res.json();
+    return !!(row && row.subscribed);
+  }
+
+  /** After a login: save a ticked box, if it was for this e-mail address. */
+  async function applyPendingNewsletter() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(PENDING_KEY)); } catch { /* none */ }
+    if (!p) return;
+    const s = load();
+    if (!s || !s.email || s.email.toLowerCase() !== p.email) return;
+    try {
+      await setNewsletter(true, p.source, p.at);
+      localStorage.removeItem(PENDING_KEY);
+      R.track?.("newsletter_subscribed", { source: p.source });
+    } catch { /* try again next page */ }
+  }
+
+  function userIdFromToken(token) {
+    try { return JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch { return null; }
+  }
+
   // After the e-mail link, Supabase sends the visitor back with the tokens in the URL hash.
   let linkError = null;
   if (enabled && location.hash.length > 1) {
@@ -81,9 +135,9 @@
     return refreshing;
   }
 
-  /** Sends the login e-mail (a link and a code). */
-  async function sendLogin(email, next) {
-    const back = new URL(R.root + "medlem/", location.href);
+  /** Sends the login e-mail (a link and a code). The link leads to /medlem/, or to `landing` (a site path). */
+  async function sendLogin(email, next, landing) {
+    const back = new URL(landing || R.root + "medlem/", location.href);
     if (next) back.searchParams.set("next", next);
     const res = await api(`/auth/v1/otp?redirect_to=${encodeURIComponent(back.href)}`, {
       method: "POST", body: JSON.stringify({ email, create_user: true }),
@@ -102,6 +156,7 @@
     if (!res.ok) throw new Error("Koden stemmer ikke eller er utløpt.");
     save(fromTokens(await res.json()));
     invalidate();
+    await applyPendingNewsletter();
   }
 
   async function logout() {
@@ -187,6 +242,7 @@
         <form class="paywall-form">
           <input type="email" required autocomplete="email" placeholder="navn@eksempel.no" aria-label="E-post">
           <button class="btn" type="submit">Send innloggingslenke</button>
+          ${newsletterBox("nl-player")}
         </form>
         <p class="paywall-note"><a href="${memberUrl("&login=1")}">Har du en kode? Logg inn her</a></p>
       </div>`;
@@ -195,7 +251,8 @@
       e.preventDefault();
       const btn = form.querySelector("button");
       btn.disabled = true;
-      const email = form.querySelector("input").value.trim();
+      const email = form.querySelector("input[type=email]").value.trim();
+      if (form.querySelector("#nl-player").checked) rememberNewsletter(email, "player");
       try {
         await sendLogin(email, location.pathname);
         R.track?.("login_email_sent", { from: "player" });
@@ -269,6 +326,12 @@
     }
   }
 
-  R.member = { enabled, scope, plans, linkError: () => linkError, session, sendLogin, verifyCode, logout, status, invalidate, call, memberUrl };
+  // A login link may have just brought the visitor here: save a ticked newsletter box.
+  if (enabled && load()) applyPendingNewsletter();
+
+  R.member = {
+    enabled, scope, plans, linkError: () => linkError, session, sendLogin, verifyCode, logout, status, invalidate, call, memberUrl,
+    newsletterBox, rememberNewsletter, setNewsletter, getNewsletter, NEWSLETTER_TEXT,
+  };
   document.dispatchEvent(new Event("retro:member"));
 })();
