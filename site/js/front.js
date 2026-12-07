@@ -60,14 +60,14 @@
       { img: "img/gunnar-berlin.jpg", text: "Jeg var der selv da den falt, forresten!", label: "KI-generert bilde" }],
   ].filter(Boolean);
 
+  // Gunnar as Santa in a sled (AI picture, cut out, with an oversized head so the face reads on a phone)
+  // glides along the calendar banner in December.
+  const sled = { w: 248, h: 300 };
+
   const join = `${R.root}medlem/?next=${encodeURIComponent("/katalog/")}`;
   const openCatalogue = `${R.root}katalog/`;
   const offerFor = (slug) => `${R.root}katalog/?serie=${encodeURIComponent(slug)}`;
   const planUrl = (p) => `${R.root}medlem/?plan=${encodeURIComponent(p.key)}&next=${encodeURIComponent("/katalog/")}`;
-  const ctaText = locked ? `Få hele katalogen${cheapest ? ` – fra ${cheapest}` : ""}` : "Åpne katalogen";
-  const cta = (name, text = ctaText, cls = "btn") =>
-    `<a class="${cls}" data-cta="${name}" href="${locked ? join : openCatalogue}">${R.esc(text)}</a>`;
-
   // Plans: subscriptions as cards; the one-off passes are an answer under "Greit å vite".
   const subs = plans.filter((p) => !p.key.startsWith("pass_")).sort((a, b) => !!b.featured - !!a.featured);
   const passes = plans.filter((p) => p.key.startsWith("pass_"));
@@ -75,6 +75,13 @@
   const yearly = subs.find((p) => p.key === "yearly");
   const saving = monthly && yearly ? kr(monthly.price) * 12 - kr(yearly.price) : 0;
   const perMonth = yearly ? Math.round(kr(yearly.price) / 12) : 0;
+  // The offer is given per month: the lower of the monthly plan and the yearly plan split over twelve months.
+  const fromMonth = Math.min(...[monthly && kr(monthly.price), perMonth].filter(Boolean));
+  const fromText = Number.isFinite(fromMonth) ? `fra ${fromMonth} kr/md` : cheapest ? `fra ${cheapest}` : "";
+  const ctaText = locked ? `Få hele katalogen${fromText ? ` – ${fromText}` : ""}` : "Åpne katalogen";
+  const cta = (name, text = ctaText, cls = "btn") =>
+    `<a class="${cls}" data-cta="${name}" href="${locked ? join : openCatalogue}">${R.esc(text)}</a>`;
+
   const payWith = cfg.membership?.vipps ? "Vipps eller kort" : "kort";
   // The badge on the yearly plan gives the saving in kroner, so the note leaves out its "months free" sentence.
   const planNote = (p) => p.note.replace("{pay}", payWith).replace(/\S+ måneder gratis\.\s*/i, "");
@@ -105,9 +112,18 @@
           <li><strong>${num(totalEpisodes)}</strong> episoder</li>
           <li>fra <strong>${firstYear}</strong></li>
         </ul>
-        ${advent ? `<a class="lp-advent" href="julekalender/"><span class="advent-day">${today.day}</span><span><strong>Luke ${today.day} er åpnet</strong> Gratis for alle</span><span aria-hidden="true">→</span></a>` : ""}
       </div>
     </section>
+
+    ${advent ? `
+    <a class="lp-xmas" href="julekalender/">
+      <span class="lp-snow" aria-hidden="true">${Array.from({ length: 22 }, (_, i) =>
+        `<i style="left:${(i * 53 + 7) % 100}%;top:${(i * 37) % 100}%;--s:${3 + (i % 4) * 2}px;--t:${5 + (i % 5) * 1.3}s;--d:-${(i * 0.9).toFixed(1)}s"></i>`).join("")}</span>
+      <span class="lp-sled" aria-hidden="true"><small>KI-bilde</small><img src="${R.root}img/gunnar-sled.png" alt="" width="${sled.w}" height="${sled.h}"></span>
+      <span class="wrap lp-xmas-in">
+        <span class="lp-xmas-text"><strong>Luke ${today.day}</strong> – Gå til julekalenderen <span aria-hidden="true">→</span></span>
+      </span>
+    </a>` : ""}
 
     <section class="wrap lp-section" id="tiar">
       <div class="lp-head">
@@ -169,7 +185,7 @@
       <div class="lp-head">
         <div>
           <p class="eyebrow">Medlemskap</p>
-          <h2>Hele katalogen${cheapest ? `, fra ${R.esc(cheapest)}` : ""}</h2>
+          <h2>Hele katalogen${fromText ? `, ${R.esc(fromText.replace("/md", " i måneden"))}` : ""}</h2>
         </div>
       </div>
       <div class="lp-pricing">
@@ -187,8 +203,11 @@
           <article class="tier lp-plan${p.featured ? " featured-tier" : ""}">
             ${p.featured && saving > 0 ? `<span class="lp-badge">Spar ${saving} kr</span>` : ""}
             <h3>${R.esc(p.name)}</h3>
+            ${p === yearly && perMonth ? `
+            <p class="price">${perMonth} kr <small>i måneden</small></p>
+            <p class="lp-plan-sub">${R.esc(p.price)} ${R.esc(p.per)}, betales samlet</p>` : `
             <p class="price">${R.esc(p.price)} <small>${R.esc(p.per)}</small></p>
-            <p class="lp-plan-sub">${p === yearly && perMonth ? `Ca. ${perMonth} kr i måneden` : "Ingen bindingstid"}</p>
+            <p class="lp-plan-sub">Ingen bindingstid</p>`}
             <a class="btn btn-block${p === subs[0] ? "" : " btn-outline"}" href="${planUrl(p)}" data-plan="${R.esc(p.key)}">Velg ${R.esc(p.name.toLowerCase())}</a>
             <p class="lp-plan-note">${R.esc(planNote(p))}</p>
           </article>`).join("")}
