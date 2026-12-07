@@ -96,8 +96,8 @@
       </a>`;
   }
 
-  // Opt-out from analytics, set on /ikke-spor/ (for the owner and testers). This one localStorage
-  // item is only written when someone presses the button there; normal visitors get nothing stored.
+  // Opt-out from analytics, set on /ikke-spor/ (for the owner and testers). This localStorage item
+  // is only written when someone presses the button there; analytics itself stores nothing.
   const OPT_OUT_KEY = "retro-no-tracking";
   function trackingOptedOut() {
     try { return localStorage.getItem(OPT_OUT_KEY) === "1"; } catch { return false; }
