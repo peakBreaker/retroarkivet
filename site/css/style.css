@@ -88,7 +88,8 @@ code { background: var(--paper-2); padding: .1em .35em; border-radius: 5px; }
 .skip-link:focus { top: .6rem; }
 :focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  /* .lp-move: the small sled and the snow in the front page's Christmas banner keep moving (owner, 8 Dec 2026). */
+  *:not(.lp-move), *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 .nav-links { display: flex; gap: .4rem; }
 .nav-links a {
@@ -673,15 +674,15 @@ body.modal-open { overflow: hidden; }
 .lp-xmas-text strong { color: var(--mustard); }
 .lp-xmas:hover .lp-xmas-text { text-decoration: underline; text-underline-offset: .2em; }
 .lp-snow { position: absolute; inset: 0; overflow: hidden; }
-.lp-snow i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .75; animation: lp-snow var(--t) linear var(--d) infinite; }
-@keyframes lp-snow { from { transform: translate(0, -7rem); } to { transform: translate(1.2rem, 7rem); } }
-.lp-sled { position: absolute; z-index: 2; right: 7%; bottom: 4px; display: flex; align-items: flex-end; gap: .5rem; animation: lp-sled 24s linear infinite, lp-sled-bob 1.4s ease-in-out infinite alternate; }
-.lp-sled img { display: block; width: auto; height: 5rem; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 35%)); }
-.lp-sled small { margin-bottom: .9rem; color: rgb(251 243 226 / 65%); font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.lp-snow i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .6; animation: lp-snow var(--t) linear var(--d) infinite; }
+@keyframes lp-snow { from { transform: translate(-.6rem, -8rem); } 50% { transform: translate(.6rem, 0); } to { transform: translate(-.2rem, 8rem); } }
+/* The glide is on the wrapper and the wiggle on the picture: a tilt on the wrapper would swing the whole path. */
+.lp-sled { position: absolute; z-index: 2; right: 7%; bottom: 4px; animation: lp-sled 22s linear infinite; }
+.lp-sled img { display: block; width: auto; height: 5rem; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 35%)); transform-origin: 50% 100%; animation: lp-sled-wiggle 1s ease-in-out infinite alternate; }
 /* The sled is taller than the banner and pokes up over the hero's edge; where a browser cannot clip sideways only, it stays inside. */
 @supports (overflow: clip) { .lp-xmas { overflow: visible; overflow-x: clip; } .lp-sled img { height: 8.6rem; } }
 @keyframes lp-sled { from { transform: translateX(calc(-100vw - 100%)); } to { transform: translateX(45vw); } }
-@keyframes lp-sled-bob { from { translate: 0 0; rotate: -1.5deg; } to { translate: 0 -3px; rotate: 1deg; } }
+@keyframes lp-sled-wiggle { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-2px) rotate(2deg); } }
 
 .advent-day {
   flex: none; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 10px;
@@ -838,7 +839,7 @@ body.modal-open { overflow: hidden; }
   .lp-tabs button { flex: 1 1 28%; padding: .45rem .5rem; font-size: .9rem; }
   .lp-final-in { padding: 2.8rem 0 2.4rem; }
   .lp-xmas-in { align-items: flex-start; min-height: 0; padding: .9rem 0 6.1rem; }
-  .lp-sled { animation-duration: 12s, 1.4s; }
+  .lp-sled { animation-duration: 11s; }
   .lp-xmas .lp-sled img { height: 6.4rem; }
   .lp-decade { gap: .8rem; }
   .lp-decade .show-card-body { padding: .7rem .8rem .9rem; }

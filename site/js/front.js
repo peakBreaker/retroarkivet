@@ -61,7 +61,9 @@
   ].filter(Boolean);
 
   // Gunnar as Santa in a sled (AI picture, cut out, with an oversized head so the face reads on a phone)
-  // glides along the calendar banner in December.
+  // glides along the calendar banner in December, off one side and back in on the other. The owner wants the
+  // sled and the snow to move for everyone and no "KI-bilde" label on the banner (8 Dec 2026), so these carry
+  // .lp-move, which the reduced-motion rule in style.css leaves alone.
   const sled = { w: 248, h: 300 };
 
   const join = `${R.root}medlem/?next=${encodeURIComponent("/katalog/")}`;
@@ -83,8 +85,8 @@
     `<a class="${cls}" data-cta="${name}" href="${locked ? join : openCatalogue}">${R.esc(text)}</a>`;
 
   const payWith = cfg.membership?.vipps ? "Vipps eller kort" : "kort";
-  // The badge on the yearly plan gives the saving in kroner, so the note leaves out its "months free" sentence.
-  const planNote = (p) => p.note.replace("{pay}", payWith).replace(/\S+ måneder gratis\.\s*/i, "");
+  // The badge on the yearly plan gives the saving in kroner, so the note leaves out its own sentence about it.
+  const planNote = (p) => p.note.replace("{pay}", payWith).replace(/(\S+ måneder gratis|Spar \d+ kr[^.]*)\.\s*/i, "");
 
   const icon = {
     search: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>`,
@@ -117,9 +119,9 @@
 
     ${advent ? `
     <a class="lp-xmas" href="julekalender/">
-      <span class="lp-snow" aria-hidden="true">${Array.from({ length: 22 }, (_, i) =>
-        `<i style="left:${(i * 53 + 7) % 100}%;top:${(i * 37) % 100}%;--s:${3 + (i % 4) * 2}px;--t:${5 + (i % 5) * 1.3}s;--d:-${(i * 0.9).toFixed(1)}s"></i>`).join("")}</span>
-      <span class="lp-sled" aria-hidden="true"><small>KI-bilde</small><img src="${R.root}img/gunnar-sled.png" alt="" width="${sled.w}" height="${sled.h}"></span>
+      <span class="lp-snow" aria-hidden="true">${Array.from({ length: 14 }, (_, i) =>
+        `<i class="lp-move" style="left:${(i * 53 + 7) % 100}%;top:${(i * 37) % 100}%;--s:${3 + (i % 3) * 2}px;--t:${8 + (i % 5) * 1.6}s;--d:-${(i * 1.7).toFixed(1)}s"></i>`).join("")}</span>
+      <span class="lp-sled lp-move" aria-hidden="true"><img class="lp-move" src="${R.root}img/gunnar-sled.png" alt="" width="${sled.w}" height="${sled.h}"></span>
       <span class="wrap lp-xmas-in">
         <span class="lp-xmas-text"><strong>Luke ${today.day}</strong> – Gå til julekalenderen <span aria-hidden="true">→</span></span>
       </span>
