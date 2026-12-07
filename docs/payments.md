@@ -73,11 +73,16 @@ Recurring API (needs a company number).
 
 ## Running it
 
-Hosted Supabase test project (Docker Desktop doesn't start on the owner's PC, so there's no local stack):
+Hosted Supabase test project `qwynemvookvoenjnedep` (https://qwynemvookvoenjnedep.supabase.co,
+EU-west-1, org "Retroarkivet", Free plan). Docker Desktop doesn't start on the owner's PC, so there's
+no local stack. The tables and the four functions are already deployed, the test secrets are set, and
+the Stripe test webhook (`we_1Uk381J7KMlszSWss88dV4yw`) points at it. The local
+`supabase/config.jsonc` is **not** pushed to the hosted project: `config push` would also change MFA,
+pooler and storage settings there.
 
 ```
 npx supabase login                         # owner, once (browser)
-npx supabase link --project-ref <ref>
+npx supabase link --project-ref qwynemvookvoenjnedep
 npx supabase db push                       # or paste the migration into the SQL editor
 npx supabase secrets set --env-file supabase/functions/.env
 npx supabase functions deploy --use-api    # all four functions
@@ -92,12 +97,38 @@ Stripe webhook endpoint: `https://<ref>.supabase.co/functions/v1/stripe-webhook`
 
 Test card: `4242 4242 4242 4242`, any future date, any CVC.
 
+**Login e-mail while testing.** Supabase's built-in mail only reaches members of the Supabase team,
+and its template can't be edited without custom SMTP, so the default e-mail has a link and maybe no
+code. For test users, create a link with the admin API (`/auth/v1/admin/generate_link`, service key)
+instead. A magic link can be used once; mail scanners that open links can use it up first, which is
+one reason to show the code as well once the custom template is in place.
+
+## Test results (7 Dec 2026, test mode, `npm run dev` on localhost:5180, Chrome)
+
+| # | Test | Result |
+|---|---|---|
+| 1 | Logged out, episode page (`scope: "all"`) | Paywall box, no NRK iframe |
+| 2 | Magic-link login | Lands on `/medlem/` with the four plans |
+| 3 | Monthly subscription, card 4242 | "Takk! Betalingen er mottatt"; row `monthly / subscription / active`, paid until +1 month |
+| 4 | Back to the episode | NRK player loads, header shows "Min side" |
+| 5 | Webhook | Every event delivered (`pending_webhooks = 0`) |
+| 6 | Cancel in the Stripe customer portal | Webhook sets `cancel_at_period_end`, access kept to the period end |
+| 7 | One-off pass "1 måned" (second user) | Row `pass_month / pass`, paid until +31 days, one payment row: not added twice even though both the webhook and the return page fulfil it |
+| 8 | Logout on the episode page | Paywall comes back |
+| 9 | Server checks | Unsigned webhook → 400; checkout without login → 401; anonymous read of `memberships` → denied; CORS allows only `SITE_URLS` |
+
+Not tested: Vipps (no access on the account), renewal and expiry over time (would need Stripe test
+clocks), a failed or 3-D Secure card, real e-mail delivery, `127.0.0.1` as the origin, and anything in
+live mode. The Stripe Checkout page shows the account's current public name **"PEAKBRKR"**; change it
+under Settings → Public details before going live.
+
 ## Go-live checklist (owner decides)
 
 1. Legal answer on scope (`"all"` vs `"features"`) and final prices. Update the Stripe live prices
    and `config.js` → `plans`.
 2. Stripe live mode: create the product and prices (same lookup keys), and set up the customer
-   portal and public business details (name, support e-mail, statement descriptor).
+   portal and public business details (name: currently "PEAKBRKR"; support e-mail; statement
+   descriptor). Optional: ask Stripe for Vipps preview access (the owner sends the request).
 3. Create a live webhook endpoint. The **owner** pastes the live secret key and webhook secret into
    the Supabase secrets (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`) and sets
    `ALLOW_LIVE_STRIPE=yes`.

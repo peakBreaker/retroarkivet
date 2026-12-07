@@ -57,7 +57,7 @@
   function renderCode(email) {
     app.innerHTML = `
       <p class="lead">Vi har sendt en e-post til <strong>${R.esc(email)}</strong>.</p>
-      <p>Trykk på knappen i e-posten, eller skriv inn den 6-sifrede koden her:</p>
+      <p>Trykk på lenken i e-posten for å logge inn. Står det en kode i e-posten, kan du også skrive den inn her:</p>
       <form class="member-form" id="code-form">
         <label for="code">Kode fra e-posten</label>
         <div class="member-row">

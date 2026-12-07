@@ -57,7 +57,12 @@ let adminClient: SupabaseClient | null = null;
 export function admin(): SupabaseClient {
   if (!adminClient) {
     const url = Deno.env.get("SUPABASE_URL")!;
-    const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    // Legacy service-role JWT, or the newer secret key (SUPABASE_SECRET_KEYS is a JSON map).
+    let key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+    if (!key) {
+      try { key = Object.values(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"))[0] as string; } catch { /* none */ }
+    }
+    if (!key) throw new Error("no Supabase service key in the function environment");
     adminClient = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   }
   return adminClient;

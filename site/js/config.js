@@ -18,12 +18,12 @@ window.RETRO_CONFIG = {
   //   "features" – only member features; episodes stay open
   //   "all"      – the episodes too (NRK's player opens only for members)
   // Everything is off while supabaseUrl is empty. The key is Supabase's public "anon"/publishable key.
-  // On localhost the local test stack (`npx supabase start`) is used, so the live site is unaffected.
+  // On localhost the Supabase project runs with Stripe TEST keys, so the live site is unaffected.
   membership: /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
     ? {
         scope: "all",
-        supabaseUrl: "http://127.0.0.1:54321",
-        supabaseKey: "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH",
+        supabaseUrl: "https://qwynemvookvoenjnedep.supabase.co",
+        supabaseKey: "sb_publishable_4Zk3ISlbKJWzT_v5pwNm4Q_R2CfVQdz",
         vipps: false, // true once Stripe has turned on Vipps for the account
       }
     : {
