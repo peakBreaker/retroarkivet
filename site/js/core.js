@@ -96,6 +96,16 @@
       </a>`;
   }
 
+  // Opt-out from analytics, set on /ikke-spor/ (for the owner and testers). This one localStorage
+  // item is only written when someone presses the button there; normal visitors get nothing stored.
+  const OPT_OUT_KEY = "retro-no-tracking";
+  function trackingOptedOut() {
+    try { return localStorage.getItem(OPT_OUT_KEY) === "1"; } catch { return false; }
+  }
+  function setTrackingOptOut(off) {
+    try { off ? localStorage.setItem(OPT_OUT_KEY, "1") : localStorage.removeItem(OPT_OUT_KEY); } catch { /* blocked */ }
+  }
+
   // ---- NRK player slots ----
   // Pages render <div class="player-slot" data-embed="<NRK id>"> instead of the iframe itself.
   // mountPlayers() puts NRK's player in. Payment NEVER decides whether a player shows (owner's
@@ -142,6 +152,7 @@
   window.Retro = {
     root, CATEGORIES, esc, allShows, loadedShow, episodesOf, showUrl, episodeUrl, nrkEmbedUrl,
     years, seasonName, playableNow, formatDate, osloToday, episodeCard, showCard,
+    trackingOptedOut, setTrackingOptOut,
     playerSlot, mountPlayers, beforePlayer: null, catalogueLocked, hasSession, whenMember,
   };
 })();

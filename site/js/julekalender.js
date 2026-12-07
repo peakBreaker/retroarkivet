@@ -105,10 +105,24 @@
   const modal = document.getElementById("modal");
   const modalBody = document.getElementById("modal-body");
 
+  // How long each door pop-up stays open: measured from openDoor to close (or to the next door,
+  // or to leaving the page), sent as door_closed.
+  let openSince = null;
+  function endDoorTiming(how) {
+    if (!openSince) return;
+    const ctx = R.playerContext || {};
+    R.track?.("door_closed", { ...ctx, seconds_open: Math.round((Date.now() - openSince) / 1000), closed_by: how }, { beacon: how === "left_page" });
+    openSince = null;
+  }
+  window.addEventListener("pagehide", () => endDoorTiming("left_page"));
+
   function openDoor(show, n) {
     const st = doorState(show, n);
     if (!st.ep) return;
     const ep = st.ep;
+    endDoorTiming("next_door");
+    R.playerContext = { calendar: show.slug, door: n, playable: st.kind !== "soon", played: false };
+    openSince = Date.now();
     const player = st.kind === "soon"
       ? `<div class="player-off"><p>Luke ${n} kommer på NRK klokka 05 i dag.</p></div>`
       : R.playerSlot(ep.id, ep.title, true);
@@ -131,13 +145,15 @@
     R.track?.("door_opened", { calendar: show.slug, door: n });
   }
 
-  function closeModal() {
+  function closeModal(how) {
+    endDoorTiming(typeof how === "string" ? how : "close_button");
+    R.playerContext = null;
     modal.hidden = true;
     modalBody.innerHTML = ""; // stops the video
     document.body.classList.remove("modal-open");
   }
-  modal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", closeModal));
-  document.addEventListener("keydown", (e) => e.key === "Escape" && !modal.hidden && closeModal());
+  modal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", () => closeModal(el.classList.contains("modal-backdrop") ? "backdrop" : "close_button")));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && !modal.hidden && closeModal("escape"));
 
   window.addEventListener("hashchange", render);
   loadAll().then(render);
