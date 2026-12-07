@@ -22,7 +22,6 @@
   const kr = (text) => parseInt(String(text).replace(/\s/g, ""), 10) || 0;
   const pic = (s) => s.thumb || s.image;
   const totalEpisodes = shows.reduce((sum, s) => sum + (s.episodeCount || 0), 0);
-  const totalHours = Math.round(shows.reduce((sum, s) => sum + (s.minutes || 0), 0) / 60);
   const firstYear = Math.min(...shows.map((s) => s.years?.[0] || 9999));
   const cheapest = plans.map((p) => p.price).sort((a, b) => kr(a) - kr(b))[0];
   const categoryName = (id) => R.CATEGORIES.find((c) => c.id === id)?.name || "";
@@ -39,8 +38,27 @@
   const wallRows = [0, 1, 2, 3].map((r) => posters.filter((_, i) => i % 4 === r).slice(0, 7)).filter((row) => row.length);
   const wallImg = (s) => `<img src="${R.esc(pic(s))}" alt="" decoding="async">`;
 
-  // The episode-guide preview shows the start of one well-known show's guide.
-  const guideShow = shows.find((s) => s.slug === "fleksnes") || shows.find((s) => !s.collection) || null;
+  // A few shows most people remember: first in each decade's teaser, and the art on the "included" card.
+  const favourites = ["fleksnes", "brodrene-dal", "jul-i-skomakergata", "lille-lordag"]
+    .map((slug) => shows.find((s) => s.slug === slug)).filter(Boolean);
+  // The search card is a picture of a search, not a working one: the front page teases the catalogue,
+  // it does not stand in for it (owner, 7 Dec 2026).
+  const searchWord = "jul";
+  // Three hits can be read; the rows after them are blurred filler.
+  const searchMatches = shows.filter((s) => s.title.toLowerCase().includes(searchWord));
+  const searchHits = [...searchMatches, ...shows.filter((s) => !searchMatches.includes(s))].slice(0, 12);
+
+  // "Snakk med Gunnar" is not built yet, so its card says "Kommer snart" and shows an example, not a
+  // working chat. The example answers name real programmes in the archive; each shows only if its show is here.
+  const has = (slug) => shows.some((s) => s.slug === slug);
+  const gunnarTalk = [
+    has("fleksnes") && ["Hvilken Fleksnes-episode var det der to biler møtes på en smal vei, og ingen vil rygge?",
+      "Det må være «Trafikk og panikk» fra 1974. Fleksnes bak rattet, og ingen gir seg."],
+    has("historiske-sendinger") && ["Har dere gamle nyheter om Berlinmuren?",
+      "Ja visst. «Tre år ved muren» fra 1964 og «DDR fortsetter revolusjonen» fra 1990.",
+      // Gunnar "sends" a picture of himself at the wall. It is AI-made (as he is) and says so.
+      { img: "img/gunnar-berlin.jpg", text: "Jeg var der selv da den falt, forresten!", label: "KI-generert bilde" }],
+  ].filter(Boolean);
 
   const join = `${R.root}medlem/?next=${encodeURIComponent("/katalog/")}`;
   const openCatalogue = `${R.root}katalog/`;
@@ -63,7 +81,8 @@
 
   const icon = {
     search: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>`,
-    book: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.5-1 5.5-1 8 .5v13c-2.5-1.5-5.5-1.5-8-.5zM20 5.5c-2.5-1-5.5-1-8 .5v13c2.5-1.5 5.5-1.5 8-.5z"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/></svg>`,
+    lock: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`,
     check: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`,
   };
 
@@ -80,24 +99,15 @@
           ${cta("hero", ctaText, "btn btn-lg")}
           <a class="btn btn-ghost" href="#tiar">Se hva som er der</a>
         </div>
-        <p class="hero-note">Episodene er alltid gratis å se. Medlemskapet gir deg katalogen.</p>
+        <p class="hero-note">Episodene er alltid gratis å se. Medlemskapet gir deg katalogen: søk, tiår, sjangre og episodeguider.</p>
         <ul class="lp-facts">
           <li><strong>${shows.length}</strong> serier</li>
           <li><strong>${num(totalEpisodes)}</strong> episoder</li>
-          <li><strong>${num(totalHours)}</strong> timer</li>
           <li>fra <strong>${firstYear}</strong></li>
         </ul>
+        ${advent ? `<a class="lp-advent" href="julekalender/"><span class="advent-day">${today.day}</span><span><strong>Luke ${today.day} er åpnet</strong> Gratis for alle</span><span aria-hidden="true">→</span></a>` : ""}
       </div>
     </section>
-
-    ${advent ? `
-      <a class="lp-advent" href="julekalender/">
-        <span class="wrap lp-advent-in">
-          <span class="advent-day">${today.day}</span>
-          <span class="lp-advent-text"><strong>Luke ${today.day} er åpnet</strong> Dagens julekalender-luke er gratis for alle.</span>
-          <span class="lp-advent-go">Åpne luka <span aria-hidden="true">→</span></span>
-        </span>
-      </a>` : ""}
 
     <section class="wrap lp-section" id="tiar">
       <div class="lp-head">
@@ -108,11 +118,7 @@
         <div class="lp-tabs" role="group" aria-label="Tiår">${decades.map((d) =>
           `<button type="button" data-decade="${d}" aria-pressed="${d === startDecade}">${decadeLabel(d)}</button>`).join("")}</div>
       </div>
-      <div class="lp-rail-wrap">
-        <button type="button" class="lp-rail-btn prev" aria-label="Forrige serier">‹</button>
-        <div class="lp-rail" id="rail" aria-live="polite"></div>
-        <button type="button" class="lp-rail-btn next" aria-label="Flere serier">›</button>
-      </div>
+      <div class="lp-decade" id="rail" aria-live="polite"></div>
     </section>
 
     <section class="lp-band" id="katalogen">
@@ -122,33 +128,36 @@
             <p class="eyebrow">Dette får du som medlem</p>
             <h2>Finn igjen akkurat den episoden</h2>
           </div>
-          ${cta("perks", locked ? "Få hele katalogen" : "Åpne katalogen", "btn lp-head-cta")}
         </div>
-        <div class="lp-features">
+        <div class="lp-features" id="features">
+          ${searchHits.length ? `
           <div class="lp-feature">
             <p class="lp-feature-cap">${icon.search}<span><strong>Søk og bla</strong> Tittel, skuespiller, år, sjanger eller tiår.</span></p>
-            <div class="lp-demo">
-              <div class="lp-demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>retroarkivet.no/katalog</span></div>
-              <label class="lp-demo-search">${icon.search}<span class="sr-only">Søk etter en serie</span>
-                <input type="search" id="demo-q" placeholder="Prøv: Fleksnes, Monsen, jul …" autocomplete="off" enterkeyhint="search"></label>
-              <div class="lp-demo-chips" id="demo-chips">${R.CATEGORIES.map((c) =>
-                `<button type="button" data-cat="${R.esc(c.id)}" aria-pressed="false">${R.esc(c.name)}</button>`).join("")}</div>
-              <ul class="lp-demo-results" id="demo-results" aria-live="polite"></ul>
-              <p class="lp-demo-note">En smakebit. Medlemmer søker i alle ${num(totalEpisodes)} episodene.</p>
+            <div class="lp-demo" role="img" aria-label="Eksempel på et søk i katalogen: «${searchWord}» finner blant annet ${R.esc(searchHits.slice(0, 3).map((h) => h.title).join(", "))}.">
+              <p class="lp-demo-search">${icon.search}<span>${searchWord}</span></p>
+              <ul class="lp-demo-results">${searchHits.map((h, i) => `
+                <li${i > 2 ? ' class="locked"' : ""}>
+                  ${pic(h) ? `<img src="${R.esc(pic(h))}" alt="" loading="lazy">` : "<span></span>"}
+                  <span class="lp-demo-title"><strong>${R.esc(h.title)}</strong><small>${R.esc([R.years(h), categoryName(h.category)].filter(Boolean).join(" · "))}</small></span>
+                  <span class="lp-demo-count">${h.episodeCount || ""} ${h.collection ? "send." : "ep."}</span>
+                </li>`).join("")}</ul>
+              <p class="lp-demo-note">Eksempel. Medlemmer søker i alle ${num(totalEpisodes)} episodene.</p>
             </div>
-          </div>
-          ${guideShow ? `
+          </div>` : ""}
+          ${gunnarTalk.length ? `
           <div class="lp-feature">
-            <p class="lp-feature-cap">${icon.book}<span><strong>Episodeguider</strong> Hver sesong med år, lengde og handling.</span></p>
-            <div class="lp-demo lp-guide">
-              <div class="lp-demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>retroarkivet.no/${R.esc(guideShow.slug)}</span></div>
-              <div class="lp-guide-head">
-                ${pic(guideShow) ? `<img src="${R.esc(pic(guideShow))}" alt="" loading="lazy">` : ""}
-                <div><strong>${R.esc(guideShow.title)}</strong><small id="guide-meta">${guideShow.episodeCount} episoder · ${R.years(guideShow)}</small></div>
+            <p class="lp-feature-cap">${icon.chat}<span><strong>Snakk med Gunnar <em class="lp-soon">Kommer snart</em></strong> Beskriv det du husker, så finner han den.</span></p>
+            <div class="lp-demo" role="img" aria-label="Eksempel på en samtale med Gunnar: ${R.esc(gunnarTalk.map(([q, a, photo]) => `${q} ${a}${photo ? ` ${photo.text} (${photo.label})` : ""}`).join(" "))}">
+              <div class="lp-demo-head lp-demo-head-round">
+                <img src="${R.root}img/gunnar.jpg" alt="" width="52" height="52" loading="lazy">
+                <span><strong>Gunnar</strong><small>KI-vert · eksempel på samtale</small></span>
               </div>
-              <div class="lp-guide-body" id="guide-body">
-                <ol class="lp-guide-list" aria-hidden="true">${[1, 2, 3, 4, 5].map(() => `<li class="skeleton"><span></span><span></span></li>`).join("")}</ol>
-              </div>
+              <div class="lp-chat-body">${gunnarTalk.map(([q, a, photo]) => `
+                <p class="lp-msg me">${R.esc(q)}</p>
+                <p class="lp-msg">${R.esc(a)}</p>${photo ? `
+                <figure class="lp-msg lp-msg-img"><img src="${R.root}${photo.img}" alt="" width="640" height="640" loading="lazy">
+                  <figcaption>${R.esc(photo.text)} <small>${R.esc(photo.label)}</small></figcaption></figure>` : ""}`).join("")}</div>
+              <p class="lp-demo-note">Kommer snart. Gunnar er Retroarkivets egen KI-vert.</p>
             </div>
           </div>` : ""}
         </div>
@@ -157,10 +166,16 @@
 
     ${canSell ? `
     <section class="wrap lp-section" id="medlemskap">
-      <div class="lp-pricing">
-        <div class="lp-included">
+      <div class="lp-head">
+        <div>
           <p class="eyebrow">Medlemskap</p>
           <h2>Hele katalogen${cheapest ? `, fra ${R.esc(cheapest)}` : ""}</h2>
+        </div>
+      </div>
+      <div class="lp-pricing">
+        <div class="lp-included">
+          <div class="lp-included-art" aria-hidden="true">${favourites.filter(pic).map((f) => `<img src="${R.esc(pic(f))}" alt="" loading="lazy">`).join("")}</div>
+          <h3>Alt dette er med</h3>
           <ul class="lp-checks">
             <li>${icon.check}Alle ${shows.length} seriene, på tiår og sjanger</li>
             <li>${icon.check}Søk i alle ${num(totalEpisodes)} episodene</li>
@@ -173,23 +188,30 @@
             ${p.featured && saving > 0 ? `<span class="lp-badge">Spar ${saving} kr</span>` : ""}
             <h3>${R.esc(p.name)}</h3>
             <p class="price">${R.esc(p.price)} <small>${R.esc(p.per)}</small></p>
-            <p class="lp-plan-sub">${p === yearly && perMonth ? `Ca. ${perMonth} kr i måneden` : "&nbsp;"}</p>
-            <a class="btn btn-block" href="${planUrl(p)}" data-plan="${R.esc(p.key)}">Velg ${R.esc(p.name.toLowerCase())}</a>
+            <p class="lp-plan-sub">${p === yearly && perMonth ? `Ca. ${perMonth} kr i måneden` : "Ingen bindingstid"}</p>
+            <a class="btn btn-block${p === subs[0] ? "" : " btn-outline"}" href="${planUrl(p)}" data-plan="${R.esc(p.key)}">Velg ${R.esc(p.name.toLowerCase())}</a>
             <p class="lp-plan-note">${R.esc(planNote(p))}</p>
           </article>`).join("")}
       </div>
-      <p class="lp-safe">Sikker kortbetaling via Stripe · Avslutt når du vil · 14 dagers angrerett</p>
+      <p class="lp-safe">${icon.lock}Sikker kortbetaling via Stripe · 14 dagers angrerett</p>
       <p class="member-legal">Medlemskapet gjelder katalogen og funksjonene. Episodene er gratis for alle og er ikke en del av det du betaler for. Retroarkivet er et uoffisielt <a href="om.html">fanprosjekt</a>.</p>
     </section>` : ""}
 
-    <section class="wrap lp-section lp-faq">
-      <h2>Greit å vite</h2>
+    <section class="lp-band lp-faq">
+      <div class="wrap">
+      <div class="lp-head">
+        <div>
+          <p class="eyebrow">Spørsmål og svar</p>
+          <h2>Greit å vite</h2>
+        </div>
+      </div>
       <div class="lp-faq-list">
         <details><summary>Må jeg betale for å se episodene?</summary><p>Nei. Episodene er alltid gratis. Den første ser du med en gang, og fra den andre ber vi bare om e-postadressen din.</p></details>
         <details><summary>Kan jeg avslutte når jeg vil?</summary><p>Ja. Du avslutter selv på medlemssiden, og du har 14 dagers angrerett.</p></details>
         ${canSell && passes.length ? `<details><summary>Kan jeg betale én gang, uten abonnement?</summary><p>Ja, uten fornyelse: ${passes.map((p) =>
           `<a href="${planUrl(p)}" data-plan="${R.esc(p.key)}">${R.esc(p.name.toLowerCase())} for ${R.esc(p.price)}</a>`).join(" eller ")}.</p></details>` : `<details><summary>Hva får jeg som medlem?</summary><p>Hele katalogen: ${shows.length} serier sortert på tiår og sjanger, søk i alle episodene og en episodeguide for hver serie.</p></details>`}
         <details><summary>Hvor spilles episodene av?</summary><p>I NRKs egen avspiller. Retroarkivet er et uoffisielt fanprosjekt uten tilknytning til NRK.</p></details>
+      </div>
       </div>
     </section>
 
@@ -204,102 +226,31 @@
 
     ${locked ? `<div class="lp-sticky" id="sticky" hidden>${cta("sticky", ctaText, "btn btn-block")}</div>` : ""}`;
 
-  // ---- Decade rail: the shows of one decade, side by side. ----
+  // ---- Decade teaser: three shows from one decade, and how many more the catalogue has. ----
   let member = !locked;
   let decade = startDecade;
   const hrefFor = (s) => (member ? R.showUrl(s.slug) : offerFor(s.slug));
   const rail = document.getElementById("rail");
   const tabs = [...app.querySelectorAll("[data-decade]")];
-  const railButtons = () => {
-    app.querySelector(".lp-rail-btn.prev").disabled = rail.scrollLeft < 8;
-    app.querySelector(".lp-rail-btn.next").disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
-  };
   function renderRail() {
-    const ds = shows.filter((s) => decadeOf(s) === decade);
-    rail.innerHTML = ds.map((s) => R.showCard(s).replace(`href="${R.showUrl(s.slug)}"`, `href="${hrefFor(s)}"`)).join("");
-    rail.scrollLeft = 0;
+    const all = shows.filter((s) => decadeOf(s) === decade);
+    const ds = [...all.filter((s) => favourites.includes(s)), ...all.filter((s) => !favourites.includes(s))].slice(0, 3);
+    const more = all.length - ds.length;
+    rail.innerHTML = ds.map((s) => R.showCard(s).replace(`href="${R.showUrl(s.slug)}"`, `href="${hrefFor(s)}"`)).join("") + `
+      <a class="lp-more-card" data-more href="${member ? openCatalogue : join}">
+        <strong>${more > 0 ? `+ ${more}` : shows.length}</strong>
+        <span>${more > 0 ? `${more === 1 ? "serie" : "serier"} til fra ${decadeLabel(decade)}` : "serier i hele katalogen"}</span>
+        <em>${member ? "Åpne katalogen" : "Få hele katalogen"} →</em>
+      </a>`;
     tabs.forEach((t) => t.setAttribute("aria-pressed", String(Number(t.dataset.decade) === decade)));
-    railButtons();
   }
   tabs.forEach((t) => t.addEventListener("click", () => {
     decade = Number(t.dataset.decade);
     renderRail();
     R.track?.("landing_decade", { decade });
   }));
-  app.querySelectorAll(".lp-rail-btn").forEach((b) => b.addEventListener("click", () =>
-    rail.scrollBy({ left: (b.classList.contains("next") ? 1 : -1) * rail.clientWidth * 0.85, behavior: "smooth" })));
-  rail.addEventListener("scroll", railButtons, { passive: true });
-  window.addEventListener("resize", railButtons);
+  rail.addEventListener("click", (e) => { if (e.target.closest("[data-more]")) R.track?.("landing_cta_click", { cta: "decade" }); });
   renderRail();
-
-  // ---- Search taster: looks up show titles only. The real search (all episodes) is in the catalogue. ----
-  const demoQ = document.getElementById("demo-q");
-  const demoResults = document.getElementById("demo-results");
-  const chips = [...app.querySelectorAll("[data-cat]")];
-  const favourites = ["fleksnes", "brodrene-dal", "jul-i-skomakergata", "lille-lordag"]
-    .map((slug) => shows.find((s) => s.slug === slug)).filter(Boolean);
-  const plain = (text) => String(text).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  let demoCat = "";
-  let demoUsed = false;
-  function renderDemo() {
-    const q = plain(demoQ.value.trim());
-    let hits = shows;
-    if (demoCat) hits = hits.filter((s) => s.category === demoCat);
-    if (q) hits = hits.filter((s) => plain(s.title).includes(q));
-    if (!q && !demoCat) hits = favourites;
-    const rows = window.matchMedia("(max-width: 720px)").matches ? 3 : 4;
-    const shown = Math.min(hits.length, rows);
-    const more = (!q && !demoCat ? shows.length : hits.length) - shown;
-    demoResults.innerHTML = hits.length
-      ? hits.slice(0, rows).map((s) => `
-          <li><a href="${hrefFor(s)}">
-            ${pic(s) ? `<img src="${R.esc(pic(s))}" alt="" loading="lazy">` : "<span></span>"}
-            <span class="lp-demo-title"><strong>${R.esc(s.title)}</strong><small>${R.esc([R.years(s), categoryName(s.category)].filter(Boolean).join(" · "))}</small></span>
-            <span class="lp-demo-count">${s.episodeCount || ""} ${s.collection ? "send." : "ep."}</span>
-          </a></li>`).join("") + (more > 0 ? `<li class="lp-demo-more">+ ${more} ${more === 1 ? "serie" : "serier"} til i katalogen</li>` : "")
-      : `<li class="lp-demo-more">Ingen serie med det navnet ennå.</li>`;
-    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.cat === demoCat)));
-  }
-  const demoTouched = (how) => { if (!demoUsed) { demoUsed = true; R.track?.("landing_demo_used", { how }); } };
-  demoQ.addEventListener("input", () => { demoTouched("search"); renderDemo(); });
-  chips.forEach((c) => c.addEventListener("click", () => {
-    demoCat = demoCat === c.dataset.cat ? "" : c.dataset.cat;
-    demoTouched("genre");
-    renderDemo();
-  }));
-  renderDemo();
-
-  // ---- Episode-guide preview: the first episodes of one show, the rest behind the offer. ----
-  // The show's data file is big, so it is fetched only when the section is about to scroll into view.
-  const guideBody = document.getElementById("guide-body");
-  function renderGuide() {
-    const show = R.loadedShow(guideShow.slug);
-    const season = show?.seasons?.[0];
-    if (!season?.episodes?.length) { guideBody.innerHTML = `<p class="lp-demo-more">Sesonger, år, lengde og handling for hver episode.</p>`; return; }
-    document.getElementById("guide-meta").textContent = `${show.seasons.length} sesonger · ${guideShow.episodeCount} episoder`;
-    guideBody.innerHTML = `
-      <p class="lp-guide-season">${R.esc(R.seasonName(season))}</p>
-      <ol class="lp-guide-list">${season.episodes.slice(0, 5).map((e, i) => `
-        <li${i > 2 ? ' class="locked" aria-hidden="true"' : ""}>
-          <span class="lp-guide-n">${e.number}</span>
-          <span class="lp-guide-t"><strong>${R.esc(e.title)}</strong><small>${R.esc(e.synopsis || "")}</small></span>
-          <span class="lp-guide-m">${e.durationMin ? `${e.durationMin} min` : ""}</span>
-        </li>`).join("")}</ol>
-      <a class="lp-guide-more" data-cta="guide" href="${member ? R.showUrl(guideShow.slug) : locked ? join : openCatalogue}">${member || !locked ? "Åpne hele guiden" : "Hele episodeguiden for medlemmer"}</a>`;
-    guideBody.querySelector("[data-cta]").addEventListener("click", () => R.track?.("landing_cta_click", { cta: "guide" }));
-  }
-  if (guideBody) {
-    const load = () => {
-      const tag = document.createElement("script");
-      tag.src = `${R.root}data/shows/${guideShow.slug}.js`;
-      tag.onload = tag.onerror = renderGuide;
-      document.head.append(tag);
-    };
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "800px" });
-      io.observe(guideBody);
-    } else load();
-  }
 
   // ---- Clicks we count ----
   app.querySelectorAll("[data-plan]").forEach((a) => a.addEventListener("click", () => R.track?.("landing_plan_click", { plan: a.dataset.plan })));
@@ -324,11 +275,9 @@
       if (!st.active) return;
       member = true;
       renderRail();
-      renderDemo();
-      if (guideBody && R.loadedShow(guideShow.slug)) renderGuide();
       document.getElementById("medlemskap")?.remove();
       sticky?.remove();
-      app.querySelectorAll('[data-cta]:not([data-cta="guide"])').forEach((a) => { a.href = openCatalogue; a.textContent = "Åpne katalogen"; });
+      app.querySelectorAll("[data-cta]").forEach((a) => { a.href = openCatalogue; a.textContent = "Åpne katalogen"; });
     });
   }
 
@@ -343,7 +292,7 @@
           <label class="sr-only" for="nl-email">E-post</label>
           <div class="member-row">
             <input id="nl-email" type="email" required autocomplete="email" placeholder="navn@eksempel.no">
-            <button class="btn" type="submit">Meld meg på</button>
+            <button class="btn btn-ghost" type="submit">Meld meg på</button>
           </div>
           <p class="newsletter-small">Når du trykker «Meld meg på», sier du: ${R.esc(M.NEWSLETTER_TEXT)} Les om <a href="personvern/">personvern</a>.</p>
         </form>`;

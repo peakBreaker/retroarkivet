@@ -47,11 +47,15 @@ no step at all, also on their episode pages (`data-cal-day`). The site has no li
 7 Dec 2026); episode pages credit "Video: NRK".
 
 The front page (`front.js`) is a landing page for the catalogue (owner, 7 Dec 2026): a hero over a drifting
-wall of series posters, a decade picker with that decade's shows (built from the show data), what the
-catalogue gives (a search taster over show titles and the start of one show's episode guide, the rest
-blurred), the two subscriptions with the yearly one first, four questions ("Greit å vite", where the
+wall of series posters (with the calendar door of the day as a pill, 1 to 24 December), a decade picker
+that shows three shows from the decade and how many more the catalogue has, what the catalogue gives as
+two matching cards (a picture of a search, not a working one, and "Snakk med Gunnar" as an example
+conversation marked "Kommer snart", because that chat is not built yet; in it Gunnar sends a picture of
+himself at the Berlin Wall, `site/img/gunnar-berlin.jpg`, made with GPT Image 2.6 from his profile picture
+and labelled "KI-generert bilde"), what is included next to the two subscriptions with the yearly one first, four questions ("Greit å vite", where the
 one-off passes are an answer), and a last offer with the newsletter under it. On phones a
-bar with the offer stays at the bottom. It does not list the whole archive, and it says "norske
+bar with the offer stays at the bottom. The page teases the catalogue and does not stand in for it
+(owner, 7 Dec 2026): nothing on it searches, filters or lists the whole archive, and it says "norske
 klassikere" without leaning on NRK's name (owner, 7 Dec 2026). Members get "Åpne
 katalogen" instead of the plans. Acceptance test: open any episode address in a private window without paying, and
 the player shows (at once on the first episode a browser opens).
