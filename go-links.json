@@ -7,5 +7,8 @@
   { "path": "fleksnes", "to": "/fleksnes/", "source": "social", "medium": "social", "campaign": "fleksnes" },
   { "path": "annonse-meta", "to": "/", "source": "meta", "medium": "paid", "campaign": "test-desember" },
   { "path": "annonse-tiktok", "to": "/", "source": "tiktok", "medium": "paid", "campaign": "test-desember" },
-  { "path": "nyhetsbrev", "to": "/", "source": "newsletter", "medium": "email" }
+  { "path": "nyhetsbrev", "to": "/", "source": "newsletter", "medium": "email" },
+  { "path": "blodgiver", "to": "/fleksnes/s1e2-blodgiveren/", "source": "reel", "medium": "social", "campaign": "donor-blodgiveren" },
+  { "path": "elvegris", "to": "/brodrene-dal/", "source": "reel", "medium": "social", "campaign": "brodrene-dal-kano" },
+  { "path": "lordag", "to": "/lille-lordag/", "source": "reel", "medium": "social", "campaign": "lille-lordag" }
 ]
