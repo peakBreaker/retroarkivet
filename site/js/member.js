@@ -275,15 +275,27 @@
   const loginFrom = Number(cfg.freeLoginFrom ?? 2);    // 0 = never ask for a login
   const SEEN_KEY = "retro.seen";
 
-  /** Remembers the episode; returns how many different episodes this browser has opened and the first one. */
-  function noteEpisode(id) {
-    let seen = [];
-    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch { /* none */ }
-    if (!seen.includes(id)) {
-      seen.push(id);
-      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen.slice(-500))); } catch { /* full */ }
+  /**
+   * The free-login rule needs only the first `loginFrom` different episodes this browser opened, so that
+   * is all we keep (strictly necessary storage, not a viewing history; legal note 7 Dec 2026). Nothing is
+   * written when the rule is off or the visitor is logged in, and the list never goes into analytics.
+   * Returns `count` (at least loginFrom once the list is full and this is a new episode) and `first`.
+   */
+  function noteEpisode(id, loggedIn) {
+    if (loginFrom <= 0) {
+      try { localStorage.removeItem(SEEN_KEY); } catch { /* none */ }
+      return { count: 0, first: undefined };
     }
-    return { count: seen.length, first: seen[0] };
+    let stored = [];
+    try { stored = JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch { /* none */ }
+    if (!Array.isArray(stored)) stored = [];
+    const seen = stored.slice(0, loginFrom);
+    const known = seen.includes(id);
+    if (!known && !loggedIn && seen.length < loginFrom) seen.push(id);
+    if (seen.length !== stored.length) {
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch { /* full */ }
+    }
+    return { count: seen.includes(id) ? seen.length : seen.length + 1, first: seen[0] };
   }
 
   const forAdults = (slot) => (slot.dataset.kids ? "Til de voksne: " : "");
@@ -333,8 +345,8 @@
 
   if (scope === "catalogue" && (introSeconds > 0 || loginFrom > 0)) {
     R.beforePlayer = async (slot, play) => {
-      const { count, first } = noteEpisode(slot.dataset.embed);
       const loggedIn = !!load();
+      const { count, first } = noteEpisode(slot.dataset.embed, loggedIn);
       // The first episode this browser opens (for example the one an ad links to) never needs a login.
       if (loginFrom > 0 && !loggedIn && count >= loginFrom && slot.dataset.embed !== first) return showLogin(slot);
       if (introSeconds <= 0) return play();
