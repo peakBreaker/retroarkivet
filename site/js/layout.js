@@ -124,19 +124,6 @@
     if (el?.tagName === "IFRAME" && el.src.startsWith("https://static.nrk.no/")) playStarted(el.contentWindow, "player_click");
   }, 0));
 
-  // Links out to NRK TV ("Åpne på NRK TV", "Se på NRK TV", the calendar's "NRK TV" button …).
-  document.addEventListener("click", (event) => {
-    const a = event.target.closest('a[href^="https://tv.nrk.no"]');
-    if (!a) return;
-    window.Retro.track("nrk_link_clicked", {
-      ...where(),
-      ...(window.Retro.playerContext || {}),
-      url: a.href,
-      label: a.textContent.trim().slice(0, 60),
-      placement: a.closest(".site-footer") ? "footer" : a.closest(".modal") ? "door_popup" : a.closest(".player-off") ? "player_unavailable" : "page",
-    }, { beacon: true });
-  });
-
   // Share buttons: <button data-share data-share-title="…">. Phone share sheet, or copy the link.
   document.addEventListener("click", async (event) => {
     const btn = event.target.closest("[data-share]");

@@ -78,14 +78,14 @@ If you change any of that, update `/personvern/` in the same push.
   `/ikke-spor/#av` does the same in one step; `#pa` turns it back on.
 - Custom events: `episode_player_shown` (show, episode, playable, nrk_id), `episode_play_started`
   (signal `player_click` or `nrk_message`; on the calendar also calendar and door), `door_opened`,
-  `door_closed` (calendar, door, seconds_open, closed_by, played), `nrk_link_clicked` (placement,
-  url, label), `share`, `support_interest`. NRK's player has no documented events: play is taken
+  `door_closed` (calendar, door, seconds_open, closed_by, played), `share`, `support_interest`. NRK's player has no documented events: play is taken
   from a click into the player, or from the second `requestPageViewId` message NRK's player posts.
 
 ## Rules we follow
 
 - Videos are only embedded through NRK's player, never downloaded or re-hosted.
-- NRK branding stays visible, and every episode links back to NRK TV.
+- NRK branding stays visible: every episode credits "Video: NRK" and plays in NRK's own player. The site
+  has no links into NRK TV (owner's decision 7 Dec 2026; the legal note says none are required).
 - The site says clearly that it is not affiliated with NRK. Episodes are always free; the optional
   membership pays for Retroarkivet's own catalogue and features, never for access to episodes
   (see docs/payments.md).
