@@ -1,12 +1,11 @@
 # Payments and membership (Retroarkivet+)
 
-Status: built and tested in **Stripe test mode** on branch `claude/stripe-payments-b5992d`.
-Not live. Going live is the owner's decision (see "Go-live checklist").
+Status: **live** on retroarkivet.no since 7 Dec 2026 (see "Live setup as done").
 
 ## How it works
 
 ```
-Visitor ──login (e-mail link or code)──▶ Supabase Auth
+Visitor ──login ("Fortsett med Google" or an e-mail link)──▶ Supabase Auth
    │
    ├─ /medlem/ "Velg" ──▶ edge function create-checkout ──▶ Stripe Checkout (card; Vipps for passes when enabled)
    │                                                          │
@@ -101,20 +100,28 @@ Recurring API (needs a company number).
 
 ## Newsletter («Ukens klassiker»)
 
-E-mails are collected with opt-in consent (markedsføringsloven § 15) in three places: an unticked box
-in the free-login form in the player, an unticked box in the login form on `/medlem/`, and a signup
-box on the front page. Nothing is saved until the visitor confirms the address by logging in with the
-link we send (double opt-in); then `member.js` writes a row to `public.newsletter_subscribers`
-(migration `20261207180000_newsletter.sql`) with the exact consent text, source and time. RLS: a user
-can read and change only their own row, for their own e-mail. Unsubscribing is a switch on "Min side".
+E-mails are collected with opt-in consent (markedsføringsloven § 15) in three places: a signup box
+on the front page (just an e-mail address, no login), an unticked box in the login box in the player,
+and the same box on `/medlem/`. No account and no confirmation step are needed: the edge function
+`newsletter` (public, `verify_jwt: false`) saves the row at once in `public.newsletter_subscribers`
+with the exact consent text, source and time (migration `20261207200000_newsletter_no_login.sql`:
+the key is the lower-cased e-mail, `user_id` is optional, and each row has an `unsubscribe_token`).
+A second signup for the same address keeps the first consent. When the box is ticked before
+"Fortsett med Google", the choice is kept in local storage and saved after the login. RLS: a
+logged-in user can read and change only the row for their own e-mail; the token is not readable by
+users. Unsubscribing: the switch on "Min side", or `POST /functions/v1/newsletter {"unsubscribe": token}`.
 Only shown when login is switched on (`membership.supabaseUrl` set).
 
-Not built: sending. Export the list with SQL (`select email from newsletter_subscribers where subscribed`)
-or connect an e-mail service; every newsletter needs an unsubscribe link. Login e-mails, and so
-newsletter signups, need custom SMTP before they reach the public (go-live step 4).
+Without a confirmation step, someone can sign up an address that isn't theirs. Keep the first
+newsletter friendly and give every newsletter a one-click unsubscribe link with the token.
 
-Tested 7 Dec 2026: front-page signup → link → "Takk! Du er påmeldt" and a saved row with the consent
-text; "Min side" switch off/on saves; the box is unticked by default; anonymous read → denied.
+Not built: sending, and an unsubscribe page that calls the function with the token. Export the list
+with SQL (`select email, unsubscribe_token from newsletter_subscribers where subscribed`) or connect
+an e-mail service.
+
+Tested 7 Dec 2026 (test project): front-page signup saves a row at once with the consent text;
+"Min side" switch off/on saves; the box is unticked by default; anonymous read → denied;
+"Fortsett med Google" reaches Google's account chooser with no error.
 
 ## Running it
 
@@ -142,11 +149,23 @@ Stripe webhook endpoint: `https://<ref>.supabase.co/functions/v1/stripe-webhook`
 
 Test card: `4242 4242 4242 4242`, any future date, any CVC.
 
-**Login e-mail while testing.** Supabase's built-in mail only reaches members of the Supabase team,
-and its template can't be edited without custom SMTP, so the default e-mail has a link and maybe no
-code. For test users, create a link with the admin API (`/auth/v1/admin/generate_link`, service key)
-instead. A magic link can be used once; mail scanners that open links can use it up first, which is
-one reason to show the code as well once the custom template is in place.
+**Login.** "Fortsett med Google" (OIDC through Supabase) comes first; the e-mail login link is the
+fallback. There are no passwords and no codes. Google Cloud project `retroarkivet`, OAuth client
+"Retroarkivet (Supabase login)" (client ID `398686659403-fpej1km05s02ivqg8267i0ikdgi3pb8j.apps.googleusercontent.com`),
+redirect URIs `https://iabhpjpjouvhgxbxbomh.supabase.co/auth/v1/callback` (live) and
+`https://qwynemvookvoenjnedep.supabase.co/auth/v1/callback` (test), published "In production" with
+scopes email and profile. The client secret is saved in both Supabase projects (Auth → Sign In /
+Providers → Google) and nowhere else. Google's screen says "continue to iabhpjpjouvhgxbxbomh.supabase.co";
+showing retroarkivet.no there needs a Supabase custom domain (paid add-on).
+Apple, Microsoft and Vipps Login are not set up (Apple needs a paid developer account, Vipps Login an
+organisation number).
+
+A magic link can be used once; a mail scanner that opens links can use it up first. If that happens
+the visitor asks for a new link or uses Google.
+
+**Login e-mail while testing.** The test project has no custom SMTP, so Supabase's default e-mail is
+used and only reaches members of the Supabase team. For test users, create a link with the admin API
+(`/auth/v1/admin/generate_link`, service key) instead.
 
 ## Test results (7 Dec 2026, test mode, `npm run dev` on localhost:5180, Chrome)
 
@@ -213,8 +232,10 @@ under Settings → Public details before going live.
   owner's `STRIPE_SECRET_KEY` = restricted key "Retroarkivet Supabase (live)" with Checkout Sessions,
   Customers and Customer Portal write plus Subscriptions read, and `STRIPE_WEBHOOK_SECRET`).
 - Auth: Site URL `https://retroarkivet.no`; redirects `https://retroarkivet.no/**` and
-  `https://www.retroarkivet.no/**`; Norwegian template on both "Magic link" and "Confirm sign up"
-  (first-time users get the sign-up one).
+  `https://www.retroarkivet.no/**`; Norwegian link-only template (`supabase/templates/magic-link.html`)
+  on both "Magic link or OTP" and "Confirm sign up" (first-time users get the sign-up one). Google
+  provider on (see "Login").
+- Newsletter: function `newsletter` and migration `20261207200000_newsletter_no_login.sql` applied.
 - E-mail: Resend, domain retroarkivet.no verified (DKIM TXT `resend._domainkey`, CNAMEs `rsend` and
   `send`, `_dmarc` TXT at Gigahost). Supabase SMTP: smtp.resend.com:465, user `resend`, sender
   noreply@retroarkivet.no "Retroarkivet"; password = the Resend API key "Supabase SMTP (retroarkivet-live)".
