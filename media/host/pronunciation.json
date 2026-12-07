@@ -1,0 +1,21 @@
+{
+  "_about": "How say.mjs keeps Gunnar's Norwegian right without changing his voice. 'say' rewrites text before Gunnar reads it (the line and captions keep normal spelling). 'guide' rewrites text for the pronunciation guide voice only. 'whisper' maps Whisper's own mishearings of correct speech (lower case) so they don't count as errors (applied to both the line and what Whisper heard); never map a real mispronunciation (e.g. 'sjo'). 'check' lists words whose takes are judged by the sounds actually spoken (IPA from media/audio_check.py); a take where the pattern is missing is marked down. Respellings of ordinary words made him stress them oddly ('skoo', 'kanoén', 'kanuenn'), so never respell ordinary words: add a 'check' and let say.mjs pick the take. To add a word: listen to a good and a bad take, run audio_check.py on both and write a pattern that tells them apart.",
+  "say": {
+    "retroarkivet.no": "retroarkivet punktum enn o",
+    "punktum no": "punktum enn o"
+  },
+  "guide": {
+    "punktum enn o": "punktum en o"
+  },
+  "whisper": {
+    "dahl": "dal",
+    "kanonen": "kanoen",
+    "akershelva": "akerselva",
+    "et": "ett"
+  },
+  "check": {
+    "sko": { "ipa": "[sʃʂ] k [uʊ]ː?(?!ː| m)", "means": "sko with a k and a u sound, not 'sjo' (not counting skomaker)" },
+    "kanoen": { "ipa": "k [ɑa]ː? n [uʊ]ː? (ə |ʊ |ɛ )?n", "means": "ka-nu-en, not 'kanon'" },
+    "retroarkivet.no": { "ipa": "ɛ n (d )?[uʊ]", "means": "punktum enn o, the letters N O" }
+  }
+}

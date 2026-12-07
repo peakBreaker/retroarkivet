@@ -67,8 +67,10 @@ Method: `.claude/skills/make-reel/SKILL.md`. Tools in `media/`:
 
 - Host: **Gunnar**, a slightly odd, sympathetic 1970s man (orange big-collar shirt, wide brown tie,
   knitted vest). Reference images: `media/character/gunnar-profile.png`, `gunnar-scene-blodbank.png`.
-- Voice: Seed Audio with a reference clip (`media/host/voice-reference.mp3`, not in git) and the style
-  text `media/host/voice-style.md` ("coffee chat").
+- Voice: Seed Audio with Gunnar's own clips (`media/host/voice-reference.mp3`, `voice-example.mp3`,
+  `voice-ref-*.mp3`, not in git) plus a Norwegian pronunciation guide, style text
+  `media/host/voice-style.md` ("coffee chat", calm pace), and automatic checks of words, sounds, voice
+  and length. Method and line-writing rules: `docs/voice-lines.md`.
 - Reel specs: `media/reels/*.json` (title, captions fixes, caption text, tracking link, optional pinned date).
 - Made so far: Blodgiveren (realistic + puppet), Jul i Skomakergata door 4, Brødrene Dal canoe, Lille Lørdag.
   Copies on https://retroarkivet.no/business/reels/
@@ -76,7 +78,8 @@ Method: `.claude/skills/make-reel/SKILL.md`. Tools in `media/`:
 ## Files that are NOT in git (copy them manually to a new machine)
 
 - `.env` – `FAL_KEY=...`
-- `media/host/voice-reference.mp3` (+ `.url`) – the host voice sample
+- `media/host/*.mp3` (+ `*.url`) – Gunnar's voice clips (`voice-reference.mp3`, `voice-example.mp3`, `voice-ref-*.mp3`)
+- The Python environment for the voice checks (setup at the top of `media/audio_check.py`)
 - `media/out/`, `media/tests/` – generated audio, images and finished reels
 - `docs/private/setup-info.md` – the owner's answers; `docs/private/human-todo.md` – his to-do list
 
