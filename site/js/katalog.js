@@ -23,7 +23,11 @@
     R.track?.("catalogue_offer_shown", { show: wanted?.slug });
     const next = wanted ? `/${wanted.slug}/` : "/katalog/";
     const join = `${R.root}medlem/?next=${encodeURIComponent(next)}`;
-    const cheapest = (R.member?.plans || []).map((p) => p.price).sort((a, b) => parseInt(a) - parseInt(b))[0];
+    // Lowest price per month, as on the front page: the monthly plan, or the yearly plan divided by 12.
+    const plans = R.member?.plans || [];
+    const kr = (key) => parseInt((plans.find((p) => p.key === key) || {}).price, 10);
+    const perMonth = [kr("monthly"), Math.round(kr("yearly") / 12)].filter((n) => n > 0);
+    const cheapest = perMonth.length ? `${Math.min(...perMonth)} kr i måneden` : "";
     app.innerHTML = `
       <p class="lead">${wanted ? `Episodeguiden til <strong>${R.esc(wanted.title)}</strong> er en del av katalogen. ` : ""}Hele katalogen samler ${shows.length} serier og ${totalEpisodes} episoder på ett sted.</p>
       <ul class="catalogue-perks">

@@ -53,12 +53,13 @@ window.RETRO_CONFIG = {
     email: "hei@retroarkivet.no",
   },
 
-  // What the membership page offers. Prices set by the owner 7 Dec 2026: 49 kr / 399 kr.
+  // What the membership page offers. Prices set by the owner 8 Dec 2026: 39 kr a month, 349 kr a year
+  // (shown as 29 kr a month on the front page); the passes cost the same.
   // The amount actually charged comes from the Stripe price set for each plan, not from here.
   plans: [
-    { key: "monthly", name: "Månedlig", price: "49 kr", per: "i måneden", note: "Fornyes hver måned til du avslutter. Betal med kort." },
-    { key: "yearly", name: "Årlig", price: "399 kr", per: "i året", note: "Fornyes hvert år. To måneder gratis. Betal med kort.", featured: true },
-    { key: "pass_month", name: "1 måned", price: "49 kr", per: "én gang", note: "Fornyes ikke. Betal med {pay}." },
-    { key: "pass_year", name: "12 måneder", price: "399 kr", per: "én gang", note: "Fornyes ikke. Betal med {pay}." },
+    { key: "monthly", name: "Månedlig", price: "39 kr", per: "i måneden", note: "Fornyes hver måned til du avslutter. Betal med kort." },
+    { key: "yearly", name: "Årlig", price: "349 kr", per: "i året", note: "Fornyes hvert år. Spar 119 kr mot månedlig. Betal med kort.", featured: true },
+    { key: "pass_month", name: "1 måned", price: "39 kr", per: "én gang", note: "Fornyes ikke. Betal med {pay}." },
+    { key: "pass_year", name: "12 måneder", price: "349 kr", per: "én gang", note: "Fornyes ikke. Betal med {pay}." },
   ],
 };
