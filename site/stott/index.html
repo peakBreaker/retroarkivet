@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Støtt Retroarkivet</title>
-  <meta name="description" content="Retroarkivet er gratis. Liker du det vi gjør? Bli støttemedlem og hjelp oss å samle flere klassikere.">
+  <meta name="description" content="Støtt Retroarkivet: bli medlem og få hele katalogen, eller gi et valgfritt beløp.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Støtt Retroarkivet">
   <meta property="og:description" content="Hjelp oss å samle flere norske TV-klassikere.">
@@ -20,48 +20,21 @@
 <body data-page="stott">
   <header id="site-header"></header>
 
-  <main class="wrap support">
+  <main class="wrap   <main class="wrap support">
     <p class="eyebrow">Støtt arkivet</p>
     <h1>Hold klassikerne i live</h1>
-    <p class="lead">Retroarkivet er gratis, og episodene vil alltid være gratis: de spilles av hos NRK. Liker du det vi gjør, kan du bli støttemedlem og hjelpe oss å finne, sortere og fortelle om flere gamle perler.</p>
+    <p class="lead">Episodene er gratis å se. Vil du støtte arbeidet med å finne, sortere og fortelle om flere gamle perler, kan du bli medlem og få hele katalogen, eller gi et valgfritt beløp.</p>
 
-    <div class="tiers">
-      <article class="tier">
-        <h2>Kaffekopp</h2>
-        <p class="price">49 kr <small>én gang</small></p>
-        <p>En liten takk for en god kveld med Fleksnes.</p>
-        <button class="btn btn-block" type="button" data-pay="once">Spander en kaffe</button>
-      </article>
-      <article class="tier featured-tier">
-        <p class="badge">Mest populær</p>
-        <h2>Venn av arkivet</h2>
-        <p class="price">39 kr <small>i måneden</small></p>
-        <ul>
-          <li>Ukens klassiker på e-post</li>
-          <li>Quiz og «visste du?» om seriene</li>
-          <li>Navnet ditt på støtteveggen</li>
-        </ul>
-        <button class="btn btn-block" type="button" data-pay="monthly">Bli venn av arkivet</button>
-      </article>
-      <article class="tier">
-        <h2>Arkivar</h2>
-        <p class="price">399 kr <small>i året</small></p>
-        <ul>
-          <li>Alt i «Venn av arkivet»</li>
-          <li>Tidlig tilgang til nye samlinger</li>
-          <li>Være med å bestemme neste serie</li>
-        </ul>
-        <button class="btn btn-block" type="button" data-pay="yearly">Bli arkivar</button>
-      </article>
-    </div>
+    <p class="pay-note" id="thanks" hidden>Tusen takk for gaven! Du får kvittering på e-post.</p>
 
-    <p class="pay-note" id="pay-note" hidden>Takk! Betaling med Vipps og kort kommer snart. Vi har notert at du er interessert.</p>
+    <div class="tiers" id="tiers"></div>
 
     <section class="support-faq">
       <h2>Vanlige spørsmål</h2>
-      <details><summary>Må jeg betale for å se episodene?</summary><p>Nei. Alle episodene er gratis og spilles av i NRKs egen avspiller. Støtten går til arbeidet med arkivet, ikke til selve episodene.</p></details>
-      <details><summary>Hvordan betaler jeg?</summary><p>Med Vipps eller kort. Det kommer snart.</p></details>
-      <details><summary>Kan jeg avslutte?</summary><p>Ja, når som helst. Du har også 14 dagers angrerett.</p></details>
+      <details><summary>Må jeg betale for å se episodene?</summary><p>Nei. Episodene er gratis. Medlemskapet gjelder katalogen: alle seriene sortert på tiår og sjanger, søk og episodeguider.</p></details>
+      <details><summary>Hva er forskjellen på medlemskap og gave?</summary><p>Medlemskap gir deg hele katalogen så lenge det varer. En gave er en frivillig støtte til arbeidet. Den gir ikke medlemskap og kan ikke angres.</p></details>
+      <details><summary>Hvordan betaler jeg?</summary><p>Med kort, gjennom Stripe. Vi ser aldri kortnummeret ditt.</p></details>
+      <details><summary>Kan jeg avslutte medlemskapet?</summary><p>Ja, når som helst under <a href="../medlem/">Min side</a>. Du har også 14 dagers angrerett. Les mer i <a href="../vilkar/">vilkårene</a>.</p></details>
     </section>
   </main>
 
@@ -70,26 +43,53 @@
   <script src="../js/core.js"></script>
   <script src="../js/layout.js"></script>
   <script>
-    // With membership switched on, monthly/yearly go to the membership page.
-    // Otherwise: real payment links when set in config.js, or record interest and say "coming soon".
-    var cfg = window.RETRO_CONFIG || {};
-    var links = cfg.paymentLinks || {};
-    var membershipOn = !!(cfg.membership && cfg.membership.supabaseUrl);
-    document.querySelectorAll("[data-pay]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var plan = btn.dataset.pay;
-        if (membershipOn && (plan === "monthly" || plan === "yearly")) {
-          Retro.track("support_checkout", { plan: plan, via: "membership" });
-          location.href = "../medlem/?plan=" + plan;
-          return;
-        }
-        Retro.track(links[plan] ? "support_checkout" : "support_interest", { plan: plan });
-        if (links[plan]) { location.href = links[plan]; return; }
-        var note = document.getElementById("pay-note");
-        note.hidden = false;
-        note.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Monthly and yearly come from config.js (same prices as the rest of the site) and go to /medlem/.
+    // The gift button opens a Stripe payment link where the visitor picks the amount.
+    (function () {
+      var cfg = window.RETRO_CONFIG || {};
+      var plans = cfg.plans || [];
+      var gift = (cfg.paymentLinks || {}).gift;
+      var kr = function (p) { return parseInt(p && p.price, 10) || 0; };
+      var card = function (key, html, featured) {
+        return '<article class="tier' + (featured ? ' featured-tier' : '') + '" data-tier="' + key + '">' + html + '</article>';
+      };
+      var planCard = function (p, perks, cta) {
+        var monthly = p.key === "yearly" && kr(p) ? '<p class="price-sub">' + Math.round(kr(p) / 12) + ' kr i måneden</p>' : '';
+        var note = p.note.replace(/\s*Betal med \{pay\}\.?/, "");
+        return card(p.key,
+          (p.featured ? '<p class="badge">Best pris</p>' : '') +
+          '<h2>' + Retro.esc(p.name) + '</h2>' +
+          '<p class="price">' + Retro.esc(p.price) + ' <small>' + Retro.esc(p.per) + '</small></p>' + monthly +
+          '<ul>' + perks.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' +
+          '<p class="tier-note">' + Retro.esc(note) + '</p>' +
+          '<a class="btn btn-block" href="../medlem/?plan=' + encodeURIComponent(p.key) + '&next=' + encodeURIComponent("/katalog/") + '" data-plan="' + p.key + '">' + cta + '</a>', p.featured);
+      };
+      var perks = ["Hele katalogen, sortert på tiår og sjanger", "Søk i alle episodene", "Episodeguide for hver serie"];
+      var html = "";
+      var m = plans.find(function (p) { return p.key === "monthly"; });
+      var y = plans.find(function (p) { return p.key === "yearly"; });
+      if (m) html += planCard(m, perks, "Velg månedlig");
+      if (y) html += planCard(y, perks, "Velg årlig");
+      if (gift) {
+        html += card("gift",
+          '<h2>Gi en gave</h2>' +
+          '<p class="price">Valgfritt <small>beløp</small></p>' +
+          '<p>Liker du det vi gjør? Gi det du vil, fra 20 kr. Gaven går til arbeidet med arkivet og gir ikke medlemskap.</p>' +
+          '<a class="btn btn-block btn-outline" href="' + Retro.esc(gift) + '" rel="noopener" data-gift>Gi et valgfritt beløp</a>');
+      }
+      document.getElementById("tiers").innerHTML = html;
+
+      document.querySelectorAll("[data-plan]").forEach(function (a) {
+        a.addEventListener("click", function () { Retro.track("support_checkout", { plan: a.dataset.plan, via: "membership" }); });
       });
-    });
+      var g = document.querySelector("[data-gift]");
+      if (g) g.addEventListener("click", function () { Retro.track("support_gift_click", {}); });
+
+      if (new URLSearchParams(location.search).get("takk")) {
+        document.getElementById("thanks").hidden = false;
+        Retro.track("support_gift_done", {});
+        history.replaceState(null, "", location.pathname);
+      }
+    })();
   </script>
 </body>
-</html>

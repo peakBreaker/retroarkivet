@@ -133,6 +133,17 @@ When access is granted, Vipps appears under Settings → Payment methods; turn i
 `membership.vipps: true` in `config.js`. Recurring Vipps payments would need Vipps MobilePay's own
 Recurring API (needs a company number).
 
+## Gifts on /stott/
+
+The support page shows the monthly and yearly plans (from `plans` in config.js, linking to `/medlem/?plan=…`)
+and a gift of any amount. The gift is a live Stripe payment link, `paymentLinks.gift` in config.js:
+https://donate.stripe.com/cNi3cwg7e3kP33e0OK0x200 (plink_1UkBkvJ7KMlszSWsI5haQWz3, price
+price_1UkBkhJ7KMlszSWsvB5ijejG, lookup key `gift`, product "Gave til Retroarkivet"). Card only, 20–10 000 kr,
+100 kr preset, returns to `/stott/?takk=1`. Metadata `kind=gift`; the webhook skips it because it has no
+user or plan, so a gift never gives membership. The page text says a gift gives no membership and cannot be
+withdrawn. There is no test-mode link: localhost uses the live link too. Events: `support_checkout` (plan),
+`support_gift_click`, `support_gift_done`.
+
 ## Newsletter («Ukens klassiker»)
 
 E-mails are collected with opt-in consent (markedsføringsloven § 15) in three places: a signup box

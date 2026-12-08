@@ -78,7 +78,7 @@ If you change any of that, update `/personvern/` in the same push.
   `/ikke-spor/#av` does the same in one step; `#pa` turns it back on.
 - Custom events: `episode_player_shown` (show, episode, playable, nrk_id), `episode_play_started`
   (signal `player_click` or `nrk_message`; on the calendar also calendar and door), `door_opened`,
-  `door_closed` (calendar, door, seconds_open, closed_by, played), `share`, `support_interest`. Front page: `landing_cta_click` (cta: hero, decade, final or sticky), `landing_plan_click` (plan), `landing_decade` (decade). NRK's player has no documented events: play is taken
+  `door_closed` (calendar, door, seconds_open, closed_by, played), `share`, `support_checkout` (plan), `support_gift_click`, `support_gift_done`. Front page: `landing_cta_click` (cta: hero, decade, final or sticky), `landing_plan_click` (plan), `landing_decade` (decade). NRK's player has no documented events: play is taken
   from a click into the player, or from the second `requestPageViewId` message NRK's player posts.
 
 ## Rules we follow

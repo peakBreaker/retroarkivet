@@ -4,9 +4,9 @@ window.RETRO_CONFIG = {
   siteName: "Retroarkivet",
   posthogKey: "phc_yMBH9xNnr7cDXxi46dBKkNqJ9rFaoemtZTMA3LdgQMZz",
   posthogHost: "https://eu.i.posthog.com",
-  // Stripe/Vipps payment links for the supporter page. Empty = button shows "kommer snart"
-  // and only records interest in PostHog.
-  paymentLinks: { monthly: "", yearly: "", once: "" },
+  // Stripe payment link for a gift of any amount on /stott/ (live, card, 20–10 000 kr, price lookup key "gift").
+  // Gifts give no membership; the webhook skips them. Empty = the gift button is hidden.
+  paymentLinks: { gift: "https://donate.stripe.com/cNi3cwg7e3kP33e0OK0x200" },
   // Ad pixels. Empty = not loaded, and no cookie banner is shown.
   // When set, they load only after the visitor says yes in the banner.
   metaPixelId: "",
