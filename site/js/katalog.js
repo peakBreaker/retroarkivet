@@ -1,7 +1,8 @@
 // The catalogue: every show and episode in one place, with search across the whole archive and
-// filters. For members when config.membership.scope is "catalogue" (open to all with "none").
-// Shows only facts (titles, seasons, years, cast, length) and links: no NRK descriptions or
-// pictures in the paid view. The episode pages it links to are free for everyone.
+// filters (browse.js). For members when config.membership.scope is "catalogue" (open to all with
+// "none"); everyone else gets the offer below. Shows only facts (titles, seasons, years, cast,
+// length), our own poster art and links: no NRK descriptions or pictures in the paid view.
+// The episode pages it links to are free for everyone.
 (function () {
   const R = window.Retro;
   const app = document.getElementById("catalogue-app");
@@ -33,7 +34,8 @@
       <ul class="catalogue-perks">
         <li><strong>Søk på tvers av arkivet</strong>: finn episoder etter tittel, skuespiller eller år, i alle seriene samtidig.</li>
         <li><strong>Filtrer på sjanger og tiår</strong>: humor, barne-TV, drama og julekalendere fra 1960-tallet og fremover.</li>
-        <li><strong>Episodeguidene</strong>: hver serie med sesonger, år og lengde, samlet på én side.</li>
+        <li><strong>Bla i hyllene</strong>: åpne en serie og se sesonger, år, lengde og hvem som var med, uten å lete.</li>
+        <li><strong>På denne dagen</strong>: episodene som gikk på TV samme dato for mange år siden, og «Overrask meg» når du ikke vet hva du vil se.</li>
       </ul>
       <div class="paywall-actions catalogue-actions">
         <a class="btn" href="${join}">Bli medlem${cheapest ? ` – fra ${R.esc(cheapest)}` : ""}</a>
@@ -44,86 +46,8 @@
   }
 
   // ---------------------------------------------------------------- catalogue (members)
-  function loadAllShows() {
-    return Promise.all(shows.map((s) => R.loadedShow(s.slug) ? null : new Promise((resolve) => {
-      const tag = document.createElement("script");
-      tag.src = `${R.root}data/shows/${s.slug}.js`;
-      tag.onload = tag.onerror = resolve;
-      document.body.appendChild(tag);
-    })));
-  }
-
-  const decadeOf = (year) => (year ? Math.floor(year / 10) * 10 : null);
-
-  async function renderCatalogue() {
-    app.innerHTML = `<p class="lead">Henter hele arkivet …</p>`;
-    await loadAllShows();
-    const full = shows.map((s) => R.loadedShow(s.slug)).filter(Boolean);
-    const rows = full.flatMap((show) => {
-      const multi = show.seasons.length > 1;
-      return show.seasons.flatMap((season) => season.episodes.map((ep) => ({
-        show, ep,
-        code: multi ? `S${season.number} · E${ep.number}` : `E${ep.number}`,
-        year: ep.year || (show.years && show.years[0]) || null,
-        text: `${ep.title} ${show.title} ${ep.year ?? ""} ${(ep.cast || []).join(" ")}`.toLowerCase(),
-      })));
-    });
-    const decades = [...new Set(rows.map((r) => decadeOf(r.year)).filter(Boolean))].sort();
-
-    app.innerHTML = `
-      <p class="lead">${full.length} serier og ${rows.length} episoder. Søk i titler, skuespillere og år, eller filtrer på sjanger og tiår.</p>
-      <div class="catalogue-controls">
-        <label class="search"><span class="sr-only">Søk i hele katalogen</span>
-          <input id="cat-search" type="search" placeholder="Søk: «Marve», «Rolv Wesenlund», «1978» …" autocomplete="off"></label>
-        <div class="chips" role="group" aria-label="Sjanger">
-          <button type="button" class="chip" data-cat="" aria-pressed="true">Alle</button>
-          ${R.CATEGORIES.map((c) => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="false">${R.esc(c.name)}</button>`).join("")}
-        </div>
-        <label class="catalogue-decade">Tiår
-          <select id="cat-decade"><option value="">Alle</option>${decades.map((d) => `<option value="${d}">${d}-tallet</option>`).join("")}</select></label>
-      </div>
-      <div id="cat-results"></div>
-      <p class="member-legal">${R.esc(LEGAL)}</p>`;
-
-    const results = document.getElementById("cat-results");
-    const search = document.getElementById("cat-search");
-    const decade = document.getElementById("cat-decade");
-    let category = "";
-    if (wanted) search.value = wanted.title;
-
-    function overview() {
-      return R.CATEGORIES.map((c) => {
-        const list = full.filter((s) => s.category === c.id && (!decade.value || (s.years || []).some((y) => decadeOf(y) === Number(decade.value))));
-        if (!list.length || (category && category !== c.id)) return "";
-        return `<section class="catalogue-group"><h2>${R.esc(c.name)}</h2><ul class="catalogue-shows">${list.map((s) => `
-          <li><a href="${R.showUrl(s.slug)}">${R.esc(s.title)}</a> <span>${R.esc(R.years(s))} · ${R.episodesOf(s).length} episoder</span></li>`).join("")}</ul></section>`;
-      }).join("") || `<p class="empty">Ingen serier passet.</p>`;
-    }
-
-    function update() {
-      const q = search.value.trim().toLowerCase();
-      if (!q) { results.innerHTML = overview(); return; } // no search: the shows, filtered
-      const hits = rows.filter((r) => r.text.includes(q)
-        && (!category || r.show.category === category)
-        && (!decade.value || decadeOf(r.year) === Number(decade.value)));
-      const shown = hits.slice(0, 200);
-      results.innerHTML = hits.length ? `
-        <p class="catalogue-count">${hits.length} ${hits.length === 1 ? "episode" : "episoder"}${hits.length > shown.length ? `, viser de ${shown.length} første` : ""}</p>
-        <ul class="catalogue-rows">${shown.map((r) => `
-          <li><a href="${R.episodeUrl(r.show.slug, r.ep)}"><strong>${R.esc(r.ep.title)}</strong></a>
-            <span>${R.esc(r.show.title)} · ${R.esc(r.code)}${r.year ? ` · ${r.year}` : ""}${r.ep.durationMin ? ` · ${r.ep.durationMin} min` : ""}</span></li>`).join("")}</ul>`
-        : `<p class="empty">Ingen episoder passet «${R.esc(search.value)}».</p>`;
-    }
-
-    search.addEventListener("input", update);
-    decade.addEventListener("change", update);
-    app.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
-      category = b.dataset.cat;
-      app.querySelectorAll("[data-cat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      update();
-    }));
-    update();
-  }
+  // The browsing itself (shelves, filters, search, quick look) lives in browse.js.
+  const renderCatalogue = () => R.renderBrowse(app, { legal: LEGAL });
 
   // ---------------------------------------------------------------- who sees what
   if (!R.catalogueLocked()) renderCatalogue();

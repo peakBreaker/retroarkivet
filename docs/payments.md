@@ -18,7 +18,7 @@ Visitor ──login ("Fortsett med Google" or an e-mail link)──▶ Supabase 
 ```
 
 - **Site** (static, GitHub Pages): `site/js/member.js` (login, membership check, free-side nudges),
-  `site/medlem/` + `site/js/medlem.js` (membership page), `site/katalog/` + `site/js/katalog.js`
+  `site/medlem/` + `site/js/medlem.js` (membership page), `site/katalog/` + `site/js/katalog.js` (who sees what; the members' view itself is `site/js/browse.js`)
   (the catalogue), `site/js/core.js` (player slots, `catalogueLocked()`), `site/js/show.js` and
   `site/js/front.js` (what non-members see).
 - **Server** (Supabase, EU): `supabase/migrations/` (tables, RLS), `supabase/functions/`
@@ -230,7 +230,7 @@ Catalogue model (`scope: "catalogue"`, same day):
 | 15 | Logged in, not paid | Episode / show page | Skippable screen / sent to the front page |
 | 16 | Member | Episode | Player straight away, no screen |
 | 17 | Member | Show page, front page | Full guide; search back on the front page |
-| 18 | Member | `/katalog/` | 24 shows, 647 episodes; "wesenlund" → 42 episodes, "1978" → 13; Barne-TV + 1990s → 2 shows; no images |
+| 18 | Member | `/katalog/` | Shelves (on this day, classics, one per genre) with our own CSS posters, no NRK images or synopses; a show opens a quick look (`?serie=`); "wesenlund" finds Fleksnes episodes; Barne-TV + 80-tallet + Eldst først lists 9 shows |
 | 19 | Logged in, not paid | Stripe Checkout | Product "Retroarkivet+ katalog" with the catalogue description; order text with "plikt til å betale" above the pay button |
 
 Not tested: Vipps (no access on the account), renewal and expiry over time (would need Stripe test
